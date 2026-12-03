@@ -1,0 +1,48 @@
+{
+  "framework_runs": [
+    {
+      "run": 1,
+      "findings": 43,
+      "ok_contracts": 17,
+      "contracts_with_findings": 9,
+      "unique_contract_finding_pairs": 9
+    },
+    {
+      "run": 2,
+      "findings": 43,
+      "ok_contracts": 17,
+      "contracts_with_findings": 9,
+      "unique_contract_finding_pairs": 9
+    },
+    {
+      "run": 3,
+      "findings": 43,
+      "ok_contracts": 17,
+      "contracts_with_findings": 9,
+      "unique_contract_finding_pairs": 9
+    }
+  ],
+  "max_population_std": 0.0,
+  "status_consistent_contracts": 20,
+  "contracts": 20,
+  "framework_unique_finding_pairs": 27,
+  "slither": {
+    "findings": 411,
+    "statuses": {
+      "compiler_unavailable": 6,
+      "findings": 10,
+      "no_source": 3,
+      "ok": 1
+    }
+  },
+  "mythril": {
+    "findings": 2,
+    "statuses": {
+      "compiler_unknown": 2,
+      "completed_with_warning": 1,
+      "no_source": 3,
+      "ok": 11,
+      "timeout": 3
+    }
+  }
+}
