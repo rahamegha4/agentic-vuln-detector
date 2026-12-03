@@ -1,0 +1,33 @@
+{
+  "dataset": "Live deployed-contract independent ground truth",
+  "contracts": 20,
+  "unlabeled_contracts": [
+    "WETH9",
+    "USDC",
+    "DAI",
+    "Uniswap V2 Router",
+    "Uniswap V3 Router",
+    "1inch Router v5",
+    "Uniswap V2 Factory",
+    "Uniswap V2 Pair",
+    "UNI",
+    "AAVE",
+    "LINK",
+    "SHIB",
+    "MKR",
+    "CRV",
+    "SUSHI",
+    "stETH",
+    "WBTC",
+    "Compound cDAI",
+    "ENS",
+    "Curve 3pool"
+  ],
+  "tp": 0,
+  "fp": 0,
+  "fn": 0,
+  "precision": 0.0,
+  "recall": 0.0,
+  "f1": 0.0,
+  "meaning": "These metrics are computed only after independent evidence is populated and manually reviewed."
+}

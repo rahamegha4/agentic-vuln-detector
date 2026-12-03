@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="refresh" content="5">
+<script>setInterval(() => location.reload(), 5000);</script>
+  <title>Agentic Vulnerability Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+    .wrap { max-width: 1200px; margin: 48px auto; padding: 24px; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .header h1 { margin: 0; font-size: 2rem; }
+    .status-pill { padding: 8px 12px; border-radius: 999px; background: #1e293b; color: #f8fafc; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .card { background: #111827; border: 1px solid #334155; border-radius: 12px; padding: 18px; }
+    .card span { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; }
+    .card strong { display: block; margin-top: 8px; font-size: 1.5rem; word-break: break-all; }
+    .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 24px 0; }
+    .meta div { background: #111827; border: 1px solid #334155; border-radius: 10px; padding: 12px; }
+    .meta span { display: block; color: #94a3b8; font-size: 12px; text-transform: uppercase; }
+    .meta strong { font-size: 1.2rem; }
+    table { width: 100%; border-collapse: collapse; background: #111827; border-radius: 12px; overflow: hidden; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid #334155; text-align: left; vertical-align: top; }
+    th { background: #0b1220; color: #cbd5e1; }
+    .badge { display: inline-block; padding: 5px 8px; border-radius: 999px; font-size: 12px; font-weight: bold; }
+    .critical { background: #7f1d1d; color: #fee2e2; }
+    .high { background: #9a5d00; color: #fef3c7; }
+    .medium { background: #5b3a00; color: #fde68a; }
+    .low { background: #1d4ed8; color: #dbeafe; }
+    .unknown { background: #475569; color: #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>Agentic Vulnerability Dashboard</h1>
+      <div class="status-pill">ok</div>
+    </div>
+    <div class="cards"><div class="card"><span>Total findings</span><strong>2</strong></div><div class="card"><span>Status</span><strong>ok</strong></div><div class="card"><span>Source</span><strong>verified</strong></div><div class="card"><span>Address</span><strong>0x165eb6E4eDA9CFFd1a26Bc6E831dDb8a2b635620</strong></div></div>
+    <div class="meta"><div><span>Contract</span><strong>after</strong></div><div><span>Critical</span><strong>0</strong></div><div><span>High</span><strong>1</strong></div><div><span>Medium</span><strong>1</strong></div><div><span>Low</span><strong>0</strong></div></div>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Severity</th>
+          <th>Summary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>AccessControl</td><td><span class="badge high">High</span></td><td>AccessControl is present in function so and the code evidence matches a security pattern. The patterns sensitive ownership change without access restriction indicate a plausible exploit path.</td></tr><tr><td>ExternalCall</td><td><span class="badge medium">Medium</span></td><td>ExternalCall is present in function safeTransfer and the code evidence matches a security pattern. The patterns external call without explicit success validation indicate a plausible exploit path.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

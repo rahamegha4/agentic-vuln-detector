@@ -1,0 +1,1313 @@
+{
+  "generated_at": "2026-11-12T16:46:53.551186Z",
+  "count": 10,
+  "results": [
+    {
+      "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "status": "ok",
+      "chain": {
+        "rpc_url": "https://ethereum.publicnode.com",
+        "block_number": 26400114,
+        "balance_wei": 2110065622039030563181374,
+        "bytecode_length": 6250
+      },
+      "source_status": "verified",
+      "analysis": {
+        "contract_name": "WETH9",
+        "scan_summary": {
+          "total_findings": 3,
+          "critical": 0,
+          "high": 0,
+          "medium": 3,
+          "low": 0
+        },
+        "agents": [
+          "planner",
+          "parser",
+          "graph",
+          "detector",
+          "reentrancy",
+          "access_control",
+          "arithmetic",
+          "oracle",
+          "validator",
+          "reasoner",
+          "reporter"
+        ],
+        "workflow": [
+          "planner",
+          "parser",
+          "graph",
+          "detector",
+          "reentrancy",
+          "access_control",
+          "arithmetic",
+          "oracle",
+          "validator",
+          "reasoner",
+          "reporter"
+        ],
+        "findings": [
+          {
+            "type": "Arithmetic",
+            "severity": "Medium",
+            "score": 2.25,
+            "confidence": 0.75,
+            "function": "deposit",
+            "line_start": 34,
+            "line_end": 37,
+            "evidence": [
+              "arithmetic update without explicit checked-safe pattern"
+            ],
+            "exploit_path": [
+              "attacker supplies values that trigger unchecked arithmetic",
+              "the contract updates a balance or counter without safe guards",
+              "overflow or underflow changes state unexpectedly",
+              "resulting state corruption can be exploited for value manipulation"
+            ],
+            "reasoning": {
+              "summary": "The deposit function may contain an integer overflow or underflow in an accounting update. However, the absence of an explicit checked-safe pattern does not establish a vulnerability: Solidity 0.8+ checks arithmetic by default, except inside unchecked blocks. The reported Medium severity requires confirmation from the compiler version, surrounding code, and reachable input values.",
+              "exploit_scenario": "If the arithmetic is unchecked, an attacker could submit a deposit that pushes a balance, share calculation, or total across an integer limit, causing the value to wrap. If later logic trusts that incorrect value, the attacker might receive mispriced shares, bypass a deposit limit, or withdraw more than intended. Exploitation depends on whether such inputs are feasible and how the affected value is used; ordinary checked arithmetic would revert instead.",
+              "recommendation": "Verify the Solidity version and inspect the exact expression, including intermediate calculations, casts, and any unchecked blocks. Use Solidity 0.8+ checked arithmetic or SafeMath for older versions, remove unjustified unchecked operations, and enforce appropriate input bounds. Add boundary and invariant tests confirming that deposits cannot corrupt balances, share accounting, or withdrawal entitlements."
+            }
+          },
+          {
+            "type": "Arithmetic",
+            "severity": "Medium",
+            "score": 2.25,
+            "confidence": 0.75,
+            "function": "withdraw",
+            "line_start": 38,
+            "line_end": 43,
+            "evidence": [
+              "arithmetic update without explicit checked-safe pattern"
+            ],
+            "exploit_path": [
+              "attacker supplies values that trigger unchecked arithmetic",
+              "the contract updates a balance or counter without safe guards",
+              "overflow or underflow changes state unexpectedly",
+              "resulting state corruption can be exploited for value manipulation"
+            ],
+            "reasoning": {
+              "summary": "The finding suggests a possible arithmetic overflow or underflow in withdraw, but the evidence alone does not confirm a vulnerability. Solidity 0.8+ checks arithmetic by default unless it is inside an unchecked block.",
+              "exploit_scenario": "If withdraw subtracts an amount from a user's balance without verifying sufficient funds, and arithmetic checks are absent, an attacker could request more than their balance. The subtraction could wrap to a very large balance, potentially allowing unauthorized withdrawals if the transfer succeeds. Exploitation depends on the compiler version, balance checks, transfer logic, and available contract funds.",
+              "recommendation": "Verify the compiler version and inspect the exact arithmetic operation. Require the withdrawal amount to be no greater than the user's balance, use Solidity 0.8+ checked arithmetic, and avoid unchecked balance updates. For older compilers, use a vetted SafeMath library. Update balances before external transfers and test zero, exact-balance, excessive, and maximum-value withdrawals."
+            }
+          },
+          {
+            "type": "ExternalCall",
+            "severity": "Medium",
+            "score": 2.1,
+            "confidence": 0.7,
+            "function": "withdraw",
+            "line_start": 38,
+            "line_end": 43,
+            "evidence": [
+              "external call without explicit success validation"
+            ],
+            "exploit_path": [
+              "attacker triggers the risky contract path",
+              "execution reaches the sensitive condition identified by the scanner",
+              "the vulnerable state transition can be abused for unintended behavior",
+              "the contract outcome diverges from expected safety assumptions"
+            ],
+            "reasoning": {
+              "summary": "The withdraw function reportedly makes an external call without checking whether it succeeded. If a failed transfer does not revert the withdrawal, internal balances may be updated even though the recipient received no funds. Actual impact depends on the call type and surrounding code.",
+              "exploit_scenario": "A recipient contract could deliberately reject the payment by reverting. If withdraw ignores the failed call and still reduces the recipient's balance or marks the withdrawal complete, the transaction can appear successful while the funds remain in the contract. This can cause lost withdrawal rights or accounting inconsistencies; the finding alone does not establish a direct theft path.",
+              "recommendation": "For a low-level call, capture its success flag and revert if it is false so accounting changes roll back. Use checks-effects-interactions and, where appropriate, a reentrancy guard to prevent callback-based withdrawals. Test with recipients that revert and verify that failed payments preserve withdrawal rights."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "address": "0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+      "status": "ok",
+      "chain": {
+        "rpc_url": "https://ethereum.publicnode.com",
+        "block_number": 26400117,
+        "balance_wei": 0,
+        "bytecode_length": 4374
+      },
+      "source_status": "verified",
+      "analysis": {
+        "contract_name": "Proxy",
+        "scan_summary": {
+          "total_findings": 0,
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "agents": [
+          "planner",
+          "parser",
+          "graph",
+          "detector",
+          "reentrancy",
+          "access_control",
+          "arithmetic",
+          "oracle",
+          "validator",
+          "reasoner",
+          "reporter"
+        ],
+        "workflow": [
+          "planner",
+          "parser",
+          "graph",
+          "detector",
+          "reentrancy",
+          "access_control",
+          "arithmetic",
+          "oracle",
+          "validator",
+          "reasoner",
+          "reporter"
+        ],
+        "findings": []
+      }
+    },
+    {
+      "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+      "status": "ok",
+      "chain": {
+        "rpc_url": "https://ethereum.publicnode.com",
+        "block_number": 26400118,
+        "balance_wei": 0,
+        "bytecode_length": 15810
+      },
+      "source_status": "verified",
+      "analysis": {
+        "contract_name": "LibNote",
+        "scan_summary": {
+          "total_findings": 0,
+          "critical": 0,
+          "high": 0,
+          "medium": 0,
+          "low": 0
+        },
+        "agents": [
+          "planner",
+          "parser",
+          "graph",
+          "detector",
+          "reentrancy",
+          "access_control",
+          "arithmetic",
+          "oracle",
+          "validator",
+          "reasoner",
+          "reporter"
+        ],
+        "workflow": [
+          "planner",
+          "parser",
+          "graph",
+          "detector",
+          "reentrancy",
+          "access_control",
+          "arithmetic",
+          "oracle",
+          "validator",
+          "reasoner",
+          "reporter"
+        ],
+        "findings": []
+      }
+    },
+    {
+      "address": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+      "status": "ok",
+      "chain": {
+        "rpc_url": "https://ethereum.publicnode.com",
+        "block_number": 26400118,
+        "balance_wei": 25000000000000000,
+        "bytecode_length": 43888
+      },
+      "source_status": "verified",
+      "analysis": {
+        "contract_name": "UniswapV2Router02",
+        "scan_summary": {
+          "total_findings": 4,
+          "critical": 0,
+          "high": 0,
+          "medium": 4,
+          "low": 0
+        },
+        "agents": [
+          "planner",
+          "parser",
+          "graph",
+          "detector",
+          "reentrancy",
+          "access_control",
+          "arithmetic",
+          "oracle",
+          "validator",
+          "reasoner",
+          "reporter"
+        ],
+        "workflow": [
+          "planner",
+          "parser",
+          "graph",
+          "detector",
+          "reentrancy",
+          "access_control",
+          "arithmetic",
+          "oracle",
+          "validator",
+          "reasoner",
+          "reporter"
+        ],
+        "findings": [
+          {
+            "type": "Arithmetic",
+            "severity": "Medium",
+            "score": 2.25,
+            "confidence": 0.75,
+            "function": "_swap",
+            "line_start": 427,
+            "line_end": 438,
+            "evidence": [
+              "arithmetic update without explicit checked-safe pattern"
+            ],
+            "exploit_path": [
+              "attacker supplies values that trigger unchecked arithmetic",
+              "the contract updates a balance or counter without safe guards",
+              "overflow or underflow changes state unexpectedly",
+              "resulting state corruption can be exploited for value manipulation"
+            ],
+            "reasoning": {
+              "summary": "The finding suggests possible integer overflow or underflow in _swap, but an arithmetic update without an explicit safety check is not enough to confirm a vulnerability. Solidity 0.8+ checks arithmetic by default, except inside unchecked blocks; older versions generally allow wrapping.",
+              "exploit_scenario": "If the affected operation can wrap, an attacker could choose swap amounts or manipulate relevant balances to push a calculation beyond its numeric limits. A wrapped result could corrupt swap accounting, weaken an output-limit check, or produce an incorrect payout, depending on how the result is used. With checked arithmetic, the same input would normally revert rather than enable theft; any denial-of-service impact would need separate validation.",
+              "recommendation": "Confirm the compiler version, unchecked blocks, exact operation, and attacker-controlled inputs. Use Solidity 0.8+ checked arithmetic or SafeMath for older versions, validate amount and reserve bounds, and use a vetted full-precision mulDiv implementation where intermediate multiplication can overflow. Add boundary and invariant tests to verify correct payouts and reserve accounting."
+            }
+          },
+          {
+            "type": "Arithmetic",
+            "severity": "Medium",
+            "score": 2.25,
+            "confidence": 0.75,
+            "function": "_swapSupportingFeeOnTransferTokens",
+            "line_start": 536,
+            "line_end": 553,
+            "evidence": [
+              "arithmetic update without explicit checked-safe pattern"
+            ],
+            "exploit_path": [
+              "attacker supplies values that trigger unchecked arithmetic",
+              "the contract updates a balance or counter without safe guards",
+              "overflow or underflow changes state unexpectedly",
+              "resulting state corruption can be exploited for value manipulation"
+            ],
+            "reasoning": {
+              "summary": "Potential arithmetic safety issue in _swapSupportingFeeOnTransferTokens. An unchecked addition, subtraction, or multiplication could produce incorrect swap amounts. However, the evidence alone does not establish exploitability: Solidity 0.8+ checks arithmetic by default outside unchecked blocks, while older versions require SafeMath or equivalent guards.",
+              "exploit_scenario": "If the function uses wrapping arithmetic, an attacker could potentially craft swap inputs or interact through an unusual fee-on-transfer token so that a balance-minus-reserve calculation underflows or an amount calculation overflows. The resulting incorrect amount could cause a revert or, if downstream pool checks also permit it, an incorrect token payout. Standard pool invariant checks may prevent theft. The exact expression, compiler version, token assumptions, and downstream checks must be reviewed before confirming the reported Medium severity.",
+              "recommendation": "Identify the flagged expression and verify the compiler version and any unchecked blocks. Use Solidity 0.8+ checked arithmetic or SafeMath for older versions. Validate balance and reserve relationships before subtraction, and use overflow-safe multiplication/division where needed. Test boundary amounts and unusual fee-on-transfer token behavior, confirming that invalid arithmetic reverts and pool invariants remain intact."
+            }
+          },
+          {
+            "type": "Arithmetic",
+            "severity": "Medium",
+            "score": 2.25,
+            "confidence": 0.75,
+            "function": "getAmountsOut",
+            "line_start": 734,
+            "line_end": 742,
+            "evidence": [
+              "arithmetic update without explicit checked-safe pattern"
+            ],
+            "exploit_path": [
+              "attacker supplies values that trigger unchecked arithmetic",
+              "the contract updates a balance or counter without safe guards",
+              "overflow or underflow changes state unexpectedly",
+              "resulting state corruption can be exploited for value manipulation"
+            ],
+            "reasoning": {
+              "summary": "Potential arithmetic overflow or underflow in getAmountsOut could produce incorrect swap quotes. The finding is not confirmed without the implementation and compiler version: Solidity 0.8+ checks arithmetic by default unless it is inside an unchecked block, so the absence of an explicit safe-math pattern alone does not establish a vulnerability.",
+              "exploit_scenario": "If arithmetic is unchecked, an attacker could supply an unusually large input amount or target extreme reserve values so an intermediate calculation wraps around. This could produce an incorrect output amount. If downstream swap or accounting logic trusts that result without independent validation, the attacker might obtain mispriced execution or disrupt transactions. If getAmountsOut is only a quote helper and execution independently enforces pool invariants, direct fund loss may not be possible.",
+              "recommendation": "['Confirm the compiler version and inspect each arithmetic operation, including unchecked blocks, intermediate multiplications, subtractions, and divisions.', 'Use Solidity 0.8+ checked arithmetic or a vetted SafeMath library for older compilers; use a vetted full-precision mulDiv implementation where intermediate products can exceed 256 bits.', 'Validate input amounts, reserve bounds, and nonzero denominators; enforce swap invariants and slippage limits independently of quote results.', 'Add boundary and fuzz tests for extreme amounts, reserve values, rounding behavior, and arithmetic reverts.']"
+            }
+          },
+          {
+            "type": "Arithmetic",
+            "severity": "Medium",
+            "score": 2.25,
+            "confidence": 0.75,
+            "function": "getAmountsIn",
+            "line_start": 745,
+            "line_end": 753,
+            "evidence": [
+              "arithmetic update without explicit checked-safe pattern"
+            ],
+            "exploit_path": [
+              "attacker supplies values that trigger unchecked arithmetic",
+              "the contract updates a balance or counter without safe guards",
+              "overflow or underflow changes state unexpectedly",
+              "resulting state corruption can be exploited for value manipulation"
+            ],
+            "reasoning": {
+              "summary": "Potential arithmetic issue in getAmountsIn, but an arithmetic update without an explicit checked-safe pattern is not sufficient to confirm a vulnerability or Medium severity. Solidity 0.8+ checks arithmetic by default unless it is inside an unchecked block; older versions generally allow wraparound.",
+              "exploit_scenario": "If unchecked calculations use attacker-influenced amounts or pool reserves, an attacker could trigger an overflow or underflow that produces an incorrect required-input quote. If a caller trusts that quote without independently enforcing payment and pool invariants, the attacker might obtain assets for too little input. Otherwise, the likely result may be a reverted transaction or unusable quote rather than theft. The actual impact depends on the specific arithmetic, compiler version, input validation, and downstream enforcement.",
+              "recommendation": "Inspect the exact operation and compiler settings before confirming severity. Use Solidity 0.8+ checked arithmetic or a vetted checked-math library for older versions, and justify any unchecked blocks. Validate amounts and reserves, require the requested output to be below the output reserve, and prevent zero denominators. Use overflow-safe multiply/divide routines where intermediate products may exceed uint256. Test boundary values and verify that execution independently enforces required payment and pool invariants."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "address": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+      "status": "ok",
+      "chain": {
+        "rpc_url": "https://ethereum.publicnode.com",
+        "block_number": 26400123,
+        "balance_wei": 0,
+        "bytecode_length": 24142
+      },
+      "source_status": "verified",
+      "analysis": {
+        "contract_name": "SwapRouter",
+        "scan_summary": {
+          "total_findings": 9,
+          "critical": 0,
+          "high": 0,
+          "medium": 9,
+          "low": 0
+        },
+        "agents": [
+          "planner",
+          "parser",
+          "graph",
+          "detector",
+          "reentrancy",
+          "access_control",
+          "arithmetic",
+          "oracle",
+          "validator",
+          "reasoner",
+          "reporter"
+        ],
+        "workflow": [
+          "planner",
+          "parser",
+          "graph",
+          "detector",
+          "reentrancy",
+          "access_control",
+          "arithmetic",
+          "oracle",
+          "validator",
+          "reasoner",
+          "reporter"
+        ],
+        "findings": [
+          {
+            "type": "Arithmetic",
+            "severity": "Medium",
+            "score": 2.25,
+            "confidence": 0.75,
+            "function": "multicall",
+            "line_start": 29,
+            "line_end": 29,
+            "evidence": [
+              "arithmetic update without explicit checked-safe pattern"
+            ],
+            "exploit_path": [
+              "attacker supplies values that trigger unchecked arithmetic",
+              "the contract updates a balance or counter without safe guards",
+              "overflow or underflow changes state unexpectedly",
+              "resulting state corruption can be exploited for value manipulation"
+            ],
+            "reasoning": {
+              "summary": "Potential arithmetic vulnerability in multicall. An attacker-controlled sequence of subcalls could overflow or underflow an accounting value if arithmetic checks are absent. The finding is not confirmed from this evidence alone: Solidity 0.8+ checks ordinary arithmetic automatically unless it is inside an unchecked block or implemented in assembly.",
+              "exploit_scenario": "If multicall updates a shared balance, counter, or spending limit using unchecked arithmetic, an attacker could submit repeated subcalls or extreme input values to push that value past its valid range. A wrapped value might then bypass a limit or create an incorrect balance, potentially enabling unauthorized withdrawals or excess operations. Exploitability depends on the actual update, compiler version, and how the result is used.",
+              "recommendation": "Verify the compiler version and inspect the exact arithmetic operation. Use Solidity 0.8+ checked arithmetic, or SafeMath for older versions; remove unjustified unchecked or assembly arithmetic. Enforce valid input ranges and accounting invariants after each subcall. Add boundary-value and repeated-subcall tests before confirming the Medium severity."
+            }
+          },
+          {
+            "type": "ExternalCall",
+            "severity": "Medium",
+            "score": 2.1,
+            "confidence": 0.7,
+            "function": "unwrapWETH9",
+            "line_start": 80,
+            "line_end": 80,
+            "evidence": [
+              "external call without explicit success validation"
+            ],
+            "exploit_path": [
+              "attacker triggers the risky contract path",
+              "execution reaches the sensitive condition identified by the scanner",
+              "the vulnerable state transition can be abused for unintended behavior",
+              "the contract outcome diverges from expected safety assumptions"
+            ],
+            "reasoning": {
+              "summary": "The finding suggests unwrapWETH9 makes an external call without verifying its outcome. If a low-level call fails and its success flag is ignored, the function could report success or update accounting without completing the unwrap or ETH payout. The Medium severity is provisional: Solidity high-level calls normally revert on failure, so the code must be reviewed to confirm the issue.",
+              "exploit_scenario": "If unwrapWETH9 sends ETH using an unchecked low-level call, a malicious recipient could deliberately reject the payment. The function might still finish, potentially leaving ETH in the contract while recording the payout as complete. Whether this causes theft, trapped funds, or only a failed payment depends on the accounting and recovery paths. If the recipient can call back before state is finalized, reentrancy may also be possible, but missing success validation alone does not establish that.",
+              "recommendation": "Check the success flag of every low-level call and revert on failure, or use a vetted ETH-transfer helper that does so. Finalize relevant accounting before external interactions and add a reentrancy guard where shared state is exposed. Verify the WETH address is trusted, and test rejecting and reentrant recipients. If the flagged call is a high-level WETH withdraw call that already propagates reverts, reassess the finding."
+            }
+          },
+          {
+            "type": "OracleRisk",
+            "severity": "Medium",
+            "score": 2.9,
+            "confidence": 0.68,
+            "function": "getPool",
+            "line_start": 5,
+            "line_end": 5,
+            "evidence": [
+              "time- or price-sensitive condition depending on external data"
+            ],
+            "exploit_path": [
+              "attacker manipulates price or time-dependent inputs",
+              "the contract relies on external data without robust validation",
+              "a crafted input shifts protocol logic in the attacker\u2019s favor",
+              "execution path becomes economically exploitable"
+            ],
+            "reasoning": {
+              "summary": "Potential oracle-manipulation risk in getPool: a time- or price-sensitive condition depends on external data. If that data is manipulable, stale, or insufficiently validated, the function may select an inappropriate pool or return an unsafe result. The reported Medium severity cannot be confirmed without reviewing the implementation and downstream impact.",
+              "exploit_scenario": "If getPool relies on a pool's current spot price, an attacker could use a large swap, potentially funded by a flash loan, to temporarily move that price. The attacker could then call getPool or a downstream operation while the distorted price satisfies its condition, causing an unintended pool selection or favorable transaction outcome. Afterward, the attacker could reverse the price movement. This requires a manipulable data source and a downstream operation that makes the incorrect result valuable. Stale external data could cause similar incorrect decisions without active manipulation.",
+              "recommendation": "[\"Trace the external data source and how getPool's result affects value-moving operations.\", 'Avoid relying solely on instantaneous pool prices; use a manipulation-resistant oracle or a suitably configured time-weighted price.', 'Validate data freshness, price bounds, decimals, and source-specific validity indicators; reject invalid or stale inputs.', 'Apply deviation limits and minimum-liquidity requirements where appropriate, and test flash-loan manipulation and stale-data scenarios.']"
+            }
+          },
+          {
+            "type": "OracleRisk",
+            "severity": "Medium",
+            "score": 2.9,
+            "confidence": 0.68,
+            "function": "getSqrtRatioAtTick",
+            "line_start": 11,
+            "line_end": 11,
+            "evidence": [
+              "time- or price-sensitive condition depending on external data"
+            ],
+            "exploit_path": [
+              "attacker manipulates price or time-dependent inputs",
+              "the contract relies on external data without robust validation",
+              "a crafted input shifts protocol logic in the attacker\u2019s favor",
+              "execution path becomes economically exploitable"
+            ],
+            "reasoning": {
+              "summary": "The reported Medium OracleRisk is not established by the provided evidence alone. In standard Uniswap TickMath implementations, getSqrtRatioAtTick is a pure mathematical conversion from a tick to a square-root price and does not read external prices or timestamps. Any oracle risk would likely arise from how the caller obtains and uses the tick.",
+              "exploit_scenario": "If a caller uses a manipulable pool's current tick as a trusted price, an attacker could use a large trade, potentially funded by a flash loan, to temporarily move that tick. The caller would then convert the manipulated tick through getSqrtRatioAtTick and use the resulting price to misvalue collateral, execute an unfair swap, or trigger an improper liquidation. The attacker could reverse the trade afterward. This scenario requires a sensitive downstream operation that trusts the manipulated price; the conversion function alone does not establish an exploit.",
+              "recommendation": "Trace the tick's source and its downstream use before confirming the finding. Avoid relying on a single pool's instantaneous price for sensitive decisions; use a manipulation-resistant oracle or an appropriately sized TWAP with adequate liquidity. Validate oracle freshness and availability where applicable, and enforce suitable deviation limits. No oracle-specific change to a standard, unmodified getSqrtRatioAtTick implementation is indicated."
+            }
+          },
+          {
+            "type": "OracleRisk",
+            "severity": "Medium",
+            "score": 2.9,
+            "confidence": 0.68,
+            "function": "exactInputSingle",
+            "line_start": 17,
+            "line_end": 17,
+            "evidence": [
+              "time- or price-sensitive condition depending on external data"
+            ],
+            "exploit_path": [
+              "attacker manipulates price or time-dependent inputs",
+              "the contract relies on external data without robust validation",
+              "a crafted input shifts protocol logic in the attacker\u2019s favor",
+              "execution path becomes economically exploitable"
+            ],
+            "reasoning": {
+              "summary": "Potential Medium-severity price-manipulation risk in exactInputSingle. If the function relies on a manipulable pool price, stale external data, or weak slippage limits, a swap may execute at an unfavorable rate. The supplied evidence alone does not confirm a vulnerability.",
+              "exploit_scenario": "An attacker sees a pending swap and trades first to move the pool price against it. If the victim's minimum output is too low or is calculated from the manipulated price, the swap still executes. The attacker then trades back, capturing value at the victim's expense. This sandwich attack requires sufficient price impact and weak execution-price protections; merely using external data does not establish exploitability.",
+              "recommendation": "[\"Enforce a meaningful amountOutMinimum based on the user's quote and explicit slippage tolerance; do not derive it solely from the pool's current spot price.\", 'If an oracle informs pricing, validate freshness and use a manipulation-resistant reference, such as an appropriately configured TWAP or independent oracle, with deviation limits.', 'Use a short, user-approved deadline where supported to reject stale execution; deadlines alone do not prevent sandwich attacks.', 'Consider private transaction submission to reduce public-mempool sandwich exposure, and test manipulated-price and stale-data scenarios.']"
+            }
+          },
+          {
+            "type": "OracleRisk",
+            "severity": "Medium",
+            "score": 2.9,
+            "confidence": 0.68,
+            "function": "slot0",
+            "line_start": 50,
+            "line_end": 50,
+            "evidence": [
+              "time- or price-sensitive condition depending on external data"
+            ],
+            "exploit_path": [
+              "attacker manipulates price or time-dependent inputs",
+              "the contract relies on external data without robust validation",
+              "a crafted input shifts protocol logic in the attacker\u2019s favor",
+              "execution path becomes economically exploitable"
+            ],
+            "reasoning": {
+              "summary": "Potential oracle-manipulation risk if the protocol uses slot0's current pool price to make sensitive decisions. A spot price can be moved temporarily by trades, so it is not a manipulation-resistant oracle. The Medium severity depends on how the returned data is used; the finding alone does not prove an exploitable vulnerability.",
+              "exploit_scenario": "If a lending, swap, or valuation function trusts this spot price, an attacker could borrow funds with a flash loan, trade heavily against the pool to distort its price, and call the dependent function while the distorted price is visible. They could receive excess borrowing power, favorable exchange terms, or another mispriced benefit, then reverse the trade and repay the loan. Profitability depends on pool liquidity, fees, and the protocol's safeguards.",
+              "recommendation": "['Trace uses of slot0 and avoid relying on its spot price for value-sensitive decisions.', 'Use a manipulation-resistant oracle, such as a sufficiently long-window TWAP or an independent price feed with freshness checks.', 'Add deviation limits against an independent reference and reject trades or valuations when prices diverge excessively.', 'Test flash-loan price manipulation and low-liquidity conditions; verify that oracle configuration and liquidity make attacks uneconomical.']"
+            }
+          },
+          {
+            "type": "OracleRisk",
+            "severity": "Medium",
+            "score": 2.9,
+            "confidence": 0.68,
+            "function": "observe",
+            "line_start": 53,
+            "line_end": 53,
+            "evidence": [
+              "time- or price-sensitive condition depending on external data"
+            ],
+            "exploit_path": [
+              "attacker manipulates price or time-dependent inputs",
+              "the contract relies on external data without robust validation",
+              "a crafted input shifts protocol logic in the attacker\u2019s favor",
+              "execution path becomes economically exploitable"
+            ],
+            "reasoning": {
+              "summary": "Potential medium-severity oracle risk: observe appears to rely on external price or timing data for a sensitive decision. If that data can be manipulated or is stale, the contract may act on an incorrect value. The evidence alone does not confirm exploitability.",
+              "exploit_scenario": "If observe reads a manipulable market, an attacker could move its price and trigger a dependent operation, such as borrowing or swapping, at an unfair valuation. For a time-weighted oracle, the attacker would generally need to sustain the distortion long enough to influence the observation window; a single-transaction price move may not suffice. Profitability depends on liquidity, the observation window, and how the returned value is used.",
+              "recommendation": "Verify the oracle source and downstream use. Use a manipulation-resistant time-weighted price with an appropriate window and sufficient liquidity/history. Validate observation timestamps and data availability, reject invalid or stale results, and add deviation limits or an independent-oracle cross-check. Pause sensitive operations when validation fails."
+            }
+          },
+          {
+            "type": "OracleRisk",
+            "severity": "Medium",
+            "score": 2.9,
+            "confidence": 0.68,
+            "function": "initialize",
+            "line_start": 56,
+            "line_end": 56,
+            "evidence": [
+              "time- or price-sensitive condition depending on external data"
+            ],
+            "exploit_path": [
+              "attacker manipulates price or time-dependent inputs",
+              "the contract relies on external data without robust validation",
+              "a crafted input shifts protocol logic in the attacker\u2019s favor",
+              "execution path becomes economically exploitable"
+            ],
+            "reasoning": {
+              "summary": "The initialize function appears to use external price or time-sensitive data to set initial state. If that data is manipulated, stale, or invalid, the contract may start with unsafe parameters. The finding is plausible, but exploitability and Medium severity cannot be confirmed without the code and oracle details.",
+              "exploit_scenario": "An attacker could influence the external data immediately before initialization\u2014for example, by temporarily moving a price if the contract reads a manipulable spot market. Initialization could then lock in an incorrect exchange rate, valuation, or other parameter. The attacker could exploit that mispricing through subsequent transactions. Stale oracle data could cause a similar outcome without direct oracle manipulation.",
+              "recommendation": "Use a reliable oracle rather than an easily manipulated spot price. Validate price bounds, update timestamps, freshness, and feed-specific round status; revert on invalid data. Where appropriate, use a manipulation-resistant time-weighted price or independent-feed checks. Restrict initialization to the intended authority, enforce one-time initialization, and validate all derived parameters before committing state."
+            }
+          },
+          {
+            "type": "OracleRisk",
+            "severity": "Medium",
+            "score": 2.9,
+            "confidence": 0.68,
+            "function": "_blockTimestamp",
+            "line_start": 71,
+            "line_end": 71,
+            "evidence": [
+              "time- or price-sensitive condition depending on external data"
+            ],
+            "exploit_path": [
+              "attacker manipulates price or time-dependent inputs",
+              "the contract relies on external data without robust validation",
+              "a crafted input shifts protocol logic in the attacker\u2019s favor",
+              "execution path becomes economically exploitable"
+            ],
+            "reasoning": {
+              "summary": "Potential timestamp-oracle risk: if _blockTimestamp supplies block.timestamp to a time-sensitive decision, block producers may influence outcomes near timing boundaries through transaction inclusion and ordering. The function name and evidence alone do not establish a vulnerability or confirm Medium severity; the affected call sites and economic impact must be reviewed.",
+              "exploit_scenario": "If a deadline, reward calculation, auction, or price-validity check depends on this value, an attacker could submit a transaction near the boundary and seek favorable inclusion or ordering. A block producer could include or delay it within consensus constraints to obtain a payout or execute against stale data. This requires an exploitable downstream condition; _blockTimestamp alone does not demonstrate price manipulation.",
+              "recommendation": "Review _blockTimestamp and every security-sensitive call site. Avoid exact-time assumptions and design timing windows so small inclusion delays cannot create material gains. Do not use timestamps as randomness. If price data is involved, validate oracle freshness and round completeness, and consider deviation limits or manipulation-resistant pricing appropriate to the protocol."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "address": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+      "status": "ok",
+      "chain": {
+        "rpc_url": "https://ethereum.publicnode.com",
+        "block_number": 26400131,
+        "balance_wei": 1,
+        "bytecode_length": 44970
+      },
+      "source_status": "verified",
+      "analysis": {
+        "contract_name": "EthReceiver",
+        "scan_summary": {
+          "total_findings": 11,
+          "critical": 2,
+          "high": 1,
+          "medium": 8,
+          "low": 0
+        },
+        "agents": [
+          "planner",
+          "parser",
+          "graph",
+          "detector",
+          "reentrancy",
+          "access_control",
+          "arithmetic",
+          "oracle",
+          "validator",
+          "reasoner",
+          "reporter"
+        ],
+        "workflow": [
+          "planner",
+          "parser",
+          "graph",
+          "detector",
+          "reentrancy",
+          "access_control",
+          "arithmetic",
+          "oracle",
+          "validator",
+          "reasoner",
+          "reporter"
+        ],
+        "findings": [
+          {
+            "type": "Reentrancy",
+            "severity": "Critical",
+            "score": 4.6,
+            "confidence": 0.92,
+            "function": "uniTransfer",
+            "line_start": 839,
+            "line_end": 850,
+            "evidence": [
+              "low-level call with value transfer"
+            ],
+            "exploit_path": [
+              "attacker calls the vulnerable function",
+              "external call is made before internal state is updated",
+              "fallback/reentrancy callback re-enters the function",
+              "balance or state is drained before the original execution resumes"
+            ],
+            "reasoning": {
+              "summary": "Potential reentrancy in uniTransfer: a low-level call that transfers native currency can execute code in the recipient contract. If balances or other security-critical state are updated only after the call, the recipient may reenter and withdraw more than authorized. The call alone does not confirm exploitability or Critical severity.",
+              "exploit_scenario": "An attacker makes uniTransfer send funds to a contract they control. Its receive or fallback function calls back into uniTransfer, or another function using the same accounting, before the original transfer updates state. If authorization and balance checks still pass, the attacker repeats withdrawals and may drain funds accessible through the vulnerable accounting.",
+              "recommendation": "['Apply checks-effects-interactions: validate authorization and amounts, then update balances and withdrawal state before making the external call.', 'Add a reentrancy guard to all externally reachable functions that could reenter the same accounting flow.', \"Check the low-level call's success result and revert on failure; do not rely on gas limits as the primary defense.\", 'Test with a malicious recipient that attempts both direct and cross-function reentrancy, and confirm the affected assets and prerequisites before assigning Critical severity.']"
+            }
+          },
+          {
+            "type": "Reentrancy",
+            "severity": "Critical",
+            "score": 4.6,
+            "confidence": 0.92,
+            "function": "sendValue",
+            "line_start": 1419,
+            "line_end": 1424,
+            "evidence": [
+              "low-level call with value transfer"
+            ],
+            "exploit_path": [
+              "attacker calls the vulnerable function",
+              "external call is made before internal state is updated",
+              "fallback/reentrancy callback re-enters the function",
+              "balance or state is drained before the original execution resumes"
+            ],
+            "reasoning": {
+              "summary": "A low-level call that transfers ETH can allow the recipient to execute code and reenter the caller. This is a potential reentrancy risk, but the call alone does not establish a vulnerability or justify Critical severity; exploitability depends on the surrounding state updates and access controls.",
+              "exploit_scenario": "If sendValue is used during a withdrawal before the user's balance is reduced, an attacker can withdraw to a malicious contract. Its receive or fallback function calls the withdrawal function again while the original balance is still available. Repeated withdrawals could drain funds. Reentry into other functions sharing the same state may also be possible.",
+              "recommendation": "[\"Review sendValue's callers and all callback-accessible functions for shared-state reentrancy.\", 'Apply checks-effects-interactions: validate authorization and balances, then update accounting before transferring ETH.', 'Use a reentrancy guard across relevant entry points where appropriate.', \"Check the low-level call's success and revert on failure; do not rely on transfer or send gas limits as a security fix.\", 'Add malicious-recipient tests covering repeated withdrawals and cross-function reentrancy, then reassess severity based on demonstrated impact.']"
+            }
+          },
+          {
+            "type": "AccessControl",
+            "severity": "High",
+            "score": 3.28,
+            "confidence": 0.82,
+            "function": "_transferOwnership",
+            "line_start": 4746,
+            "line_end": 4750,
+            "evidence": [
+              "sensitive ownership change without access restriction"
+            ],
+            "exploit_path": [
+              "attacker invokes a privileged setter or ownership-changing function",
+              "the function lacks a strict access control gate",
+              "the caller can alter ownership or authorization state",
+              "unauthorized control is gained over critical contract logic"
+            ],
+            "reasoning": {
+              "summary": "Potential high-severity access-control issue: an unauthorized caller may be able to change the contract owner. However, the absence of an access restriction on _transferOwnership alone does not confirm a vulnerability; internal ownership helpers commonly rely on authorization checks in their callers.",
+              "exploit_scenario": "If _transferOwnership is publicly callable, or an unprotected external function reaches it, an attacker could set the owner to an address they control. They could then invoke owner-only functions, potentially changing critical settings, upgrading the contract, or withdrawing assets where those capabilities exist. If the function is internal and all reachable entry points are properly restricted, this attack path does not exist.",
+              "recommendation": "Verify the function's visibility and trace every externally reachable call path. Keep the ownership-changing helper internal and enforce onlyOwner or equivalent authorization at external entry points. Restrict any initialization path to prevent ownership takeover. Consider two-step ownership transfer and add tests proving unauthorized callers cannot change ownership."
+            }
+          },
+          {
+            "type": "Arithmetic",
+            "severity": "Medium",
+            "score": 2.25,
+            "confidence": 0.75,
+            "function": "toString",
+            "line_start": 3288,
+            "line_end": 3308,
+            "evidence": [
+              "arithmetic update without explicit checked-safe pattern"
+            ],
+            "exploit_path": [
+              "attacker supplies values that trigger unchecked arithmetic",
+              "the contract updates a balance or counter without safe guards",
+              "overflow or underflow changes state unexpectedly",
+              "resulting state corruption can be exploited for value manipulation"
+            ],
+            "reasoning": {
+              "summary": "The finding flags arithmetic in toString, but an arithmetic update alone does not establish a vulnerability. Risk depends on the exact expression, input bounds, Solidity version, and whether unchecked arithmetic is used. Solidity 0.8 and later normally revert on overflow or underflow; older versions or unchecked blocks may wrap.",
+              "exploit_scenario": "If an attacker can influence the converted value or buffer size, they could supply an edge-case input that triggers an unsafe counter update or length calculation. A revert could block the calling operation, while wrapping arithmetic could produce incorrect output or invalid buffer indexing. A broader denial of service would require the failing conversion to affect a shared or critical workflow. The provided evidence is insufficient to confirm exploitability or Medium severity.",
+              "recommendation": "Review the flagged expression and prove its bounds. Use Solidity 0.8+ checked arithmetic, and remove unchecked blocks unless safety is established. Validate buffer sizes and loop termination, explicitly handle zero, and test maximum values and boundary conditions. Prefer a maintained, audited conversion library where practical."
+            }
+          },
+          {
+            "type": "Arithmetic",
+            "severity": "Medium",
+            "score": 2.25,
+            "confidence": 0.75,
+            "function": "toHexString",
+            "line_start": 3313,
+            "line_end": 3324,
+            "evidence": [
+              "arithmetic update without explicit checked-safe pattern"
+            ],
+            "exploit_path": [
+              "attacker supplies values that trigger unchecked arithmetic",
+              "the contract updates a balance or counter without safe guards",
+              "overflow or underflow changes state unexpectedly",
+              "resulting state corruption can be exploited for value manipulation"
+            ],
+            "reasoning": {
+              "summary": "The finding is unconfirmed without the implementation and Solidity version. Arithmetic in toHexString is not inherently unsafe: Solidity 0.8+ checks overflow and underflow by default unless the operation is inside unchecked or assembly. Potential risk depends on attacker-controlled inputs and how the resulting hex string is used.",
+              "exploit_scenario": "If a caller can influence the conversion length or related arithmetic, they may supply an extreme value that overflows a buffer-size calculation or underflows a loop counter where checks are absent. This could produce an incorrect string or cause allocation, indexing, or execution to revert. An attacker could potentially disrupt a dependent operation, but broader denial of service or financial impact requires additional application-specific conditions. The evidence alone does not establish Medium severity.",
+              "recommendation": "Review the arithmetic, compiler version, unchecked blocks, and assembly. Bound caller-controlled lengths, validate size calculations before allocating memory, and use checked arithmetic or SafeMath on older compilers. Ensure loop counters cannot underflow and that the requested length can represent the value. Add boundary and fuzz tests, and confirm a reachable security impact before retaining the severity."
+            }
+          },
+          {
+            "type": "Arithmetic",
+            "severity": "Medium",
+            "score": 2.25,
+            "confidence": 0.75,
+            "function": "toHexString",
+            "line_start": 3329,
+            "line_end": 3339,
+            "evidence": [
+              "arithmetic update without explicit checked-safe pattern"
+            ],
+            "exploit_path": [
+              "attacker supplies values that trigger unchecked arithmetic",
+              "the contract updates a balance or counter without safe guards",
+              "overflow or underflow changes state unexpectedly",
+              "resulting state corruption can be exploited for value manipulation"
+            ],
+            "reasoning": {
+              "summary": "The reported Medium-severity arithmetic issue in toHexString is not confirmed by the provided evidence. An arithmetic update without an explicit safety check is not inherently vulnerable: Solidity 0.8+ checks ordinary arithmetic by default, except inside unchecked blocks. Impact depends on the actual expression, compiler version, and attacker control over inputs.",
+              "exploit_scenario": "If an attacker can supply a length or value that causes unchecked arithmetic to wrap, the function could allocate an incorrectly sized buffer, produce an incorrect hexadecimal string, or revert during indexing. This could disrupt a transaction or a dependent operation. With checked arithmetic, extreme inputs would generally revert instead of wrapping; a meaningful denial of service requires showing that the failure affects other users or a shared workflow, rather than only the attacker's own call.",
+              "recommendation": "['Inspect the exact arithmetic, compiler version, and any unchecked blocks before confirming the finding or its severity.', 'Validate caller-controlled lengths and enforce a reasonable maximum before calculating buffer sizes or iterating.', 'Use checked arithmetic in Solidity 0.8+, or SafeMath for older compiler versions, unless unchecked operations have proven bounds.', 'Test zero, maximum supported values, insufficient output lengths, and overflow boundaries; consider a maintained hexadecimal conversion library.']"
+            }
+          },
+          {
+            "type": "Arithmetic",
+            "severity": "Medium",
+            "score": 2.25,
+            "confidence": 0.75,
+            "function": "or",
+            "line_start": 3954,
+            "line_end": 3965,
+            "evidence": [
+              "arithmetic update without explicit checked-safe pattern"
+            ],
+            "exploit_path": [
+              "attacker supplies values that trigger unchecked arithmetic",
+              "the contract updates a balance or counter without safe guards",
+              "overflow or underflow changes state unexpectedly",
+              "resulting state corruption can be exploited for value manipulation"
+            ],
+            "reasoning": {
+              "summary": "The finding suggests a possible arithmetic overflow or underflow in function `or`, but the evidence alone does not confirm a vulnerability or Medium severity. Solidity 0.8+ checks arithmetic by default unless it is inside an `unchecked` block; older versions generally allow wrapping. If `or` only performs bitwise OR, overflow and underflow do not apply.",
+              "exploit_scenario": "If an attacker can influence an arithmetic operand and the operation permits wrapping, they could supply an extreme value that makes a balance, counter, or limit wrap to an unintended value. This could bypass a restriction or corrupt accounting, depending on how the result is used. With Solidity 0.8+ checked arithmetic, the same input would normally revert; a denial-of-service risk would require showing that the revert blocks legitimate operations.",
+              "recommendation": "Inspect the actual operation, compiler version, operand types, and any `unchecked` blocks before confirming the finding. Use Solidity 0.8+ checked arithmetic, or SafeMath for older compilers. Validate inputs against business limits, justify any unchecked arithmetic with proven bounds, and add boundary-value tests for both arithmetic correctness and revert handling."
+            }
+          },
+          {
+            "type": "Arithmetic",
+            "severity": "Medium",
+            "score": 2.25,
+            "confidence": 0.75,
+            "function": "and",
+            "line_start": 3969,
+            "line_end": 3980,
+            "evidence": [
+              "arithmetic update without explicit checked-safe pattern"
+            ],
+            "exploit_path": [
+              "attacker supplies values that trigger unchecked arithmetic",
+              "the contract updates a balance or counter without safe guards",
+              "overflow or underflow changes state unexpectedly",
+              "resulting state corruption can be exploited for value manipulation"
+            ],
+            "reasoning": {
+              "summary": "The finding suggests a possible integer overflow or underflow in function `and`, but the evidence is insufficient to confirm a vulnerability or Medium severity. Solidity 0.8+ checks ordinary arithmetic by default unless it is inside an `unchecked` block; older versions and inline assembly require closer review. If `and` only performs bitwise AND, that operation does not itself overflow.",
+              "exploit_scenario": "If the function performs unchecked arithmetic on attacker-controlled values or reachable contract state, an attacker could supply boundary values that make a result wrap around. If that result controls balances, limits, or authorization, it could let the attacker bypass a restriction or obtain an incorrect balance. This attack requires a reachable unchecked calculation and a security-relevant use of its result; neither is established by the supplied evidence.",
+              "recommendation": "Inspect the exact expression, compiler version, input constraints, and downstream use. Use Solidity 0.8+ checked arithmetic outside `unchecked` blocks, or SafeMath for legacy Solidity where appropriate. Validate business-specific bounds and test boundary values. If the operation is purely bitwise AND or already checked, dismiss or revise the finding rather than adding unnecessary arithmetic guards."
+            }
+          },
+          {
+            "type": "Arithmetic",
+            "severity": "Medium",
+            "score": 2.25,
+            "confidence": 0.75,
+            "function": "remainingsRaw",
+            "line_start": 4349,
+            "line_end": 4355,
+            "evidence": [
+              "arithmetic update without explicit checked-safe pattern"
+            ],
+            "exploit_path": [
+              "attacker supplies values that trigger unchecked arithmetic",
+              "the contract updates a balance or counter without safe guards",
+              "overflow or underflow changes state unexpectedly",
+              "resulting state corruption can be exploited for value manipulation"
+            ],
+            "reasoning": {
+              "summary": "Potential arithmetic issue in remainingsRaw. If it calculates a remaining amount by subtracting consumed amounts from a limit, an out-of-range value could cause underflow. The finding is not confirmed without the code and compiler version: Solidity 0.8+ checks arithmetic by default unless unchecked or assembly is used.",
+              "exploit_scenario": "If an attacker can make the consumed amount exceed the available amount, an unchecked subtraction could wrap into a very large remaining balance. If other functions trust that result, the attacker might bypass limits or claim excess funds. With Solidity 0.8+ checked arithmetic, the same condition instead reverts and could disrupt dependent operations if the attacker can persistently trigger it.",
+              "recommendation": "Review the exact expression, compiler version, and any unchecked or assembly blocks. Enforce that consumed amounts cannot exceed the available amount before subtraction, and preserve that invariant in every state-changing path. Use Solidity 0.8+ checked arithmetic or SafeMath for older versions. Test zero, exact-limit, and over-limit cases, and verify how callers use the result."
+            }
+          },
+          {
+            "type": "ExternalCall",
+            "severity": "Medium",
+            "score": 2.1,
+            "confidence": 0.7,
+            "function": "uniTransfer",
+            "line_start": 839,
+            "line_end": 850,
+            "evidence": [
+              "external call without explicit success validation"
+            ],
+            "exploit_path": [
+              "attacker triggers the risky contract path",
+              "execution reaches the sensitive condition identified by the scanner",
+              "the vulnerable state transition can be abused for unintended behavior",
+              "the contract outcome diverges from expected safety assumptions"
+            ],
+            "reasoning": {
+              "summary": "uniTransfer may fail to detect an unsuccessful transfer, allowing execution to continue as if funds moved. The impact depends on the call type and surrounding accounting; the finding alone does not confirm exploitability.",
+              "exploit_scenario": "If uniTransfer ignores a low-level call's success flag or an ERC-20 transfer's false return value, a failed transfer may still be treated as successful. An attacker could exploit this if downstream logic credits a deposit, releases assets, or settles an obligation without actually receiving payment. This requires a reachable failure path and accounting that trusts the unchecked result. Standard high-level Solidity calls already propagate reverts, so the exact call must be reviewed.",
+              "recommendation": "For ERC-20 transfers, use a vetted SafeERC20 implementation to handle false returns and nonstandard tokens. For native-currency or other low-level calls, check the success flag and revert on failure. Ensure accounting cannot finalize after a failed transfer, and test reverting recipients, false-returning tokens, and tokens that return no data."
+            }
+          },
+          {
+            "type": "ExternalCall",
+            "severity": "Medium",
+            "score": 2.1,
+            "confidence": 0.7,
+            "function": "uniTransferFrom",
+            "line_start": 853,
+            "line_end": 871,
+            "evidence": [
+              "external call without explicit success validation"
+            ],
+            "exploit_path": [
+              "attacker triggers the risky contract path",
+              "execution reaches the sensitive condition identified by the scanner",
+              "the vulnerable state transition can be abused for unintended behavior",
+              "the contract outcome diverges from expected safety assumptions"
+            ],
+            "reasoning": {
+              "summary": "uniTransferFrom may treat an unsuccessful external transfer as successful because it does not explicitly validate the outcome. If subsequent logic assumes funds were received, this can cause incorrect accounting or asset loss. The finding is conditional: the call implementation and surrounding accounting must be reviewed to confirm exploitability.",
+              "exploit_scenario": "An attacker uses an accepted token whose transferFrom returns false without transferring funds. If uniTransferFrom ignores that result and the caller still credits a deposit, issues shares, or releases assets, the attacker may receive value without paying. For a low-level call, ignoring its success flag can similarly allow execution to continue after a reverted transfer. Exploitation depends on the supported tokens and downstream logic.",
+              "recommendation": "Use a vetted wrapper such as OpenZeppelin SafeERC20.safeTransferFrom for ERC-20 transfers. For other low-level calls, require call success and validate any expected return data. Update accounting only after transfer validation; if exact receipt matters, verify the recipient's balance increase and define handling for fee-on-transfer tokens. Add tests for false-returning, reverting, and no-return tokens."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "address": "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
+      "status": "ok",
+      "chain": {
+        "rpc_url": "https://ethereum.publicnode.com",
+        "block_number": 26400142,
+        "balance_wei": 0,
+        "bytecode_length": 27720
+      },
+      "source_status": "verified",
+      "analysis": {
+        "contract_name": "UniswapV2ERC20",
+        "scan_summary": {
+          "total_findings": 4,
+          "critical": 0,
+          "high": 0,
+          "medium": 4,
+          "low": 0
+        },
+        "agents": [
+          "planner",
+          "parser",
+          "graph",
+          "detector",
+          "reentrancy",
+          "access_control",
+          "arithmetic",
+          "oracle",
+          "validator",
+          "reasoner",
+          "reporter"
+        ],
+        "workflow": [
+          "planner",
+          "parser",
+          "graph",
+          "detector",
+          "reentrancy",
+          "access_control",
+          "arithmetic",
+          "oracle",
+          "validator",
+          "reasoner",
+          "reporter"
+        ],
+        "findings": [
+          {
+            "type": "Arithmetic",
+            "severity": "Medium",
+            "score": 2.25,
+            "confidence": 0.75,
+            "function": "permit",
+            "line_start": 187,
+            "line_end": 199,
+            "evidence": [
+              "arithmetic update without explicit checked-safe pattern"
+            ],
+            "exploit_path": [
+              "attacker supplies values that trigger unchecked arithmetic",
+              "the contract updates a balance or counter without safe guards",
+              "overflow or underflow changes state unexpectedly",
+              "resulting state corruption can be exploited for value manipulation"
+            ],
+            "reasoning": {
+              "summary": "The finding likely concerns a nonce increment or other arithmetic in permit. An unchecked nonce overflow could undermine replay protection, but the evidence alone does not establish a vulnerability. Solidity 0.8+ checks arithmetic by default unless it is inside an unchecked block; a missing explicit safe-math pattern is therefore not sufficient evidence.",
+              "exploit_scenario": "If a permit nonce can wrap around or be reset to a previously used value, an attacker could potentially replay an old signed approval while its deadline remains valid, regain an allowance, and transfer tokens using transferFrom. However, overflowing a standard uint256 nonce through ordinary increments is computationally infeasible. A practical attack would require additional conditions, such as a small nonce type, unsafe narrowing conversion, attacker-controlled arithmetic, or another way to reset or skip nonce values.",
+              "recommendation": "Inspect the exact arithmetic, compiler version, nonce type, casts, and unchecked blocks before confirming Medium severity. Use checked arithmetic or SafeMath on older Solidity versions, avoid unsafe narrowing conversions, and ensure nonces cannot wrap or reset. Prefer a vetted EIP-2612 implementation and test that successful permits consume a nonce, replay attempts fail, and boundary arithmetic reverts."
+            }
+          },
+          {
+            "type": "Arithmetic",
+            "severity": "Medium",
+            "score": 2.25,
+            "confidence": 0.75,
+            "function": "_update",
+            "line_start": 264,
+            "line_end": 277,
+            "evidence": [
+              "arithmetic update without explicit checked-safe pattern"
+            ],
+            "exploit_path": [
+              "attacker supplies values that trigger unchecked arithmetic",
+              "the contract updates a balance or counter without safe guards",
+              "overflow or underflow changes state unexpectedly",
+              "resulting state corruption can be exploited for value manipulation"
+            ],
+            "reasoning": {
+              "summary": "Potential integer overflow or underflow in _update could corrupt balances, supply, or other accounting values. The finding is not confirmed from this evidence alone: Solidity 0.8+ checks arithmetic by default outside unchecked blocks, so the absence of an explicit checked-safe pattern does not establish a vulnerability.",
+              "exploit_scenario": "If _update uses unchecked arithmetic or a Solidity version older than 0.8, an attacker might supply extreme amounts or repeat operations until a value exceeds its integer limit or a subtraction goes below zero. If reachable and not blocked by validation, the value could wrap around, potentially creating an inflated balance or bypassing accounting limits. With default Solidity 0.8+ checks, the same arithmetic would revert instead; any denial-of-service impact would require separate analysis.",
+              "recommendation": "Confirm the compiler version, affected operations, unchecked blocks, and attacker-controlled inputs. Use Solidity 0.8+ checked arithmetic, or a vetted SafeMath library for older compilers. Validate sufficient balances and enforce relevant accounting limits before updates. Add boundary tests and fuzz tests for zero, maximum values, insufficient balances, and accounting invariants. Reassess the Medium severity once reachability and impact are established."
+            }
+          },
+          {
+            "type": "OracleRisk",
+            "severity": "Medium",
+            "score": 2.9,
+            "confidence": 0.68,
+            "function": "permit",
+            "line_start": 187,
+            "line_end": 199,
+            "evidence": [
+              "time- or price-sensitive condition depending on external data"
+            ],
+            "exploit_path": [
+              "attacker manipulates price or time-dependent inputs",
+              "the contract relies on external data without robust validation",
+              "a crafted input shifts protocol logic in the attacker\u2019s favor",
+              "execution path becomes economically exploitable"
+            ],
+            "reasoning": {
+              "summary": "The reported OracleRisk is not confirmed by the evidence provided. A standard permit function checks a signed deadline against block.timestamp; this alone is not a price-oracle vulnerability. Medium severity may be justified if custom permit logic relies on manipulable external data to authorize token allowances.",
+              "exploit_scenario": "If permit uses an external price or other mutable value as an authorization condition, an attacker could manipulate that value or exploit a stale update, then submit an otherwise valid signed permit while the condition incorrectly passes. This could enable an allowance the signer expected to remain blocked. The attacker would still need a valid signature and could not exceed its signed permissions. If the only dependency is a normal timestamp-based deadline, the supplied evidence does not establish this attack.",
+              "recommendation": "Inspect the exact external dependency before accepting the finding. For price-dependent checks, validate feed freshness, reject invalid values, and use manipulation-resistant sources. Keep standard permit protections: signature verification, nonce consumption, domain separation, and deadline enforcement. Test stale-data and boundary cases; do not classify normal deadline enforcement alone as an oracle vulnerability."
+            }
+          },
+          {
+            "type": "OracleRisk",
+            "severity": "Medium",
+            "score": 2.9,
+            "confidence": 0.68,
+            "function": "_update",
+            "line_start": 264,
+            "line_end": 277,
+            "evidence": [
+              "time- or price-sensitive condition depending on external data"
+            ],
+            "exploit_path": [
+              "attacker manipulates price or time-dependent inputs",
+              "the contract relies on external data without robust validation",
+              "a crafted input shifts protocol logic in the attacker\u2019s favor",
+              "execution path becomes economically exploitable"
+            ],
+            "reasoning": {
+              "summary": "Potential oracle risk in _update: a time- or price-sensitive condition relies on external data that may be manipulated, stale, or unavailable. The reported Medium severity is plausible, but the finding cannot be confirmed without the implementation and oracle configuration.",
+              "exploit_scenario": "If _update trusts a manipulable price, an attacker could temporarily distort the underlying market, call the function while the distorted price satisfies its condition, and then reverse the trade. This could cause an incorrect state update or allow an unintended economic benefit. If the issue is stale data instead, an attacker could call _update before the oracle refreshes and exploit the difference between the reported value and current conditions. Feasibility depends on the data source, validation checks, and what _update changes.",
+              "recommendation": "['Use a manipulation-resistant oracle appropriate to the asset and market liquidity; avoid relying solely on a spot price from a single pool.', 'Validate data freshness, response completeness, and acceptable value ranges; reject stale or invalid observations.', 'Apply suitable deviation limits and circuit breakers, and ensure updates fail safely when external data is unavailable.', 'Test _update against price manipulation, stale observations, and timing-boundary cases.']"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "address": "0x0d4a11d5EEaaC28EC3F61d100daF4dF2A0d4cB6A",
+      "status": "no_code",
+      "chain": {
+        "rpc_url": "https://ethereum.publicnode.com",
+        "block_number": 26400146,
+        "balance_wei": 0,
+        "bytecode_length": 2
+      },
+      "analysis": {
+        "contract_name": "UnknownContract",
+        "scan_summary": {
+          "total_findings": 0
+        },
+        "findings": []
+      }
+    },
+    {
+      "address": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+      "status": "ok",
+      "chain": {
+        "rpc_url": "https://ethereum.publicnode.com",
+        "block_number": 26400146,
+        "balance_wei": 0,
+        "bytecode_length": 22588
+      },
+      "source_status": "verified",
+      "analysis": {
+        "contract_name": "UniswapV2ERC20",
+        "scan_summary": {
+          "total_findings": 4,
+          "critical": 0,
+          "high": 0,
+          "medium": 4,
+          "low": 0
+        },
+        "agents": [
+          "planner",
+          "parser",
+          "graph",
+          "detector",
+          "reentrancy",
+          "access_control",
+          "arithmetic",
+          "oracle",
+          "validator",
+          "reasoner",
+          "reporter"
+        ],
+        "workflow": [
+          "planner",
+          "parser",
+          "graph",
+          "detector",
+          "reentrancy",
+          "access_control",
+          "arithmetic",
+          "oracle",
+          "validator",
+          "reasoner",
+          "reporter"
+        ],
+        "findings": [
+          {
+            "type": "Arithmetic",
+            "severity": "Medium",
+            "score": 2.25,
+            "confidence": 0.75,
+            "function": "permit",
+            "line_start": 183,
+            "line_end": 195,
+            "evidence": [
+              "arithmetic update without explicit checked-safe pattern"
+            ],
+            "exploit_path": [
+              "attacker supplies values that trigger unchecked arithmetic",
+              "the contract updates a balance or counter without safe guards",
+              "overflow or underflow changes state unexpectedly",
+              "resulting state corruption can be exploited for value manipulation"
+            ],
+            "reasoning": {
+              "summary": "The evidence alone does not establish an exploitable arithmetic flaw in permit. Risk depends on the arithmetic involved, the Solidity version, and whether unchecked arithmetic is used. Solidity 0.8+ checks ordinary arithmetic by default; older versions generally allow wrapping.",
+              "exploit_scenario": "If permit increments a nonce using wrapping arithmetic, an attacker could theoretically exhaust its range and reuse an old signed permit once the nonce repeats, provided the signature is still valid and all other checks pass. This is not practically feasible for a uint256 nonce. Narrow nonce types or other attacker-controlled arithmetic could create more realistic risks, but the implementation is needed to confirm an attack path or justify Medium severity.",
+              "recommendation": "Inspect the exact operation, operand types, compiler version, and any unchecked blocks. Use checked arithmetic in Solidity 0.8+ or SafeMath for older versions, avoid narrowing casts that truncate values, and keep permit nonces as uint256. Verify that each successful permit consumes exactly one nonce, that signature and deadline checks are correct, and that replay and boundary-value tests pass. Reassess severity if no reachable arithmetic failure exists."
+            }
+          },
+          {
+            "type": "Arithmetic",
+            "severity": "Medium",
+            "score": 2.25,
+            "confidence": 0.75,
+            "function": "_update",
+            "line_start": 368,
+            "line_end": 381,
+            "evidence": [
+              "arithmetic update without explicit checked-safe pattern"
+            ],
+            "exploit_path": [
+              "attacker supplies values that trigger unchecked arithmetic",
+              "the contract updates a balance or counter without safe guards",
+              "overflow or underflow changes state unexpectedly",
+              "resulting state corruption can be exploited for value manipulation"
+            ],
+            "reasoning": {
+              "summary": "Potential integer overflow or underflow in _update, but the finding is unconfirmed without the code and compiler version. Solidity 0.8+ checks arithmetic by default unless it is inside an unchecked block, so the absence of an explicit checked-safe pattern alone does not establish a vulnerability or Medium severity.",
+              "exploit_scenario": "If _update uses unchecked arithmetic or a pre-0.8 compiler, an attacker may be able to submit a reachable transfer, mint, or burn that pushes a balance or supply below zero or above its maximum value. The value could wrap, potentially creating an inflated balance or corrupting accounting. Exploitation requires attacker-controlled inputs and missing validation; with Solidity 0.8+ checked arithmetic, the operation normally reverts instead.",
+              "recommendation": "Verify the compiler version, arithmetic operations, and any unchecked blocks. Use Solidity 0.8+ checked arithmetic, or a vetted SafeMath library for older versions. Validate balances and supply limits before updating state, and retain unchecked arithmetic only where safety is proven. Add boundary tests and invariant tests covering transfers, minting, burning, and self-transfers."
+            }
+          },
+          {
+            "type": "OracleRisk",
+            "severity": "Medium",
+            "score": 2.9,
+            "confidence": 0.68,
+            "function": "permit",
+            "line_start": 183,
+            "line_end": 195,
+            "evidence": [
+              "time- or price-sensitive condition depending on external data"
+            ],
+            "exploit_path": [
+              "attacker manipulates price or time-dependent inputs",
+              "the contract relies on external data without robust validation",
+              "a crafted input shifts protocol logic in the attacker\u2019s favor",
+              "execution path becomes economically exploitable"
+            ],
+            "reasoning": {
+              "summary": "This is a potential oracle-dependency issue, but the evidence is insufficient to confirm a Medium-severity vulnerability. A standard permit function checks a signed deadline against block.timestamp and does not require a price oracle; that check alone is not an oracle risk.",
+              "exploit_scenario": "If this permit implementation uses an external price or time source to decide whether to grant an allowance, an attacker could manipulate that source or exploit stale data so an otherwise invalid authorization passes. The attacker could then spend tokens within the granted allowance. This requires a valid signature unless a separate signature-validation flaw exists. If the only condition is a standard signed deadline, the described attack is not established.",
+              "recommendation": "Inspect the implementation and identify the exact external dependency before confirming the finding. For price-dependent checks, use manipulation-resistant feeds and validate freshness, positive values, and failure handling. For ordinary permit expiry, use block.timestamp with a signed deadline and enforce signature validity, nonce consumption, and domain separation. Do not classify a normal deadline check alone as an oracle vulnerability."
+            }
+          },
+          {
+            "type": "OracleRisk",
+            "severity": "Medium",
+            "score": 2.9,
+            "confidence": 0.68,
+            "function": "_update",
+            "line_start": 368,
+            "line_end": 381,
+            "evidence": [
+              "time- or price-sensitive condition depending on external data"
+            ],
+            "exploit_path": [
+              "attacker manipulates price or time-dependent inputs",
+              "the contract relies on external data without robust validation",
+              "a crafted input shifts protocol logic in the attacker\u2019s favor",
+              "execution path becomes economically exploitable"
+            ],
+            "reasoning": {
+              "summary": "Potential oracle manipulation or stale-data risk in _update. A time- or price-sensitive condition depends on external data, which may let an attacker influence when an update occurs or the value it records. The Medium severity is provisional: exploitability depends on the oracle source, validation checks, and how the result is used.",
+              "exploit_scenario": "If _update reads a manipulable spot price, an attacker could use a flash loan or large trade to temporarily move that price, call _update while the condition is satisfied, and then reverse the trade. If the resulting value controls pricing, collateral, rewards, or settlement, the attacker could profit from the incorrect update. Alternatively, stale oracle data could allow an update under outdated market conditions. These paths require confirmation from the implementation.",
+              "recommendation": "['Use a manipulation-resistant oracle rather than a single-pool spot price; consider a sufficiently long TWAP where appropriate.', 'Reject invalid, nonpositive, or stale prices and validate oracle round completion where applicable.', 'Apply deviation limits and pause sensitive updates when feeds disagree or become unavailable.', 'Test _update against flash-loan price manipulation, stale data, oracle failures, and timing-boundary conditions.']"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "address": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+      "status": "ok",
+      "chain": {
+        "rpc_url": "https://ethereum.publicnode.com",
+        "block_number": 26400150,
+        "balance_wei": 0,
+        "bytecode_length": 25136
+      },
+      "source_status": "verified",
+      "analysis": {
+        "contract_name": "Uni",
+        "scan_summary": {
+          "total_findings": 2,
+          "critical": 0,
+          "high": 0,
+          "medium": 2,
+          "low": 0
+        },
+        "agents": [
+          "planner",
+          "parser",
+          "graph",
+          "detector",
+          "reentrancy",
+          "access_control",
+          "arithmetic",
+          "oracle",
+          "validator",
+          "reasoner",
+          "reporter"
+        ],
+        "workflow": [
+          "planner",
+          "parser",
+          "graph",
+          "detector",
+          "reentrancy",
+          "access_control",
+          "arithmetic",
+          "oracle",
+          "validator",
+          "reasoner",
+          "reporter"
+        ],
+        "findings": [
+          {
+            "type": "Arithmetic",
+            "severity": "Medium",
+            "score": 2.25,
+            "confidence": 0.75,
+            "function": "delegateBySig",
+            "line_start": 442,
+            "line_end": 451,
+            "evidence": [
+              "arithmetic update without explicit checked-safe pattern"
+            ],
+            "exploit_path": [
+              "attacker supplies values that trigger unchecked arithmetic",
+              "the contract updates a balance or counter without safe guards",
+              "overflow or underflow changes state unexpectedly",
+              "resulting state corruption can be exploited for value manipulation"
+            ],
+            "reasoning": {
+              "summary": "The finding flags potentially unchecked arithmetic in delegateBySig, but the evidence alone does not establish an exploitable Medium-severity vulnerability. Solidity 0.8+ checks arithmetic by default outside unchecked blocks. The affected expression, compiler version, and surrounding validation must be reviewed.",
+              "exploit_scenario": "If a signature nonce or delegation counter can wrap around, an attacker might exploit the incorrect value to bypass replay protection or corrupt delegation accounting. For example, nonce wraparound could make an old signed delegation valid again if all other signature checks still pass. However, overflowing a uint256 nonce through ordinary increments is generally impractical, so a credible attack requires a reachable boundary condition, a narrower integer type, or another way to influence the arithmetic.",
+              "recommendation": "Identify the exact arithmetic operation and verify whether it is already checked. Use Solidity 0.8+ checked arithmetic, remove unsafe unchecked blocks, or use SafeMath on older compilers. Validate bounds before narrowing integer casts, since casts can truncate even in Solidity 0.8+. Verify that signatures bind the signer, nonce, expiry, and domain, and consume each nonce atomically. Add boundary and replay tests, and reassess severity based on demonstrated reachability and impact."
+            }
+          },
+          {
+            "type": "OracleRisk",
+            "severity": "Medium",
+            "score": 2.9,
+            "confidence": 0.68,
+            "function": "mint",
+            "line_start": 297,
+            "line_end": 316,
+            "evidence": [
+              "time- or price-sensitive condition depending on external data"
+            ],
+            "exploit_path": [
+              "attacker manipulates price or time-dependent inputs",
+              "the contract relies on external data without robust validation",
+              "a crafted input shifts protocol logic in the attacker\u2019s favor",
+              "execution path becomes economically exploitable"
+            ],
+            "reasoning": {
+              "summary": "The mint function appears to depend on external price or timing data. If that data is manipulable, stale, or insufficiently validated, minting may occur at an incorrect valuation or outside the intended conditions. The Medium severity is provisional because no implementation details were provided.",
+              "exploit_scenario": "An attacker could temporarily manipulate the referenced price source or wait for an outdated oracle value, then call mint while the reported value is favorable. Depending on the pricing formula, this could let them receive too many tokens or provide too little backing. They could then sell or redeem the tokens for profit, leaving the protocol or other users with the loss. This requires the mint logic to accept the compromised or stale data without adequate checks.",
+              "recommendation": "Use a manipulation-resistant oracle appropriate to the asset. Validate price positivity, update timestamps, freshness, and feed-specific round status where applicable. Avoid relying on a single spot price; use suitable aggregation or time-weighted pricing. Add deviation limits and pause minting when oracle data is invalid or unavailable. Test stale updates, abrupt price changes, and minting near time-condition boundaries."
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

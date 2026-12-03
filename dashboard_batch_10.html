@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Agentic Vulnerability Dashboard - 10 Contracts</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+.wrap { max-width: 1400px; margin: 36px auto; padding: 24px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 18px; }
+.card { background: #111827; border: 1px solid #334155; border-radius: 12px; padding: 18px; }
+.card span { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #94a3b8; }
+.card strong { display: block; margin-top: 8px; font-size: 1.5rem; }
+table { width: 100%; border-collapse: collapse; background: #111827; }
+th, td { padding: 12px 14px; border-bottom: 1px solid #334155; text-align: left; }
+th { background: #0b1220; color: #cbd5e1; }
+.badge { display: inline-block; padding: 5px 8px; border-radius: 999px; font-size: 12px; font-weight: bold; }
+.status-ok { background: #14532d; color: #dcfce7; }
+.status-no_code { background: #4b5563; color: #e5e7eb; }
+.status-bytecode_only { background: #78350f; color: #fef3c7; }
+.status-error { background: #7f1d1d; color: #fee2e2; }
+</style>
+</head><body>
+<div class="wrap">
+<h1>Agentic Vulnerability Dashboard - 10 Contract Live Batch</h1>
+<div class="cards">
+  <div class="card"><span>Contracts scanned</span><strong>10</strong></div>
+  <div class="card"><span>Verified source</span><strong>9</strong></div>
+  <div class="card"><span>Total findings</span><strong>37</strong></div>
+  <div class="card"><span>High-risk contracts</span><strong>5</strong></div>
+</div>
+<table>
+<thead><tr><th>Address</th><th>Contract</th><th>Status</th><th>Source</th><th>Findings</th><th>Records</th></tr></thead>
+<tbody>
+<tr><td>0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2</td><td>WETH9</td><td>ok</td><td>verified</td><td>3</td><td>3</td></tr><tr><td>0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48</td><td>Proxy</td><td>ok</td><td>verified</td><td>0</td><td>0</td></tr><tr><td>0x6B175474E89094C44Da98b954EedeAC495271d0F</td><td>LibNote</td><td>ok</td><td>verified</td><td>0</td><td>0</td></tr><tr><td>0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D</td><td>UniswapV2Router02</td><td>ok</td><td>verified</td><td>4</td><td>4</td></tr><tr><td>0xE592427A0AEce92De3Edee1F18E0157C05861564</td><td>SwapRouter</td><td>ok</td><td>verified</td><td>9</td><td>9</td></tr><tr><td>0x1111111254EEB25477B68fb85Ed929f73A960582</td><td>EthReceiver</td><td>ok</td><td>verified</td><td>11</td><td>11</td></tr><tr><td>0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f</td><td>UniswapV2ERC20</td><td>ok</td><td>verified</td><td>4</td><td>4</td></tr><tr><td>0x0d4a11d5EEaaC28EC3F61d100daF4dF2A0d4cB6A</td><td>UnknownContract</td><td>no_code</td><td>unknown</td><td>0</td><td>0</td></tr><tr><td>0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc</td><td>UniswapV2ERC20</td><td>ok</td><td>verified</td><td>4</td><td>4</td></tr><tr><td>0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984</td><td>Uni</td><td>ok</td><td>verified</td><td>2</td><td>2</td></tr>
+</tbody>
+</table>
+</div>
+</body></html>

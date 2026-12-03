@@ -1,0 +1,12 @@
+{
+  "contracts": 20,
+  "framework_iterations": 3,
+  "framework_total_findings": 43.0,
+  "slither_total_findings": 411,
+  "mythril_completed_findings": 2,
+  "framework_max_std_findings": 0.0,
+  "all_framework_status_consistent": true,
+  "mythril_timeouts": 3,
+  "mythril_no_source": 3,
+  "slither_compiler_unavailable": 6
+}

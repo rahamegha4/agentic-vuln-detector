@@ -1,0 +1,55 @@
+{
+  "dataset": "SmartBugs Curated subset",
+  "evaluation_unit": "one-to-one finding and ground-truth label match",
+  "note": "LLM reasoning is ablated independently of matching: it enriches findings but does not alter detector labels.",
+  "stages": [
+    {
+      "stage": "deterministic_without_validation",
+      "contracts_evaluated": 121,
+      "finding_count": 266,
+      "mean_findings_per_contract": 2.1983,
+      "elapsed_seconds": 0.6518,
+      "llm_calls": 0,
+      "fallback_calls": 0,
+      "tp": 108,
+      "fp": 158,
+      "fn": 50,
+      "precision": 0.406,
+      "recall": 0.6835,
+      "f1": 0.5094,
+      "label": "Deterministic detection without agent validation"
+    },
+    {
+      "stage": "agent_validation",
+      "contracts_evaluated": 121,
+      "finding_count": 266,
+      "mean_findings_per_contract": 2.1983,
+      "elapsed_seconds": 0.6512,
+      "llm_calls": 0,
+      "fallback_calls": 0,
+      "tp": 108,
+      "fp": 158,
+      "fn": 50,
+      "precision": 0.406,
+      "recall": 0.6835,
+      "f1": 0.5094,
+      "label": "Detection with agent-based validation"
+    },
+    {
+      "stage": "agent_validation_llm",
+      "contracts_evaluated": 121,
+      "finding_count": 266,
+      "mean_findings_per_contract": 2.1983,
+      "elapsed_seconds": 0.7012,
+      "llm_calls": 266,
+      "fallback_calls": 266,
+      "tp": 108,
+      "fp": 158,
+      "fn": 50,
+      "precision": 0.406,
+      "recall": 0.6835,
+      "f1": 0.5094,
+      "label": "Detection with agent validation and LLM-assisted reasoning"
+    }
+  ]
+}
