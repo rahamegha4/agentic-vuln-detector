@@ -1,4 +1,5 @@
 import json
+import argparse
 import sys
 import time
 from pathlib import Path
@@ -9,6 +10,7 @@ from agentic_vuln_detector.detectors import detect_contract_vulnerabilities
 from agentic_vuln_detector.parser import parse_contract
 from agentic_vuln_detector.agent import validate_findings
 from agentic_vuln_detector.reasoning import LLMReasoner
+from evaluation_split import load_split_index
 
 ROOT = Path('/Users/ashishraha/AI Detector')
 GT_DIR = ROOT / 'ground_truth'
@@ -54,42 +56,17 @@ def deduplicate(findings):
 
 
 def match_findings(findings, gt_entries, source):
-    contract = parse_contract(source)
-
-    gt_enriched = []
-    for gt_index, gt in enumerate(gt_entries):
-        gt_lines = [int(line) for line in gt.get('lines', [])]
-        functions = []
-        for line in gt_lines:
-            for func in contract.functions:
-                if func.start_line <= line <= func.end_line:
-                    functions.append(func.name)
-                    break
-        gt_enriched.append({
-            'index': gt_index,
-            'category': gt['category'],
-            'lines': gt_lines,
-            'functions': sorted(set(functions)),
-        })
-
+    gt_entries = [{'category': item['category'], 'lines': [int(x) for x in item.get('lines', [])]} for item in gt_entries]
     candidates = []
     for finding_index, finding in enumerate(findings):
         finding_category = CATEGORY_MAP.get(finding.type, 'other')
-        for gt in gt_enriched:
+        for gt_index, gt in enumerate(gt_entries):
             if finding_category != gt['category']:
                 continue
-
-            finding_function = finding.function
-            gt_function_match = bool(gt['functions'] and finding_function in gt['functions'])
-
-            overlap = 0
-            for gt_line in gt['lines']:
-                if finding.line_start <= gt_line <= finding.line_end:
-                    overlap = max(overlap, 1)
-
-            if overlap or gt_function_match:
-                score = 100 + (50 if gt_function_match else 0) + (20 if overlap else 0)
-                candidates.append((score, finding_index, gt['index']))
+            overlap = any(finding.line_start <= line <= finding.line_end for line in gt['lines'])
+            distance = min((max(finding.line_start - line, line - finding.line_end, 0) for line in gt['lines']), default=10**9)
+            if overlap or distance <= 1:
+                candidates.append((100 + (10 if overlap else 0), finding_index, gt_index))
 
     candidates.sort(reverse=True)
     matched_findings = set()
@@ -102,7 +79,7 @@ def match_findings(findings, gt_entries, source):
 
     tp = len(matched_findings)
     fp = len(findings) - tp
-    fn = len(gt_enriched) - len(matched_gt)
+    fn = len(gt_entries) - len(matched_gt)
     return tp, fp, fn
 
 
@@ -112,6 +89,8 @@ def run_stage(index, stage):
     elapsed_seconds = 0.0
     llm_calls = 0
     fallback_calls = 0
+    explanations_with_summary = 0
+    explanations_with_recommendation = 0
 
     for item in index:
         source_path = GT_DIR / item['path']
@@ -126,7 +105,7 @@ def run_stage(index, stage):
         findings = deduplicate(findings)
 
         if stage in {'agent_validation', 'agent_validation_llm'}:
-            findings = validate_findings(findings)
+            findings = validate_findings(findings, source)
 
         if stage == 'agent_validation_llm':
             reasoner = LLMReasoner()
@@ -139,7 +118,9 @@ def run_stage(index, stage):
                     'evidence': finding.evidence,
                 })
                 finding.reasoning = reasoning
-                if not reasoner.api_key:
+                explanations_with_summary += bool(reasoning.get('summary'))
+                explanations_with_recommendation += bool(reasoning.get('recommendation'))
+                if reasoner.last_used_fallback:
                     fallback_calls += 1
 
         elapsed_seconds += time.perf_counter() - started
@@ -162,12 +143,14 @@ def run_stage(index, stage):
         'elapsed_seconds': round(elapsed_seconds, 4),
         'llm_calls': llm_calls,
         'fallback_calls': fallback_calls,
+        'explanations_with_summary': explanations_with_summary,
+        'explanations_with_recommendation': explanations_with_recommendation,
         **metrics(tp, fp, fn),
     }
 
 
-def evaluate():
-    index = json.loads(INDEX_PATH.read_text(encoding='utf-8'))
+def evaluate(split='development', final_evaluation=False):
+    index = load_split_index(split, final_evaluation=final_evaluation)
 
     stages = {
         'deterministic_without_validation': 'Deterministic detection without agent validation',
@@ -182,14 +165,20 @@ def evaluate():
         results.append(result)
 
     summary = {
-        'dataset': 'SmartBugs Curated subset',
+        'dataset': f'SmartBugs Curated {split} split',
+        'evaluation_split': split,
         'evaluation_unit': 'one-to-one finding and ground-truth label match',
         'note': 'LLM reasoning is ablated independently of matching: it enriches findings but does not alter detector labels.',
         'stages': results,
     }
-    OUTPUT_PATH.write_text(json.dumps(summary, indent=2), encoding='utf-8')
+    output_path = GT_DIR / f'ablation_{split}_evaluation.json'
+    output_path.write_text(json.dumps(summary, indent=2), encoding='utf-8')
     print(json.dumps(summary, indent=2))
 
 
 if __name__ == '__main__':
-    evaluate()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--split', choices=('development', 'heldout', 'all'), default='development')
+    parser.add_argument('--final-evaluation', action='store_true')
+    args = parser.parse_args()
+    evaluate(args.split, final_evaluation=args.final_evaluation)

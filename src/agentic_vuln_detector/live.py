@@ -103,7 +103,9 @@ class LiveContractValidator:
                 if raw_source:
                     if isinstance(raw_source, str) and raw_source.startswith("{{"):
                         try:
-                            parsed = json.loads(raw_source)
+                            # Etherscan serializes Standard JSON input/output
+                            # with one extra brace pair around the JSON object.
+                            parsed = json.loads(raw_source[1:-1])
                             if isinstance(parsed, dict) and parsed.get("sources"):
                                 source = self._extract_source_from_metadata(parsed)
                                 if source:

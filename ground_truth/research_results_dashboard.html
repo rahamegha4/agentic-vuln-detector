@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>EviGate Research Results Dashboard</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07111f;
+      --panel: #0e1b2d;
+      --panel-2: #12233a;
+      --line: #263a53;
+      --text: #e6eef8;
+      --muted: #9db0c7;
+      --cyan: #67e8f9;
+      --green: #6ee7b7;
+      --amber: #fbbf24;
+      --red: #fb7185;
+      --violet: #c4b5fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 12% 0%, #173050 0, transparent 38%), var(--bg);
+      color: var(--text);
+      font: 15px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .shell { max-width: 1240px; margin: 0 auto; padding: 44px 24px 64px; }
+    .eyebrow { color: var(--cyan); font-size: .76rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    header { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; margin-bottom: 30px; }
+    h1 { margin: 8px 0 8px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.08; letter-spacing: -.04em; }
+    h2 { margin: 0 0 7px; font-size: 1.18rem; letter-spacing: -.015em; }
+    h3 { margin: 0; font-size: .96rem; }
+    p { margin: 0; color: var(--muted); }
+    .subhead { max-width: 760px; font-size: 1.02rem; }
+    .stamp { flex: 0 0 auto; color: var(--muted); font-size: .86rem; text-align: right; }
+    .badge { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: #102139; color: var(--cyan); border-radius: 999px; padding: 7px 11px; font-size: .78rem; font-weight: 700; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px #6ee7b766; }
+    .grid { display: grid; gap: 16px; }
+    .summary { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 18px; }
+    .card, .panel { border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(145deg, #102139, var(--panel)); box-shadow: 0 14px 36px #0000001c; }
+    .card { padding: 20px; min-height: 128px; }
+    .card .label { color: var(--muted); font-size: .76rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+    .card .value { display: block; margin-top: 9px; font-size: 2rem; font-weight: 800; letter-spacing: -.04em; }
+    .card .detail { margin-top: 4px; color: var(--muted); font-size: .84rem; }
+    .two-col { grid-template-columns: 1.08fr .92fr; align-items: start; }
+    .panel { padding: 22px; margin-top: 16px; }
+    .panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+    .panel-head p { font-size: .88rem; }
+    .tag { border-radius: 7px; padding: 4px 8px; background: #132c47; color: var(--cyan); font-size: .72rem; font-weight: 750; white-space: nowrap; }
+    .tag.warn { color: var(--amber); background: #372b11; }
+    .tag.good { color: var(--green); background: #103427; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 12px 10px; text-align: left; vertical-align: middle; border-bottom: 1px solid #22354b; }
+    th { color: var(--muted); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 750; }
+    td { font-size: .89rem; }
+    tr:last-child td { border-bottom: 0; }
+    .rate { display: flex; align-items: center; gap: 10px; min-width: 128px; }
+    .track { height: 7px; flex: 1; background: #21344b; border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #22d3ee, #6ee7b7); }
+    .fill.zero { background: #fb7185; }
+    .rate strong { min-width: 44px; font-variant-numeric: tabular-nums; }
+    .metric-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .metric-mini { background: #0a1728; border: 1px solid #22354b; border-radius: 12px; padding: 15px; }
+    .metric-mini span { display: block; color: var(--muted); font-size: .75rem; }
+    .metric-mini strong { display: block; margin: 5px 0 3px; font-size: 1.45rem; }
+    .metric-mini small { color: var(--muted); }
+    .policy { display: grid; grid-template-columns: 38px 1fr; gap: 13px; padding: 14px 0; border-top: 1px solid #22354b; }
+    .policy:first-of-type { border-top: 0; }
+    .num { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #12324b; color: var(--cyan); font-weight: 800; }
+    .policy strong { display: block; margin-bottom: 2px; }
+    .policy p { font-size: .86rem; }
+    .callout { padding: 14px 16px; border-left: 3px solid var(--amber); background: #211d12; border-radius: 0 10px 10px 0; color: #e8d8ae; font-size: .87rem; }
+    .callout strong { color: #ffdf86; }
+    .foot { color: var(--muted); font-size: .8rem; margin-top: 18px; }
+    .foot a { color: var(--cyan); text-decoration: none; }
+    @media (max-width: 900px) { .summary, .metric-cards { grid-template-columns: repeat(2, 1fr); } .two-col { grid-template-columns: 1fr; } header { align-items: flex-start; flex-direction: column; } .stamp { text-align: left; } }
+    @media (max-width: 560px) { .shell { padding: 28px 14px 44px; } .summary, .metric-cards { grid-template-columns: 1fr 1fr; gap: 10px; } .card { padding: 15px; min-height: 112px; } .card .value { font-size: 1.65rem; } .panel { padding: 15px; overflow-x: auto; } table { min-width: 560px; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div>
+        <div class="eyebrow">Research evaluation · SmartBugs Curated</div>
+        <h1>Updated results</h1>
+        <p class="subhead">The default scan pipeline combines deterministic findings with independent source-only LLM detections. Explanation grounding was checked on the 40-case blinded development sample.</p>
+      </div>
+      <div class="stamp"><span class="badge"><span class="dot"></span> Tests passing · 58/58</span><div style="margin-top:10px">Updated 23 Dec 2026</div></div>
+    </header>
+
+    <section class="grid summary" aria-label="Key results">
+      <article class="card"><div class="label">LLM meaningful grounding</div><strong class="value">40 / 40</strong><div class="detail">Passed line, invented-symbol, and remediation checks</div></article>
+      <article class="card"><div class="label">LLM category remediation</div><strong class="value">100%</strong><div class="detail">40 of 40 remediations matched the category</div></article>
+      <article class="card"><div class="label">Fallback category remediation</div><strong class="value">100%</strong><div class="detail">40 of 40 fixed category remediations matched</div></article>
+      <article class="card"><div class="label">Held-out majority hybrid F1</div><strong class="value">0.673</strong><div class="detail">46 alerts · 36 TP / 10 FP · 95% CI 0.5625–0.7925</div></article>
+    </section>
+
+    <section class="grid two-col">
+      <article class="panel">
+        <div class="panel-head"><div><h2>Explanation grounding</h2><p>40 LLM explanations compared with 40 deterministic fallback explanations</p></div><span class="tag">Rule-based audit</span></div>
+        <table>
+          <thead><tr><th>Criterion</th><th>LLM explanation</th><th>Fallback</th></tr></thead>
+          <tbody>
+            <tr><td>Correct function named</td><td><div class="rate"><div class="track"><div class="fill" style="width:100%"></div></div><strong>40/40</strong></div></td><td><div class="rate"><div class="track"><div class="fill" style="width:100%"></div></div><strong>40/40</strong></div></td></tr>
+            <tr><td>Correct or nearby line cited</td><td><div class="rate"><div class="track"><div class="fill" style="width:100%"></div></div><strong>40/40</strong></div></td><td><div class="rate"><div class="track"><div class="fill" style="width:100%"></div></div><strong>40/40</strong></div></td></tr>
+            <tr><td>Correct vulnerability category named</td><td><div class="rate"><div class="track"><div class="fill" style="width:100%"></div></div><strong>40/40</strong></div></td><td><div class="rate"><div class="track"><div class="fill" style="width:100%"></div></div><strong>40/40</strong></div></td></tr>
+            <tr><td>No nonexistent code identifiers detected</td><td><div class="rate"><div class="track"><div class="fill" style="width:100%"></div></div><strong>40/40</strong></div></td><td><div class="rate"><div class="track"><div class="fill" style="width:100%"></div></div><strong>40/40</strong></div></td></tr>
+            <tr><td>Category-appropriate remediation</td><td><div class="rate"><div class="track"><div class="fill" style="width:100%"></div></div><strong>40/40</strong></div></td><td><div class="rate"><div class="track"><div class="fill" style="width:100%"></div></div><strong>40/40</strong></div></td></tr>
+            <tr><td>Passed every criterion</td><td><div class="rate"><div class="track"><div class="fill" style="width:100%"></div></div><strong>40/40</strong></div></td><td><div class="rate"><div class="track"><div class="fill" style="width:100%"></div></div><strong>40/40</strong></div></td></tr>
+          </tbody>
+        </table>
+        <div class="callout" style="margin-top:16px"><strong>Refined audit:</strong> All 40 LLM and fallback explanations cite a finding line or nearby range, contain no detected nonexistent code identifiers, and use category-appropriate remediation. Function and category checks are supplied to the generator and are instruction-following checks, not independent semantic proof.</div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head"><div><h2>Default finding policy</h2><p>Detector findings remain the only possible output candidates.</p></div><span class="tag good">2-of-3 agreement</span></div>
+        <div class="policy"><div class="num">1</div><div><strong>Deterministic detectors propose</strong><p>Candidate findings are generated and validated before the LLM filter.</p></div></div>
+        <div class="policy"><div class="num">2</div><div><strong>LLM independently corroborates</strong><p>Three comment-stripped source-only scans run without seeing EviGate candidates. Keep a deterministic finding only when at least two successful runs match its category and line range within one line.</p></div></div>
+        <div class="policy"><div class="num">3</div><div><strong>Reporter emits survivors</strong><p>Reasoning and reporting run only on findings that survive the filter.</p></div></div>
+        <div class="policy"><div class="num">4</div><div><strong>Fail open on uncertainty</strong><p>If any of the three contract-level calls is unavailable or malformed, retain all deterministic findings for that contract.</p></div></div>
+        <div class="callout" style="margin-top:12px"><strong>Human-review fields:</strong> none were present in runtime framework reports; operational scan/source status fields remain separate.</div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><h2>Held-out performance context</h2><p>48 held-out contracts · second pre-declared evaluation</p></div><span class="tag warn">Disclose as second held-out run</span></div>
+      <div class="grid metric-cards">
+        <div class="metric-mini"><span>EviGate / framework</span><strong>F1 0.5068</strong><small>95% CI 0.4113–0.6000</small></div>
+        <div class="metric-mini"><span>Majority agreement hybrid</span><strong>F1 0.6729</strong><small>95% CI 0.5625–0.7925 · 36 TP / 10 FP</small></div>
+        <div class="metric-mini"><span>Clean LLM-only</span><strong>F1 0.7033</strong><small>95% CI 0.6334–0.7784</small></div>
+        <div class="metric-mini"><span>Slither · cached score</span><strong>F1 0.3983</strong><small>95% CI 0.2492–0.6241</small></div>
+      </div>
+      <div class="grid metric-cards" style="margin-top:12px">
+        <div class="metric-mini"><span>Mythril</span><strong>Unavailable</strong><small>Original held-out run incomplete</small></div>
+        <div class="metric-mini"><span>LLM call coverage</span><strong>97.9%</strong><small>141 of 144 successful</small></div>
+        <div class="metric-mini"><span>LLM exact run agreement</span><strong>59.03%</strong><small>Pairwise contract-level stability</small></div>
+        <div class="metric-mini"><span>Estimated LLM API cost</span><strong>$0.996</strong><small>173,790 tokens · recorded usage estimate</small></div>
+      </div>
+      <p class="foot">Corrected paired hybrid differences: versus EviGate, F1 +0.1661 (95% CI +0.0956 to +0.2443) and precision +0.3473 (+0.1834 to +0.5452); versus Slither, F1 +0.2746 (+0.0783 to +0.3860) and precision +0.5120 (+0.3880 to +0.5756). Hybrid repeat stability was not measured as a second consensus group was not run. Slither is an offline score of cached output. Cost uses public Standard prices for gpt-6.1-sol and recorded usage; malformed retries may be undercounted. See <a href="SECOND_PREDECLARED_HELDOUT_RESULTS.md">full held-out methods and results</a>.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div><h2>Nine-invocation repeatability</h2><p>3 existing clean runs plus 6 completed repeats on 73 development contracts</p></div><span class="tag">84 three-run groups</span></div>
+      <div class="grid metric-cards">
+        <div class="metric-mini"><span>Individual LLM F1</span><strong>0.629944</strong><small>SD 0.012607 · range 0.6047–0.6479</small></div>
+        <div class="metric-mini"><span>Exact agreement across all 9</span><strong>26.03%</strong><small>19 of 73 contracts</small></div>
+        <div class="metric-mini"><span>Mean pairwise Jaccard</span><strong>0.603133</strong><small>SD 0.439356 across pair-contract observations</small></div>
+        <div class="metric-mini"><span>Mean triple Jaccard</span><strong>0.470819</strong><small>SD 0.034693 across 84 groups</small></div>
+      </div>
+      <div class="grid metric-cards" style="margin-top:12px">
+        <div class="metric-mini"><span>84-group exact agreement</span><strong>39.4977%</strong><small>SD 3.7386 percentage points</small></div>
+        <div class="metric-mini"><span>84-group pairwise Jaccard</span><strong>0.603133</strong><small>SD 0.027119</small></div>
+        <div class="metric-mini"><span>84-group EviGate F1</span><strong>0.607662</strong><small>SD 0.007118 · range 0.5906–0.6316</small></div>
+        <div class="metric-mini"><span>84-group consensus alerts</span><strong>53.65</strong><small>SD 1.2770</small></div>
+      </div>
+      <div class="grid metric-cards" style="margin-top:12px">
+        <div class="metric-mini"><span>84-group F1</span><strong>0.571383</strong><small>SD 0.009431 · range 0.547600–0.586800</small></div>
+        <div class="metric-mini"><span>84-group precision</span><strong>0.674800</strong><small>SD 0.024029 · range 0.636400–0.730200</small></div>
+        <div class="metric-mini"><span>84-group alerts</span><strong>71.369</strong><small>SD 2.898 · range 63–77</small></div>
+        <div class="metric-mini"><span>Finding agreement, runs 1–3</span><strong>55 / 195</strong><small>28.2051%</small></div>
+        <div class="metric-mini"><span>Finding agreement, runs 4–6</span><strong>56 / 193</strong><small>29.0155%</small></div>
+        <div class="metric-mini"><span>Finding agreement, runs 7–9</span><strong>54 / 190</strong><small>28.4211%</small></div>
+        <div class="metric-mini"><span>Sometimes kept/dropped</span><strong>25</strong><small>of 137 deterministic candidates</small></div>
+      </div>
+      <p class="foot">The 84-group metric is the stability of 2-of-3 EviGate consensus formed from every possible combination of 3 of the 9 invocations. Finding identity includes contract path, normalized category, function, and line range. The three non-overlapping groups yield finding agreement 28.2051%, 29.0155%, and 28.4211%. The original group (1,2,3) exactly rescored to 47 TP / 19 FP / 66 alerts. See <a href="EVIGATE_REPEATABILITY_RESULTS.md">full repeatability results</a>.</p>
+    </section>
+
+    <p class="foot">Explanation audit source: <a href="development_explanation_grounding_audit.json">development_explanation_grounding_audit.json</a>. Blinded human ratings are not included; Cohen’s κ remains pending those ratings.</p>
+  </main>
+</body>
+</html>

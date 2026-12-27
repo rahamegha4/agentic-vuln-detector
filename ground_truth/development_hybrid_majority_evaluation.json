@@ -1,0 +1,2146 @@
+{
+  "dataset": "SmartBugs development split",
+  "contracts": 73,
+  "annotations": 97,
+  "policy": "For each deterministic EviGate finding, retain only if at least 2 of 3 independent source-only LLM scans match its normalized category and source lines (overlap or <=1 line gap). One-to-one matching per run. If any contract-level LLM call fails, fail open for that contract.",
+  "matching": "normalized vulnerability category; finding line intervals must overlap or be within 1 line; one-to-one greedy assignment per independent LLM run",
+  "llm_source_of_predictions": "llm_only_development_clean.json",
+  "metrics": {
+    "tp": 47,
+    "fp": 19,
+    "fn": 50,
+    "precision": 0.7121,
+    "recall": 0.4845,
+    "f1": 0.5767,
+    "predicted_alerts": 66,
+    "contract_metrics": {
+      "smartbugs_subset/access_control/arbitrary_location_write_simple.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/access_control/incorrect_constructor_name2.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/access_control/mapping_write.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/access_control/multiowned_vulnerable.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/access_control/parity_wallet_bug_1.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2
+      },
+      "smartbugs_subset/access_control/parity_wallet_bug_2.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2
+      },
+      "smartbugs_subset/access_control/proxy.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/access_control/rubixi.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/access_control/wallet_02_refund_nosub.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/access_control/wallet_03_wrong_constructor.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/access_control/wallet_04_confused_sign.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/arithmetic/integer_overflow_1.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/arithmetic/integer_overflow_add.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/arithmetic/integer_overflow_benign_1.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/arithmetic/integer_overflow_mul.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/arithmetic/overflow_simple_add.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/arithmetic/overflow_single_tx.sol": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 3
+      },
+      "smartbugs_subset/arithmetic/timelock.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/arithmetic/token.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2
+      },
+      "smartbugs_subset/arithmetic/tokensalechallenge.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 2
+      },
+      "smartbugs_subset/reentrancy/0x01f8c4e3fa3edeb29e514cba738d87ce8c091d3f.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/0x23a91059fdc9579a9fbd0edc5f2ea0bfdb70deb4.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/0x4e73b32ed6c35f570686b89848e5f39f20ecc106.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/0x561eac93c92360949ab1f1403323e6db345cbf31.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol": {
+        "tp": 1,
+        "fp": 3,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/0x7541b76cb60f4c60af330c208b0623b7f54bf615.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/0x7b368c4e805c3870b6c49a3f1f49f69af8662cf3.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/0x96edbe868531bd23a6c05e9d0c424ea64fb1b78b.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/0xb5e1b1ee15c6fa0e48fce100125569d430f1bd12.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/0xbaf51e761510c1a11bf48dd87c0307ac8a8c8a4f.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/0xbe4041d55db380c5ae9d4a9b9703f1ed4e7e3888.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/etherbank.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/reentrancy/reentrancy_bonus.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/reentrancy/reentrancy_cross_function.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/reentrancy/reentrancy_dao.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/reentrancy_insecure.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/reentrancy/simple_dao.sol": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/spank_chain_payment.sol": {
+        "tp": 0,
+        "fp": 8,
+        "fn": 2
+      },
+      "smartbugs_subset/time_manipulation/ether_lotto.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/time_manipulation/governmental_survey.sol": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1
+      },
+      "smartbugs_subset/time_manipulation/timed_crowdsale.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x0cbe050f75bc8f8c2d6c0d249fea125fd6e1acc9.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 2
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x2972d548497286d18e92b5fa1f8f9139e5653fd2.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x39cfd754c85023648bf003bea2dd498c5612abfa.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x4051334adc52057aca763453820cb0e045076ef3.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x4a66ad0bca2d700f11e1f2fc2c106f7d3264504c.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x524960d55174d912768678d8c606b4d50b79d7b1.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x52d2e0f9b01101a59b38a3d05c80b7618aeed984.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x610495793564aed0f9c7fc48dc4c7c9151d34fd6.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x78c2a1e91b52bca4130b6ed9edd9fbcfd4671c37.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x7a4349a749e59a5736efb7826ee3496a2dfd5489.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x958a8f594101d2c0485a52319f29b2647f2ebc06.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x9d06cbafa865037a01d322d3f4222fa3e04e5488.sol": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0xa1fceeff3acc57d257b917e30c4df661401d6431.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0xa46edd6a9a93feec36576ee5048146870ea2c3ae.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0xb37f18af15bafb869a065b61fc83cfc44ed9cc27.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 2
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0xbebbfe5b549f5db6e6c78ca97cac19d1fb03082c.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0xd2018bfaa266a9ec0a1a84b061640faa009def76.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0xe4eabdca81e31d9acbc4af76b30f532b6ed7f3bf.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0xf29ebe930a539a60279ace72c707cba851a57707.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0xf70d589d76eebdd7c12cc5eec99f8f6fa4233b9e.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/etherpot_lotto.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/king_of_the_ether_throne.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3
+      },
+      "smartbugs_subset/unchecked_low_level_calls/lotto.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/mishandled.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      }
+    }
+  },
+  "per_category": {
+    "access_control": {
+      "tp": 2,
+      "fp": 4,
+      "fn": 11,
+      "precision": 0.3333,
+      "recall": 0.1538,
+      "f1": 0.2105
+    },
+    "arithmetic": {
+      "tp": 7,
+      "fp": 11,
+      "fn": 10,
+      "precision": 0.3889,
+      "recall": 0.4118,
+      "f1": 0.4
+    },
+    "reentrancy": {
+      "tp": 14,
+      "fp": 1,
+      "fn": 6,
+      "precision": 0.9333,
+      "recall": 0.7,
+      "f1": 0.8
+    },
+    "time_manipulation": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 2,
+      "precision": 1.0,
+      "recall": 0.3333,
+      "f1": 0.5
+    },
+    "unchecked_low_level_calls": {
+      "tp": 23,
+      "fp": 3,
+      "fn": 21,
+      "precision": 0.8846,
+      "recall": 0.5227,
+      "f1": 0.6571
+    }
+  },
+  "records": [
+    {
+      "path": "smartbugs_subset/access_control/arbitrary_location_write_simple.sol",
+      "name": "arbitrary_location_write_simple.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/access_control/incorrect_constructor_name2.sol",
+      "name": "incorrect_constructor_name2.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/access_control/mapping_write.sol",
+      "name": "mapping_write.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "AccessControl",
+          "severity": "High",
+          "score": 3.44,
+          "confidence": 0.86,
+          "function": "set",
+          "line_start": 15,
+          "line_end": 21,
+          "evidence": [
+            "public function permits an unguarded indexed state write or array-length decrement"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/access_control/multiowned_vulnerable.sol",
+      "name": "multiowned_vulnerable.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/access_control/parity_wallet_bug_1.sol",
+      "name": "parity_wallet_bug_1.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/access_control/parity_wallet_bug_2.sol",
+      "name": "parity_wallet_bug_2.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/access_control/proxy.sol",
+      "name": "proxy.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "AccessControl",
+          "severity": "High",
+          "score": 3.44,
+          "confidence": 0.86,
+          "function": "forward",
+          "line_start": 17,
+          "line_end": 20,
+          "evidence": [
+            "privileged operation lacks an owner or role guard"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/access_control/rubixi.sol",
+      "name": "rubixi.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/access_control/wallet_02_refund_nosub.sol",
+      "name": "wallet_02_refund_nosub.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/access_control/wallet_03_wrong_constructor.sol",
+      "name": "wallet_03_wrong_constructor.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/access_control/wallet_04_confused_sign.sol",
+      "name": "wallet_04_confused_sign.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/arithmetic/integer_overflow_1.sol",
+      "name": "integer_overflow_1.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/arithmetic/integer_overflow_add.sol",
+      "name": "integer_overflow_add.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "run",
+          "line_start": 15,
+          "line_end": 18,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/arithmetic/integer_overflow_benign_1.sol",
+      "name": "integer_overflow_benign_1.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/arithmetic/integer_overflow_mul.sol",
+      "name": "integer_overflow_mul.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "run",
+          "line_start": 15,
+          "line_end": 18,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/arithmetic/overflow_simple_add.sol",
+      "name": "overflow_simple_add.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "add",
+          "line_start": 12,
+          "line_end": 15,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/arithmetic/overflow_single_tx.sol",
+      "name": "overflow_single_tx.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "overflowaddtostate",
+          "line_start": 16,
+          "line_end": 19,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "overflowmultostate",
+          "line_start": 22,
+          "line_end": 25,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "underflowtostate",
+          "line_start": 28,
+          "line_end": 31,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/arithmetic/timelock.sol",
+      "name": "timelock.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/arithmetic/token.sol",
+      "name": "token.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/arithmetic/tokensalechallenge.sol",
+      "name": "tokensalechallenge.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "buy",
+          "line_start": 21,
+          "line_end": 26,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/reentrancy/0x01f8c4e3fa3edeb29e514cba738d87ce8c091d3f.sol",
+      "name": "0x01f8c4e3fa3edeb29e514cba738d87ce8c091d3f.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "Collect",
+          "line_start": 47,
+          "line_end": 60,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/reentrancy/0x23a91059fdc9579a9fbd0edc5f2ea0bfdb70deb4.sol",
+      "name": "0x23a91059fdc9579a9fbd0edc5f2ea0bfdb70deb4.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "CashOut",
+          "line_start": 33,
+          "line_end": 44,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/reentrancy/0x4e73b32ed6c35f570686b89848e5f39f20ecc106.sol",
+      "name": "0x4e73b32ed6c35f570686b89848e5f39f20ecc106.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "Collect",
+          "line_start": 47,
+          "line_end": 60,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/reentrancy/0x561eac93c92360949ab1f1403323e6db345cbf31.sol",
+      "name": "0x561eac93c92360949ab1f1403323e6db345cbf31.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "Collect",
+          "line_start": 47,
+          "line_end": 60,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/reentrancy/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol",
+      "name": "0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol",
+      "llm_run_statuses": [
+        "ok",
+        "error:TimeoutError",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "WithdrawToHolder",
+          "line_start": 86,
+          "line_end": 99,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "AccessControl",
+          "severity": "High",
+          "score": 3.44,
+          "confidence": 0.86,
+          "function": "confirmOwner",
+          "line_start": 21,
+          "line_end": 28,
+          "evidence": [
+            "public initializer may assign privileges without constructor semantics"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "AccessControl",
+          "severity": "High",
+          "score": 3.44,
+          "confidence": 0.86,
+          "function": "initTokenBank",
+          "line_start": 53,
+          "line_end": 58,
+          "evidence": [
+            "privileged role or owner assignment has no access restriction",
+            "public initializer may assign privileges without constructor semantics"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "WithdrawToHolder",
+          "line_start": 86,
+          "line_end": 99,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/reentrancy/0x7541b76cb60f4c60af330c208b0623b7f54bf615.sol",
+      "name": "0x7541b76cb60f4c60af330c208b0623b7f54bf615.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "Collect",
+          "line_start": 21,
+          "line_end": 35,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/reentrancy/0x7b368c4e805c3870b6c49a3f1f49f69af8662cf3.sol",
+      "name": "0x7b368c4e805c3870b6c49a3f1f49f69af8662cf3.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "Collect",
+          "line_start": 21,
+          "line_end": 35,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/reentrancy/0x96edbe868531bd23a6c05e9d0c424ea64fb1b78b.sol",
+      "name": "0x96edbe868531bd23a6c05e9d0c424ea64fb1b78b.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "Collect",
+          "line_start": 55,
+          "line_end": 69,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/reentrancy/0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8.sol",
+      "name": "0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "Collect",
+          "line_start": 47,
+          "line_end": 60,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/reentrancy/0xb5e1b1ee15c6fa0e48fce100125569d430f1bd12.sol",
+      "name": "0xb5e1b1ee15c6fa0e48fce100125569d430f1bd12.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "CashOut",
+          "line_start": 33,
+          "line_end": 46,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/reentrancy/0xbaf51e761510c1a11bf48dd87c0307ac8a8c8a4f.sol",
+      "name": "0xbaf51e761510c1a11bf48dd87c0307ac8a8c8a4f.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "CashOut",
+          "line_start": 34,
+          "line_end": 47,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/reentrancy/0xbe4041d55db380c5ae9d4a9b9703f1ed4e7e3888.sol",
+      "name": "0xbe4041d55db380c5ae9d4a9b9703f1ed4e7e3888.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "Collect",
+          "line_start": 55,
+          "line_end": 69,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/reentrancy/etherbank.sol",
+      "name": "etherbank.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/reentrancy/reentrancy_bonus.sol",
+      "name": "reentrancy_bonus.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/reentrancy/reentrancy_cross_function.sol",
+      "name": "reentrancy_cross_function.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/reentrancy/reentrancy_dao.sol",
+      "name": "reentrancy_dao.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "withdrawAll",
+          "line_start": 13,
+          "line_end": 22,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/reentrancy/reentrancy_insecure.sol",
+      "name": "reentrancy_insecure.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/reentrancy/simple_dao.sol",
+      "name": "simple_dao.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "withdraw",
+          "line_start": 16,
+          "line_end": 22,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "withdraw",
+          "line_start": 16,
+          "line_end": 22,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/reentrancy/spank_chain_payment.sol",
+      "name": "spank_chain_payment.sol",
+      "llm_run_statuses": [
+        "error:JSONDecodeError",
+        "error:TimeoutError",
+        "error:JSONDecodeError"
+      ],
+      "findings": [
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "hexstrToBytes",
+          "line_start": 98,
+          "line_end": 113,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "uintToString",
+          "line_start": 147,
+          "line_end": 162,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "substring",
+          "line_start": 167,
+          "line_end": 178,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "transferFrom",
+          "line_start": 194,
+          "line_end": 203,
+          "evidence": [
+            "mapping state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "createChannel",
+          "line_start": 380,
+          "line_end": 418,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "updateLCstate",
+          "line_start": 550,
+          "line_end": 612,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "initVCstate",
+          "line_start": 615,
+          "line_end": 657,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "settleVC",
+          "line_start": 662,
+          "line_end": 723,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/time_manipulation/ether_lotto.sol",
+      "name": "ether_lotto.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "OracleRisk",
+          "severity": "Medium",
+          "score": 2.34,
+          "confidence": 0.78,
+          "function": "play",
+          "line_start": 33,
+          "line_end": 57,
+          "evidence": [
+            "predictable block data affects a randomized winner or value-moving outcome"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/time_manipulation/governmental_survey.sol",
+      "name": "governmental_survey.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "resetInvestment",
+          "line_start": 30,
+          "line_end": 40,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/time_manipulation/timed_crowdsale.sol",
+      "name": "timed_crowdsale.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol",
+      "name": "0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "play",
+          "line_start": 141,
+          "line_end": 169,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "donateToWhale",
+          "line_start": 197,
+          "line_end": 204,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "loseWager",
+          "line_start": 209,
+          "line_end": 216,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x0cbe050f75bc8f8c2d6c0d249fea125fd6e1acc9.sol",
+      "name": "0x0cbe050f75bc8f8c2d6c0d249fea125fd6e1acc9.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+      "name": "0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "fallback",
+          "line_start": 326,
+          "line_end": 332,
+          "evidence": [
+            "mapping state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "createDaoPOLSKAtokens",
+          "line_start": 387,
+          "line_end": 423,
+          "evidence": [
+            "mapping state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x2972d548497286d18e92b5fa1f8f9139e5653fd2.sol",
+      "name": "0x2972d548497286d18e92b5fa1f8f9139e5653fd2.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x39cfd754c85023648bf003bea2dd498c5612abfa.sol",
+      "name": "0x39cfd754c85023648bf003bea2dd498c5612abfa.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "WithdrawToHolder",
+          "line_start": 87,
+          "line_end": 101,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol",
+      "name": "0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "AccessControl",
+          "severity": "High",
+          "score": 3.44,
+          "confidence": 0.86,
+          "function": "initTokenBank",
+          "line_start": 54,
+          "line_end": 59,
+          "evidence": [
+            "privileged role or owner assignment has no access restriction",
+            "public initializer may assign privileges without constructor semantics"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "WithdrawToHolder",
+          "line_start": 87,
+          "line_end": 101,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x4051334adc52057aca763453820cb0e045076ef3.sol",
+      "name": "0x4051334adc52057aca763453820cb0e045076ef3.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x4a66ad0bca2d700f11e1f2fc2c106f7d3264504c.sol",
+      "name": "0x4a66ad0bca2d700f11e1f2fc2c106f7d3264504c.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x524960d55174d912768678d8c606b4d50b79d7b1.sol",
+      "name": "0x524960d55174d912768678d8c606b4d50b79d7b1.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x52d2e0f9b01101a59b38a3d05c80b7618aeed984.sol",
+      "name": "0x52d2e0f9b01101a59b38a3d05c80b7618aeed984.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "getTokens",
+          "line_start": 24,
+          "line_end": 29,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x610495793564aed0f9c7fc48dc4c7c9151d34fd6.sol",
+      "name": "0x610495793564aed0f9c7fc48dc4c7c9151d34fd6.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "sendMoney",
+          "line_start": 31,
+          "line_end": 34,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x78c2a1e91b52bca4130b6ed9edd9fbcfd4671c37.sol",
+      "name": "0x78c2a1e91b52bca4130b6ed9edd9fbcfd4671c37.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "Command",
+          "line_start": 39,
+          "line_end": 46,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x7a4349a749e59a5736efb7826ee3496a2dfd5489.sol",
+      "name": "0x7a4349a749e59a5736efb7826ee3496a2dfd5489.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "Command",
+          "line_start": 38,
+          "line_end": 45,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol",
+      "name": "0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "WithdrawToHolder",
+          "line_start": 87,
+          "line_end": 101,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x958a8f594101d2c0485a52319f29b2647f2ebc06.sol",
+      "name": "0x958a8f594101d2c0485a52319f29b2647f2ebc06.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "execute",
+          "line_start": 53,
+          "line_end": 56,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x9d06cbafa865037a01d322d3f4222fa3e04e5488.sol",
+      "name": "0x9d06cbafa865037a01d322d3f4222fa3e04e5488.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "tokens_buy",
+          "line_start": 39,
+          "line_end": 57,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "withdraw",
+          "line_start": 60,
+          "line_end": 67,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xa1fceeff3acc57d257b917e30c4df661401d6431.sol",
+      "name": "0xa1fceeff3acc57d257b917e30c4df661401d6431.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xa46edd6a9a93feec36576ee5048146870ea2c3ae.sol",
+      "name": "0xa46edd6a9a93feec36576ee5048146870ea2c3ae.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xb37f18af15bafb869a065b61fc83cfc44ed9cc27.sol",
+      "name": "0xb37f18af15bafb869a065b61fc83cfc44ed9cc27.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "sendMoney",
+          "line_start": 31,
+          "line_end": 34,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol",
+      "name": "0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "AccessControl",
+          "severity": "High",
+          "score": 3.44,
+          "confidence": 0.86,
+          "function": "DranMe",
+          "line_start": 32,
+          "line_end": 34,
+          "evidence": [
+            "privileged role or owner assignment has no access restriction",
+            "public initializer may assign privileges without constructor semantics"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "callFirstTarget",
+          "line_start": 97,
+          "line_end": 101,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xbebbfe5b549f5db6e6c78ca97cac19d1fb03082c.sol",
+      "name": "0xbebbfe5b549f5db6e6c78ca97cac19d1fb03082c.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "proxy",
+          "line_start": 12,
+          "line_end": 15,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xd2018bfaa266a9ec0a1a84b061640faa009def76.sol",
+      "name": "0xd2018bfaa266a9ec0a1a84b061640faa009def76.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "Command",
+          "line_start": 38,
+          "line_end": 45,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol",
+      "name": "0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "wager",
+          "line_start": 128,
+          "line_end": 159,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "wager",
+          "line_start": 128,
+          "line_end": 159,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xe4eabdca81e31d9acbc4af76b30f532b6ed7f3bf.sol",
+      "name": "0xe4eabdca81e31d9acbc4af76b30f532b6ed7f3bf.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "Command",
+          "line_start": 38,
+          "line_end": 45,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xf29ebe930a539a60279ace72c707cba851a57707.sol",
+      "name": "0xf29ebe930a539a60279ace72c707cba851a57707.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "go",
+          "line_start": 13,
+          "line_end": 18,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xf70d589d76eebdd7c12cc5eec99f8f6fa4233b9e.sol",
+      "name": "0xf70d589d76eebdd7c12cc5eec99f8f6fa4233b9e.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "Command",
+          "line_start": 38,
+          "line_end": 45,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/etherpot_lotto.sol",
+      "name": "etherpot_lotto.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+ "score": 2.1,
+          "confidence": 0.7,
+          "function": "fallback",
+          "line_start": 131,
+          "line_end": 160,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/king_of_the_ether_throne.sol",
+      "name": "king_of_the_ether_throne.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "claimThrone",
+          "line_start": 103,
+          "line_end": 169,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/lotto.sol",
+      "name": "lotto.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "withdrawLeftOver",
+          "line_start": 24,
+          "line_end": 28,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ]
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/mishandled.sol",
+      "name": "mishandled.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    },
+    {
+      "path": "smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+      "name": "unchecked_return_value.sol",
+      "llm_run_statuses": [
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "findings": []
+    }
+  ]
+}

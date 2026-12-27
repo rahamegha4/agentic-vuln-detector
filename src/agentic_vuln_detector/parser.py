@@ -19,7 +19,14 @@ class ContractInfo:
 
 
 def _find_function_ranges(source: str):
-    lines = source.splitlines()
+    # Preserve line numbers while removing comments before scanning declarations;
+    # NatSpec frequently contains phrases such as "function for ...".
+    analysis_source = re.sub(
+        r"//[^\n]*|/\*[\s\S]*?\*/",
+        lambda match: "\n" * match.group(0).count("\n"),
+        source,
+    )
+    lines = analysis_source.splitlines()
     ranges = []
 
     for i, line in enumerate(lines):
@@ -28,6 +35,14 @@ def _find_function_ranges(source: str):
             continue
 
         start = i + 1
+        semicolon = line.find(";")
+        opening_brace = line.find("{")
+        if semicolon >= 0 and (opening_brace < 0 or semicolon < opening_brace):
+            name_match = re.search(r"\bfunction\s+(\w+)", line)
+            name = name_match.group(1) if name_match else "fallback"
+            ranges.append((start, start, name))
+            continue
+
         brace_depth = 0
         found_open = False
         end = start

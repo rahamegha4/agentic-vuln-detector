@@ -1,0 +1,22 @@
+{
+  "dataset": "SmartBugs development split",
+  "annotations": 97,
+  "evigate_tp": 61,
+  "llm_majority_tp": 67,
+  "llm_majority_definition": "An annotation is LLM-found if matched by the LLM in at least 2 of 3 clean, comment-stripped development runs.",
+  "matching": "normalized vulnerability category plus source-line overlap within 1 line; one-to-one matching",
+  "annotation_overlap": {
+    "both_found": 44,
+    "only_evigate": 17,
+    "only_llm": 23,
+    "neither": 13
+  },
+  "evigate_false_positive_overlap": {
+    "evigate_false_positives": 76,
+    "also_flagged_by_llm_at_least_2_of_3_runs": 8,
+    "also_flagged_by_llm_in_any_run": 12,
+    "per_run_matching_evigate_false_positives": [9, 8, 10],
+    "definition": "SAINT/framework unmatched findings additionally matched to any LLM finding by contract, category, and source-line proximity, regardless of whether that LLM finding matched a public annotation."
+  },
+  "interpretation": "Union has 17 SAINT-only annotations to recover and achieved higher recall in development. Only 8 of 76 SAINT false positives were repeatedly flagged by the LLM, limiting the basis for an LLM filter. Development F1 comparison selected agreement."
+}

@@ -1,3 +1,4 @@
+import argparse
 import hashlib
 import json
 import random
@@ -8,11 +9,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path('/Users/ashishraha/AI Detector/src')))
 from agentic_vuln_detector.parser import parse_contract
 from agentic_vuln_detector.scanner import scan_contract
+from agentic_vuln_detector.orchestrator import SecurityOrchestrator
+from evaluation_split import GT_DIR, ROOT, load_split_index
 
-ROOT = Path('/Users/ashishraha/AI Detector')
-GT_DIR = ROOT / 'ground_truth'
 INDEX_PATH = GT_DIR / 'smartbugs_subset_index.json'
-OUTPUT_PATH = GT_DIR / 'framework_ground_truth_evaluation.json'
 
 CATEGORY_MAP = {
     'Reentrancy': 'reentrancy',
@@ -97,29 +97,17 @@ def match_score(finding, ground_truth):
     f_start = int(finding.get('line_start', 0))
     f_end = int(finding.get('line_end', f_start))
     gt_lines = ground_truth['line_set']
-    finding_function = finding.get('function')
-    gt_function = ground_truth.get('function')
-
     gt_start = min(gt_lines) if gt_lines else f_start
     gt_end = max(gt_lines) if gt_lines else f_end
     overlap = line_overlap(f_start, f_end, gt_start, gt_end)
-    function_match = bool(gt_function and finding_function == gt_function)
-    if not overlap and not function_match:
+    line_distance = 0 if overlap else min(
+        abs(f_start - int(line)) if f_start > int(line) else abs(int(line) - f_end)
+        for line in gt_lines
+    ) if gt_lines else 10**9
+    if line_distance > 1:
         return None
 
-    score = 100
-    if gt_function:
-        if function_match:
-            score += 50
-        else:
-            score -= 30
-
-    if gt_lines:
-        if overlap:
-            score += 20 + overlap
-        else:
-            score -= 15
-    return score
+    return 100 + (20 + overlap if overlap else 1)
 
 
 def one_to_one_matches(findings, ground_truth_entries):
@@ -175,11 +163,17 @@ def corpus_fold(path, folds=5):
     return int.from_bytes(digest[:4], 'big') % folds
 
 
-def evaluate():
+def evaluate(split='development', final_evaluation=False):
     if not INDEX_PATH.exists():
         raise FileNotFoundError(f'Missing public ground-truth index: {INDEX_PATH}')
 
-    index = json.loads(INDEX_PATH.read_text(encoding='utf-8'))
+    index = load_split_index(split, final_evaluation=final_evaluation)
+    output_path = GT_DIR / f'framework_{split}_evaluation.json'
+    deterministic_orchestrator = SecurityOrchestrator()
+    deterministic_orchestrator.agents = [
+        agent for agent in deterministic_orchestrator.agents
+        if getattr(agent, 'name', '') != 'reasoner'
+    ]
     tp = fp = fn = 0
     per_category = {}
     records = []
@@ -192,7 +186,7 @@ def evaluate():
             continue
 
         source = source_path.read_text(encoding='utf-8')
-        result = scan_contract(source)
+        result = deterministic_orchestrator.run(source)
         findings = deduplicate_findings(result.get('findings', []))
         ground_truth = enrich_ground_truth_entries(source, item['vulnerabilities'])
 
@@ -247,36 +241,42 @@ def evaluate():
         for category, counts in sorted(per_category.items())
     }
     overall = metrics(tp, fp, fn)
-    cross_validation = {}
+    development_hash_folds = {}
     for fold in range(5):
-        held_out = [record for record in records if record['corpus_fold'] == fold]
-        fold_tp = sum(record['tp'] for record in held_out)
-        fold_fp = sum(record['fp'] for record in held_out)
-        fold_fn = sum(record['fn'] for record in held_out)
-        cross_validation[str(fold)] = {
-            'held_out_contracts': len(held_out),
+        fold_records = [record for record in records if record['corpus_fold'] == fold]
+        fold_tp = sum(record['tp'] for record in fold_records)
+        fold_fp = sum(record['fp'] for record in fold_records)
+        fold_fn = sum(record['fn'] for record in fold_records)
+        development_hash_folds[str(fold)] = {
+            'development_contracts': len(fold_records),
             **metrics(fold_tp, fold_fp, fold_fn),
         }
 
     corpus_bytes = INDEX_PATH.read_bytes()
     summary = {
         'dataset': 'SmartBugs Curated subset',
-        'evaluation_method': 'category + function-aware + one-to-one line matching',
-        'evaluator_version': '2.0',
+        'evaluation_method': 'category + source-line overlap (±1 line) + one-to-one matching',
+        'evaluator_version': '3.0',
         'evaluated_at': datetime.now(timezone.utc).isoformat(),
         'corpus_sha256': hashlib.sha256(corpus_bytes).hexdigest(),
         'contracts_evaluated': len(records),
         'missing_sources': missing_sources,
         'bootstrap_iterations': 1000,
         'bootstrap_seed': 20261201,
+        'bootstrap_confidence_intervals': bootstrap_contract_metrics(records),
         'per_category': per_category,
         **overall,
-        'cross_validation': cross_validation,
+        'development_hash_folds': development_hash_folds,
         'records': records,
     }
-    OUTPUT_PATH.write_text(json.dumps(summary, indent=2), encoding='utf-8')
+    summary['evaluation_split'] = split
+    output_path.write_text(json.dumps(summary, indent=2), encoding='utf-8')
     print(json.dumps({key: value for key, value in summary.items() if key != 'records'}, indent=2))
 
 
 if __name__ == '__main__':
-    evaluate()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--split', choices=('development', 'heldout', 'all'), default='development')
+    parser.add_argument('--final-evaluation', action='store_true')
+    args = parser.parse_args()
+    evaluate(args.split, final_evaluation=args.final_evaluation)

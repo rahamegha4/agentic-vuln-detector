@@ -1,0 +1,186 @@
+{
+  "success": true,
+  "error": null,
+  "results": {
+    "detectors": [
+      {
+        "elements": [
+          {
+            "type": "function",
+            "name": "withdrawBalance",
+            "source_mapping": {
+              "start": 245,
+              "length": 199,
+              "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol",
+              "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol",
+              "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol",
+              "is_dependency": false,
+              "lines": [
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              "starting_column": 5,
+              "ending_column": 3
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "SendBack",
+                "source_mapping": {
+                  "start": 177,
+                  "length": 269,
+                  "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol",
+                  "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol",
+                  "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 0
+                }
+              },
+              "signature": "withdrawBalance()"
+            }
+          },
+          {
+            "type": "node",
+            "name": "msg.sender.send(amountToWithdraw)",
+            "source_mapping": {
+              "start": 407,
+              "length": 33,
+              "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol",
+              "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol",
+              "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol",
+              "is_dependency": false,
+              "lines": [
+                14
+              ],
+              "starting_column": 3,
+              "ending_column": 36
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "withdrawBalance",
+                "source_mapping": {
+                  "start": 245,
+                  "length": 199,
+                  "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol",
+                  "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol",
+                  "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 3
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "SendBack",
+                    "source_mapping": {
+                      "start": 177,
+                      "length": 269,
+                      "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol",
+                      "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol",
+                      "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        8,
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 0
+                    }
+                  },
+                  "signature": "withdrawBalance()"
+                }
+              }
+            }
+          }
+        ],
+        "description": "SendBack.withdrawBalance() (ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol#10-15) ignores return value by msg.sender.send(amountToWithdraw) (ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol#14)\n",
+        "markdown": "[SendBack.withdrawBalance()](ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol#L10-L15) ignores return value by [msg.sender.send(amountToWithdraw)](ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol#L14)\n",
+        "first_markdown_element": "ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol#L10-L15",
+        "id": "2053b8a6fd4770f225b43b752fb951a46adcc844ba25906dde99b07d8ee9b37c",
+        "check": "unchecked-send",
+        "impact": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "elements": [],
+        "description": "solc-0.4.18 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n",
+        "markdown": "solc-0.4.18 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n",
+        "first_markdown_element": "",
+        "id": "2d33fb59b2ee3728c5d60692778d51cc5c547e84ce2d23b6a03e45e2dc462acd",
+        "check": "solc-version",
+        "impact": "Informational",
+        "confidence": "High"
+      },
+      {
+        "elements": [
+          {
+            "type": "pragma",
+            "name": "^0.4.0",
+            "source_mapping": {
+              "start": 153,
+              "length": 23,
+              "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol",
+              "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol",
+              "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol",
+              "is_dependency": false,
+              "lines": [
+                7
+              ],
+              "starting_column": 1,
+              "ending_column": 24
+            },
+            "type_specific_fields": {
+              "directive": [
+                "solidity",
+                "^",
+                "0.4",
+                ".0"
+              ]
+            }
+          }
+        ],
+        "description": "Version constraint ^0.4.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t- IncorrectEventSignatureInLibraries_0.4.x\n\t- ExpExponentCleanup\n\t- NestedArrayFunctionCallDecoder\n\t- ZeroFunctionSelector\n\t- DelegateCallReturnValue\n\t- ECRecoverMalformedInput\n\t- SkipEmptyStringLiteral\n\t- ConstantOptimizerSubtraction\n\t- IdentityPrecompileReturnIgnored\n\t- HighOrderByteCleanStorage\n\t- OptimizerStaleKnowledgeAboutSHA3\n\t- LibrariesNotCallableFromPayableFunctions.\nIt is used by:\n\t- ^0.4.0 (ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol#7)\n",
+        "markdown": "Version constraint ^0.4.0 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t- IncorrectEventSignatureInLibraries_0.4.x\n\t- ExpExponentCleanup\n\t- NestedArrayFunctionCallDecoder\n\t- ZeroFunctionSelector\n\t- DelegateCallReturnValue\n\t- ECRecoverMalformedInput\n\t- SkipEmptyStringLiteral\n\t- ConstantOptimizerSubtraction\n\t- IdentityPrecompileReturnIgnored\n\t- HighOrderByteCleanStorage\n\t- OptimizerStaleKnowledgeAboutSHA3\n\t- LibrariesNotCallableFromPayableFunctions.\nIt is used by:\n\t- [^0.4.0](ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol#L7)\n",
+        "first_markdown_element": "ground_truth/smartbugs_subset/unchecked_low_level_calls/mishandled.sol#L7",
+        "id": "d8c4b4f95cbf15e8fe4ce8274e8fce1c692a7f5277000f7e4f9cf08d20764aeb",
+        "check": "solc-version",
+        "impact": "Informational",
+        "confidence": "High"
+      }
+    ]
+  }
+}

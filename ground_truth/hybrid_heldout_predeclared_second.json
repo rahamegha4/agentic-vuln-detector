@@ -1,0 +1,1505 @@
+{
+  "dataset": "SmartBugs heldout split",
+  "evaluation_disclosure": "Second pre-declared held-out analysis, distinct from the original held-out evaluation marker.",
+  "frozen_hybrid_configuration": "hybrid_frozen_config.json",
+  "contracts": 48,
+  "matching": "normalized vulnerability category + source-line distance <= 1; one-to-one matching",
+  "llm_settings": {
+    "prompt_cleaning": "comments stripped; Solidity source only, no contract name or filesystem path",
+    "timeout_seconds": 60,
+    "retries_after_first_attempt": 2,
+    "temperature": 1.0,
+    "model": "gpt-6.1-sol",
+    "api_model_id": "gpt-6.1-sol",
+    "api_model_inventory_created_at": "2026-09-27T23:47:54Z",
+    "api_model_inventory_owner": "system",
+    "version_note": "The provider model inventory returns the alias ID gpt-6.1-sol and created timestamp; it exposes no dated snapshot/version suffix.",
+    "pricing_source": "https://developers.openai.com/api/docs/pricing/"
+  },
+  "baselines": {
+    "evigate_framework": {
+      "tp": 37,
+      "fp": 48,
+      "fn": 24,
+      "precision": 0.4353,
+      "recall": 0.6066,
+      "f1": 0.5068,
+      "bootstrap_95ci": {
+        "lower": 0.4113,
+        "upper": 0.6
+      }
+    },
+    "slither_cached": {
+      "tp": 46,
+      "fp": 124,
+      "fn": 15,
+      "precision": 0.2706,
+      "recall": 0.7541,
+      "f1": 0.3983,
+      "bootstrap_95ci": {
+        "lower": 0.2492,
+        "upper": 0.6241
+      },
+      "provenance": "Offline score of cached per-contract Slither JSON; no detector was run by this script."
+    }
+  },
+  "llm_only_summary": {
+    "run_count": 3,
+    "mean_precision": 0.6469,
+    "mean_recall": 0.7705,
+    "mean_f1": 0.7033,
+    "predicted_alerts_per_run": [
+      72,
+      72,
+      74
+    ],
+    "mean_predicted_alerts": 72.67,
+    "per_category_mean_run_metrics": {
+      "access_control": {
+        "precision": 0.3752,
+        "recall": 0.875,
+        "f1": 0.5252,
+        "tp_mean": 7,
+        "fp_mean": 11.67,
+        "fn_mean": 1
+      },
+      "arithmetic": {
+        "precision": 0.406,
+        "recall": 0.8333,
+        "f1": 0.5458,
+        "tp_mean": 5,
+        "fp_mean": 7.33,
+        "fn_mean": 1
+      },
+      "reentrancy": {
+        "precision": 0.9231,
+        "recall": 1.0,
+        "f1": 0.96,
+        "tp_mean": 12,
+        "fp_mean": 1,
+        "fn_mean": 0
+      },
+      "time_manipulation": {
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333,
+        "tp_mean": 1,
+        "fp_mean": 1,
+        "fn_mean": 3
+      },
+      "unchecked_low_level_calls": {
+        "precision": 0.8253,
+        "recall": 0.7097,
+        "f1": 0.763,
+        "tp_mean": 22,
+        "fp_mean": 4.67,
+        "fn_mean": 9
+      }
+    },
+    "total_prompt_tokens": 92787,
+    "total_completion_tokens": 81003,
+    "total_tokens": 173790,
+    "mean_total_tokens_per_contract_run": 1206.88,
+    "estimated_total_cost_usd_from_recorded_usage": 0.995604,
+    "estimated_cost_usd_per_contract_run": 0.006914
+  },
+  "agreement_hybrid": {
+    "tp": 36,
+    "fp": 10,
+    "fn": 25,
+    "precision": 0.7826,
+    "recall": 0.5902,
+    "f1": 0.6729,
+    "contract_metrics": {
+      "smartbugs_subset/access_control/FibonacciBalance.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2
+      },
+      "smartbugs_subset/access_control/incorrect_constructor_name1.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/access_control/incorrect_constructor_name3.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/access_control/mycontract.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/access_control/phishable.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/access_control/simple_suicide.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/access_control/unprotected0.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/arithmetic/BECToken.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/arithmetic/insecure_transfer.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/arithmetic/integer_overflow_mapping_sym_1.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/arithmetic/integer_overflow_minimal.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/arithmetic/integer_overflow_multitx_multifunc_feasible.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/arithmetic/integer_overflow_multitx_onefunc_feasible.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/0x4320e6f8c05b27ab4707cd1f6d5ce6f3e4b3a5a1.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/0x7a8721a9d64c74da899424c1b52acbf58ddc9782.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/0x8c7777c45481dba411450c228cb692ac3d550344.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/0x93c32845fae42c83a70e5f06214c8433665c2ab5.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/0x941d225236464a25eb18076df7da6a91d0f95e9e.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/0xb93430ce38ac4a6bb47fb1fc085ea669353fd89e.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/0xcead721ef5b11f1a7b530171aab69b16c5e66b6e.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/0xf015c35649c82f5467c9c74b7f28ee67665aad68.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/etherstore.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/modifier_reentrancy.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/reentrancy/reentrance.sol": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0
+      },
+      "smartbugs_subset/reentrancy/reentrancy_simple.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/time_manipulation/lottopollo.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2
+      },
+      "smartbugs_subset/time_manipulation/roulette.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x3e013fc32a54c4c5b6991ba539dcd0ec4355c859.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x3f2ef511aa6e75231e4deafc7a3d2ecab3741de2.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x4b71ad9c1a84b9b643aa54fdd66e2dec96e8b152.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x5aa88d2901c68fda244f1d0584400368d2c8e739.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol": {
+        "tp": 2,
+        "fp": 7,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x70f9eddb3931491aab1aeafbc1e7f1ca2a012db4.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x7d09edb07d23acb532a82be3da5c17d9d85806b4.sol": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x806a6bd219f162442d992bdc4ee6eba1f2c5a707.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x84d9ec85c9c568eb332b7226a8f826d897e0a4a8.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0x89c1b3807d4c67df034fffb62f3509561218d30b.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 3
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0xb0510d68f210b7db66e8c7c814f22680f2b8d1d6.sol": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 3
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0xb11b2fed6c9354f7aa2f658d3b4d7b31d8a13b77.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0xb7c5c5aa4d42967efe906e1b66cb8df9cebf04f7.sol": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0xbaa3de6504690efb064420d89e871c27065cdd52.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0xd5967fed03e85d1cce44cab284695b41bc675b5c.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0xdb1c55f6926e7d847ddf8678905ad871a68199d2.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0xe82f0742a71a02b9e9ffc142fdcb6eb1ed06fb87.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0xe894d54dca59cb53fe9cbc5155093605c7068220.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0xec329ffc97d75fe03428ae155fc7793431487f63.sol": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0
+      },
+      "smartbugs_subset/unchecked_low_level_calls/0xf2570186500a46986f3139f65afedc2afe4f445d.sol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1
+      }
+    },
+    "predicted_alerts": 46,
+    "per_category": {
+      "access_control": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 4,
+        "precision": 0.8,
+        "recall": 0.5,
+        "f1": 0.6154
+      },
+      "arithmetic": {
+        "tp": 2,
+        "fp": 6,
+        "fn": 4,
+        "precision": 0.25,
+        "recall": 0.3333,
+        "f1": 0.2857
+      },
+      "reentrancy": {
+        "tp": 11,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.9167,
+        "recall": 0.9167,
+        "f1": 0.9167
+      },
+      "time_manipulation": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 3,
+        "precision": 0.5,
+        "recall": 0.25,
+        "f1": 0.3333
+      },
+      "unchecked_low_level_calls": {
+        "tp": 18,
+        "fp": 1,
+        "fn": 13,
+        "precision": 0.9474,
+        "recall": 0.5806,
+        "f1": 0.72
+      }
+    },
+    "bootstrap_95ci": {
+      "lower": 0.5625,
+      "upper": 0.7925,
+      "confidence_level": 0.95,
+      "iterations": 10000,
+      "seed": 20267230,
+      "resampling_unit": "held-out contract"
+    },
+    "bootstrap_difference_vs_evigate": {
+      "f1": {
+        "metric": "f1",
+        "left_minus_right": 0.1661,
+        "confidence_level": 0.95,
+        "lower": 0.0956,
+        "upper": 0.2443,
+        "iterations": 10000,
+        "seed": 20270101,
+        "resampling_unit": "held-out contract; paired resampling"
+      },
+      "precision": {
+        "metric": "precision",
+        "left_minus_right": 0.3473,
+        "confidence_level": 0.95,
+        "lower": 0.1834,
+        "upper": 0.5452,
+        "iterations": 10000,
+        "seed": 20270102,
+        "resampling_unit": "held-out contract; paired resampling"
+      }
+    },
+    "bootstrap_difference_vs_slither": {
+      "f1": {
+        "metric": "f1",
+        "left_minus_right": 0.2746,
+        "confidence_level": 0.95,
+        "lower": 0.0783,
+        "upper": 0.386,
+        "iterations": 10000,
+        "seed": 20270201,
+        "resampling_unit": "held-out contract; paired resampling"
+      },
+      "precision": {
+        "metric": "precision",
+        "left_minus_right": 0.512,
+        "confidence_level": 0.95,
+        "lower": 0.388,
+        "upper": 0.5756,
+        "iterations": 10000,
+        "seed": 20270202,
+        "resampling_unit": "held-out contract; paired resampling"
+      }
+    },
+    "failure_policy": "If any of the three contract-level LLM calls fails, fail open for that contract and retain all EviGate findings there."
+  },
+  "runs": [
+    {
+      "run": 1,
+      "llm_only": {
+        "tp": 47,
+        "fp": 25,
+        "fn": 14,
+        "precision": 0.6528,
+        "recall": 0.7705,
+        "f1": 0.7068,
+        "contract_metrics": {
+          "smartbugs_subset/access_control/FibonacciBalance.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "smartbugs_subset/access_control/incorrect_constructor_name1.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/access_control/incorrect_constructor_name3.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/access_control/mycontract.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/access_control/phishable.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/access_control/simple_suicide.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/access_control/unprotected0.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/arithmetic/BECToken.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/arithmetic/insecure_transfer.sol": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "smartbugs_subset/arithmetic/integer_overflow_mapping_sym_1.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/arithmetic/integer_overflow_minimal.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/arithmetic/integer_overflow_multitx_multifunc_feasible.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/arithmetic/integer_overflow_multitx_onefunc_feasible.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0x4320e6f8c05b27ab4707cd1f6d5ce6f3e4b3a5a1.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0x7a8721a9d64c74da899424c1b52acbf58ddc9782.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0x8c7777c45481dba411450c228cb692ac3d550344.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0x93c32845fae42c83a70e5f06214c8433665c2ab5.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0x941d225236464a25eb18076df7da6a91d0f95e9e.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0xb93430ce38ac4a6bb47fb1fc085ea669353fd89e.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0xcead721ef5b11f1a7b530171aab69b16c5e66b6e.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0xf015c35649c82f5467c9c74b7f28ee67665aad68.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/etherstore.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/modifier_reentrancy.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/reentrance.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/reentrancy_simple.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/time_manipulation/lottopollo.sol": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "smartbugs_subset/time_manipulation/roulette.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x3e013fc32a54c4c5b6991ba539dcd0ec4355c859.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x3f2ef511aa6e75231e4deafc7a3d2ecab3741de2.sol": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x4b71ad9c1a84b9b643aa54fdd66e2dec96e8b152.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x5aa88d2901c68fda244f1d0584400368d2c8e739.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 3
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x70f9eddb3931491aab1aeafbc1e7f1ca2a012db4.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x7d09edb07d23acb532a82be3da5c17d9d85806b4.sol": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 1
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x806a6bd219f162442d992bdc4ee6eba1f2c5a707.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x84d9ec85c9c568eb332b7226a8f826d897e0a4a8.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x89c1b3807d4c67df034fffb62f3509561218d30b.sol": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 2
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xb0510d68f210b7db66e8c7c814f22680f2b8d1d6.sol": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 3
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xb11b2fed6c9354f7aa2f658d3b4d7b31d8a13b77.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xb7c5c5aa4d42967efe906e1b66cb8df9cebf04f7.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xbaa3de6504690efb064420d89e871c27065cdd52.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xd5967fed03e85d1cce44cab284695b41bc675b5c.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xdb1c55f6926e7d847ddf8678905ad871a68199d2.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xe82f0742a71a02b9e9ffc142fdcb6eb1ed06fb87.sol": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xe894d54dca59cb53fe9cbc5155093605c7068220.sol": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xec329ffc97d75fe03428ae155fc7793431487f63.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xf2570186500a46986f3139f65afedc2afe4f445d.sol": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          }
+        },
+        "predicted_alerts": 72,
+        "per_category": {
+          "access_control": {
+            "tp": 7,
+            "fp": 12,
+            "fn": 1,
+            "precision": 0.3684,
+            "recall": 0.875,
+            "f1": 0.5185
+          },
+          "arithmetic": {
+            "tp": 5,
+            "fp": 7,
+            "fn": 1,
+            "precision": 0.4167,
+            "recall": 0.8333,
+            "f1": 0.5556
+          },
+          "reentrancy": {
+            "tp": 12,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9231,
+            "recall": 1.0,
+            "f1": 0.96
+          },
+          "time_manipulation": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1": 0.3333
+          },
+          "unchecked_low_level_calls": {
+            "tp": 22,
+            "fp": 4,
+            "fn": 9,
+            "precision": 0.8462,
+            "recall": 0.7097,
+            "f1": 0.7719
+          }
+        },
+        "bootstrap_95ci": {
+          "lower": 0.6358,
+          "upper": 0.7833,
+          "confidence_level": 0.95,
+          "iterations": 5000,
+          "seed": 20261224,
+          "resampling_unit": "held-out contract"
+        },
+        "paired_f1_difference_vs_evigate": {
+          "left_minus_right_f1": 0.2,
+          "confidence_level": 0.95,
+          "lower": 0.1036,
+          "upper": 0.2986,
+          "iterations": 5000,
+          "seed": 20265224,
+          "resampling_unit": "held-out contract; paired resampling"
+        },
+        "paired_f1_difference_vs_slither": {
+          "left_minus_right_f1": 0.3085,
+          "confidence_level": 0.95,
+          "lower": 0.0894,
+          "upper": 0.446,
+          "iterations": 5000,
+          "seed": 20266224,
+          "resampling_unit": "held-out contract; paired resampling"
+        }
+      },
+      "calls": {
+        "total": 48,
+        "status_counts": {
+          "ok": 47,
+          "error:JSONDecodeError": 1
+        },
+        "success_coverage": 0.9792,
+        "mean_runtime_seconds_per_contract": 17.679,
+        "total_runtime_seconds": 848.604,
+        "prompt_tokens": 30929,
+        "completion_tokens": 27010,
+        "total_tokens": 57939,
+        "mean_total_tokens_per_contract": 1207.06,
+        "estimated_cost_usd_from_recorded_usage": 0.331958,
+        "pricing_basis": "Standard text rates: $2.00/1M input tokens and $10.00/1M output tokens for gpt-6.1-sol; public pricing captured 2026-12-23.",
+        "cost_note": "Estimate uses recorded response usage. Malformed/retried responses may undercount billable tokens because intermediate attempt usage is not accumulated by the evaluator."
+      }
+    },
+    {
+      "run": 2,
+      "llm_only": {
+        "tp": 47,
+        "fp": 25,
+        "fn": 14,
+        "precision": 0.6528,
+        "recall": 0.7705,
+        "f1": 0.7068,
+        "contract_metrics": {
+          "smartbugs_subset/access_control/FibonacciBalance.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "smartbugs_subset/access_control/incorrect_constructor_name1.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/access_control/incorrect_constructor_name3.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/access_control/mycontract.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/access_control/phishable.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/access_control/simple_suicide.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/access_control/unprotected0.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/arithmetic/BECToken.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/arithmetic/insecure_transfer.sol": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "smartbugs_subset/arithmetic/integer_overflow_mapping_sym_1.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/arithmetic/integer_overflow_minimal.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/arithmetic/integer_overflow_multitx_multifunc_feasible.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/arithmetic/integer_overflow_multitx_onefunc_feasible.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0x4320e6f8c05b27ab4707cd1f6d5ce6f3e4b3a5a1.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0x7a8721a9d64c74da899424c1b52acbf58ddc9782.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0x8c7777c45481dba411450c228cb692ac3d550344.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0x93c32845fae42c83a70e5f06214c8433665c2ab5.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0x941d225236464a25eb18076df7da6a91d0f95e9e.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0xb93430ce38ac4a6bb47fb1fc085ea669353fd89e.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0xcead721ef5b11f1a7b530171aab69b16c5e66b6e.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0xf015c35649c82f5467c9c74b7f28ee67665aad68.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/etherstore.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/modifier_reentrancy.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/reentrance.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/reentrancy_simple.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/time_manipulation/lottopollo.sol": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 2
+          },
+          "smartbugs_subset/time_manipulation/roulette.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x3e013fc32a54c4c5b6991ba539dcd0ec4355c859.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x3f2ef511aa6e75231e4deafc7a3d2ecab3741de2.sol": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x4b71ad9c1a84b9b643aa54fdd66e2dec96e8b152.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x5aa88d2901c68fda244f1d0584400368d2c8e739.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 3
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x70f9eddb3931491aab1aeafbc1e7f1ca2a012db4.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x7d09edb07d23acb532a82be3da5c17d9d85806b4.sol": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 1
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x806a6bd219f162442d992bdc4ee6eba1f2c5a707.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x84d9ec85c9c568eb332b7226a8f826d897e0a4a8.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x89c1b3807d4c67df034fffb62f3509561218d30b.sol": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 2
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xb0510d68f210b7db66e8c7c814f22680f2b8d1d6.sol": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 3
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xb11b2fed6c9354f7aa2f658d3b4d7b31d8a13b77.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xb7c5c5aa4d42967efe906e1b66cb8df9cebf04f7.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xbaa3de6504690efb064420d89e871c27065cdd52.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xd5967fed03e85d1cce44cab284695b41bc675b5c.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xdb1c55f6926e7d847ddf8678905ad871a68199d2.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xe82f0742a71a02b9e9ffc142fdcb6eb1ed06fb87.sol": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xe894d54dca59cb53fe9cbc5155093605c7068220.sol": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xec329ffc97d75fe03428ae155fc7793431487f63.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xf2570186500a46986f3139f65afedc2afe4f445d.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "predicted_alerts": 72,
+        "per_category": {
+          "access_control": {
+            "tp": 7,
+            "fp": 11,
+            "fn": 1,
+            "precision": 0.3889,
+            "recall": 0.875,
+            "f1": 0.5385
+          },
+          "arithmetic": {
+            "tp": 5,
+            "fp": 7,
+            "fn": 1,
+            "precision": 0.4167,
+            "recall": 0.8333,
+            "f1": 0.5556
+          },
+          "reentrancy": {
+            "tp": 12,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9231,
+            "recall": 1.0,
+            "f1": 0.96
+          },
+          "time_manipulation": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1": 0.3333
+          },
+          "unchecked_low_level_calls": {
+            "tp": 22,
+            "fp": 5,
+            "fn": 9,
+            "precision": 0.8148,
+            "recall": 0.7097,
+            "f1": 0.7586
+          }
+        },
+        "bootstrap_95ci": {
+          "lower": 0.6395,
+          "upper": 0.7797,
+          "confidence_level": 0.95,
+          "iterations": 5000,
+          "seed": 20261225,
+          "resampling_unit": "held-out contract"
+        },
+        "paired_f1_difference_vs_evigate": {
+          "left_minus_right_f1": 0.2,
+          "confidence_level": 0.95,
+          "lower": 0.1041,
+          "upper": 0.2966,
+          "iterations": 5000,
+          "seed": 20265225,
+          "resampling_unit": "held-out contract; paired resampling"
+        },
+        "paired_f1_difference_vs_slither": {
+          "left_minus_right_f1": 0.3085,
+          "confidence_level": 0.95,
+          "lower": 0.0945,
+          "upper": 0.451,
+          "iterations": 5000,
+          "seed": 20266225,
+          "resampling_unit": "held-out contract; paired resampling"
+        }
+      },
+      "calls": {
+        "total": 48,
+        "status_counts": {
+          "ok": 47,
+          "error:JSONDecodeError": 1
+        },
+        "success_coverage": 0.9792,
+        "mean_runtime_seconds_per_contract": 14.286,
+        "total_runtime_seconds": 685.751,
+        "prompt_tokens": 30929,
+        "completion_tokens": 26620,
+        "total_tokens": 57549,
+        "mean_total_tokens_per_contract": 1198.94,
+        "estimated_cost_usd_from_recorded_usage": 0.328058,
+        "pricing_basis": "Standard text rates: $2.00/1M input tokens and $10.00/1M output tokens for gpt-6.1-sol; public pricing captured 2026-12-23.",
+        "cost_note": "Estimate uses recorded response usage. Malformed/retried responses may undercount billable tokens because intermediate attempt usage is not accumulated by the evaluator."
+      }
+    },
+    {
+      "run": 3,
+      "llm_only": {
+        "tp": 47,
+        "fp": 27,
+        "fn": 14,
+        "precision": 0.6351,
+        "recall": 0.7705,
+        "f1": 0.6963,
+        "contract_metrics": {
+          "smartbugs_subset/access_control/FibonacciBalance.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 1
+          },
+          "smartbugs_subset/access_control/incorrect_constructor_name1.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/access_control/incorrect_constructor_name3.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/access_control/mycontract.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/access_control/phishable.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/access_control/simple_suicide.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/access_control/unprotected0.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/arithmetic/BECToken.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/arithmetic/insecure_transfer.sol": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 1
+          },
+          "smartbugs_subset/arithmetic/integer_overflow_mapping_sym_1.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/arithmetic/integer_overflow_minimal.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/arithmetic/integer_overflow_multitx_multifunc_feasible.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/arithmetic/integer_overflow_multitx_onefunc_feasible.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0x4320e6f8c05b27ab4707cd1f6d5ce6f3e4b3a5a1.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0x7a8721a9d64c74da899424c1b52acbf58ddc9782.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0x8c7777c45481dba411450c228cb692ac3d550344.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0x93c32845fae42c83a70e5f06214c8433665c2ab5.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0x941d225236464a25eb18076df7da6a91d0f95e9e.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0xb93430ce38ac4a6bb47fb1fc085ea669353fd89e.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0xcead721ef5b11f1a7b530171aab69b16c5e66b6e.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/0xf015c35649c82f5467c9c74b7f28ee67665aad68.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/etherstore.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/modifier_reentrancy.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/reentrance.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/reentrancy/reentrancy_simple.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/time_manipulation/lottopollo.sol": {
+            "tp": 0,
+            "fp": 1,
+            "fn": 2
+          },
+          "smartbugs_subset/time_manipulation/roulette.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 1
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x3e013fc32a54c4c5b6991ba539dcd0ec4355c859.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x3f2ef511aa6e75231e4deafc7a3d2ecab3741de2.sol": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x4b71ad9c1a84b9b643aa54fdd66e2dec96e8b152.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x5aa88d2901c68fda244f1d0584400368d2c8e739.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 3
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x70f9eddb3931491aab1aeafbc1e7f1ca2a012db4.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x7d09edb07d23acb532a82be3da5c17d9d85806b4.sol": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 1
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x806a6bd219f162442d992bdc4ee6eba1f2c5a707.sol": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x84d9ec85c9c568eb332b7226a8f826d897e0a4a8.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0x89c1b3807d4c67df034fffb62f3509561218d30b.sol": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 2
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xb0510d68f210b7db66e8c7c814f22680f2b8d1d6.sol": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 3
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xb11b2fed6c9354f7aa2f658d3b4d7b31d8a13b77.sol": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xb7c5c5aa4d42967efe906e1b66cb8df9cebf04f7.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xbaa3de6504690efb064420d89e871c27065cdd52.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xd5967fed03e85d1cce44cab284695b41bc675b5c.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xdb1c55f6926e7d847ddf8678905ad871a68199d2.sol": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xe82f0742a71a02b9e9ffc142fdcb6eb1ed06fb87.sol": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xe894d54dca59cb53fe9cbc5155093605c7068220.sol": {
+            "tp": 1,
+            "fp": 2,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xec329ffc97d75fe03428ae155fc7793431487f63.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          },
+          "smartbugs_subset/unchecked_low_level_calls/0xf2570186500a46986f3139f65afedc2afe4f445d.sol": {
+            "tp": 1,
+            "fp": 0,
+            "fn": 0
+          }
+        },
+        "predicted_alerts": 74,
+        "per_category": {
+          "access_control": {
+            "tp": 7,
+            "fp": 12,
+            "fn": 1,
+            "precision": 0.3684,
+            "recall": 0.875,
+            "f1": 0.5185
+          },
+          "arithmetic": {
+            "tp": 5,
+            "fp": 8,
+            "fn": 1,
+            "precision": 0.3846,
+            "recall": 0.8333,
+            "f1": 0.5263
+          },
+          "reentrancy": {
+            "tp": 12,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9231,
+            "recall": 1.0,
+            "f1": 0.96
+          },
+          "time_manipulation": {
+            "tp": 1,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.5,
+            "recall": 0.25,
+            "f1": 0.3333
+          },
+          "unchecked_low_level_calls": {
+            "tp": 22,
+            "fp": 5,
+            "fn": 9,
+            "precision": 0.8148,
+            "recall": 0.7097,
+            "f1": 0.7586
+          }
+        },
+        "bootstrap_95ci": {
+          "lower": 0.6275,
+          "upper": 0.7731,
+          "confidence_level": 0.95,
+          "iterations": 5000,
+          "seed": 20261226,
+          "resampling_unit": "held-out contract"
+        },
+        "paired_f1_difference_vs_evigate": {
+          "left_minus_right_f1": 0.1895,
+          "confidence_level": 0.95,
+          "lower": 0.0916,
+          "upper": 0.2883,
+          "iterations": 5000,
+          "seed": 20265226,
+          "resampling_unit": "held-out contract; paired resampling"
+        },
+        "paired_f1_difference_vs_slither": {
+          "left_minus_right_f1": 0.298,
+          "confidence_level": 0.95,
+          "lower": 0.0746,
+          "upper": 0.4395,
+          "iterations": 5000,
+          "seed": 20266226,
+          "resampling_unit": "held-out contract; paired resampling"
+        }
+      },
+      "calls": {
+        "total": 48,
+        "status_counts": {
+          "ok": 47,
+          "error:JSONDecodeError": 1
+        },
+        "success_coverage": 0.9792,
+        "mean_runtime_seconds_per_contract": 15.478,
+        "total_runtime_seconds": 742.955,
+        "prompt_tokens": 30929,
+        "completion_tokens": 27373,
+        "total_tokens": 58302,
+        "mean_total_tokens_per_contract": 1214.62,
+        "estimated_cost_usd_from_recorded_usage": 0.335588,
+        "pricing_basis": "Standard text rates: $2.00/1M input tokens and $10.00/1M output tokens for gpt-6.1-sol; public pricing captured 2026-12-23.",
+        "cost_note": "Estimate uses recorded response usage. Malformed/retried responses may undercount billable tokens because intermediate attempt usage is not accumulated by the evaluator."
+      }
+    }
+  ],
+  "llm_run_to_run_stability": {
+    "definition": "fraction of contracts with identical unordered finding tuples (category, line_start, line_end, function) for each pair of runs",
+    "pairwise_exact_contract_agreement": [
+      {
+        "runs": [
+          1,
+          2
+        ],
+        "identical_contracts": 35,
+        "contracts": 48,
+        "fraction": 0.7292
+      },
+      {
+        "runs": [
+          1,
+          3
+        ],
+        "identical_contracts": 24,
+        "contracts": 48,
+        "fraction": 0.5
+      },
+      {
+        "runs": [
+          2,
+          3
+        ],
+        "identical_contracts": 26,
+        "contracts": 48,
+        "fraction": 0.5417
+      }
+    ],
+    "mean_pairwise_fraction": 0.5903
+  },
+  "agreement_hybrid_repeat_stability": "Not estimated: this frozen hybrid produces one consensus output from the three saved detector runs; no second independent three-run consensus group was collected."
+}

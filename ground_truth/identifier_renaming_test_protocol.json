@@ -1,0 +1,18 @@
+{
+  "status": "predeclared_development_test",
+  "dataset": "SmartBugs development split",
+  "runs": 1,
+  "comparison_reference": "mean F1 from the 3-run clean comment-stripped LLM-only development baseline",
+  "prompt_transform": [
+    "strip all Solidity line/block comments while preserving line positions",
+    "replace quoted import paths with dependency.sol",
+    "pseudonymize user-defined identifiers consistently, including contract/function/state/local/parameter names",
+    "preserve Solidity keywords, built-in types and global/member identifiers"
+  ],
+  "source_mutation": false,
+  "interpretation_threshold": {
+    "noticeable_absolute_f1_drop": 0.05,
+    "rule": "Treat one renamed-source run as a sensitivity signal only; a drop of at least 0.05 versus the clean three-run mean is noticeable but not a causal or significance test because repeated renamed-source runs are not planned."
+  },
+  "note": "An earlier trial used an incomplete renamer that changed pragma tokens and retained import path strings; it is superseded and must not be reported."
+}

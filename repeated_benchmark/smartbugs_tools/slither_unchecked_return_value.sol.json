@@ -1,0 +1,590 @@
+{
+  "success": true,
+  "error": null,
+  "results": {
+    "detectors": [
+      {
+        "elements": [
+          {
+            "type": "function",
+            "name": "callnotchecked",
+            "source_mapping": {
+              "start": 286,
+              "length": 113,
+              "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "is_dependency": false,
+              "lines": [
+                15,
+                16,
+                17,
+                18
+              ],
+              "starting_column": 3,
+              "ending_column": 4
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "ReturnValue",
+                "source_mapping": {
+                  "start": 179,
+                  "length": 222,
+                  "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 2
+                }
+              },
+              "signature": "callnotchecked(address)"
+            }
+          },
+          {
+            "type": "node",
+            "name": "callee.call()",
+            "source_mapping": {
+              "start": 381,
+              "length": 13,
+              "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "is_dependency": false,
+              "lines": [
+                17
+              ],
+              "starting_column": 5,
+              "ending_column": 18
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "callnotchecked",
+                "source_mapping": {
+                  "start": 286,
+                  "length": 113,
+                  "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    15,
+                    16,
+                    17,
+                    18
+                  ],
+                  "starting_column": 3,
+                  "ending_column": 4
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "ReturnValue",
+                    "source_mapping": {
+                      "start": 179,
+                      "length": 222,
+                      "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                      "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                      "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "callnotchecked(address)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "ReturnValue.callnotchecked(address) (ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#15-18) ignores return value by callee.call() (ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#17)\n",
+        "markdown": "[ReturnValue.callnotchecked(address)](ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#L15-L18) ignores return value by [callee.call()](ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#L17)\n",
+        "first_markdown_element": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#L15-L18",
+        "id": "026322b87bc481c8caba15f15653675157157cee4686ef59459e913d7b8f246e",
+        "check": "unchecked-lowlevel",
+        "impact": "Medium",
+        "confidence": "Medium"
+      },
+      {
+        "elements": [
+          {
+            "type": "variable",
+            "name": "callee",
+            "source_mapping": {
+              "start": 310,
+              "length": 14,
+              "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "is_dependency": false,
+              "lines": [
+                15
+              ],
+              "starting_column": 27,
+              "ending_column": 41
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "callnotchecked",
+                "source_mapping": {
+                  "start": 286,
+                  "length": 113,
+                  "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    15,
+                    16,
+                    17,
+                    18
+                  ],
+                  "starting_column": 3,
+                  "ending_column": 4
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "ReturnValue",
+                    "source_mapping": {
+                      "start": 179,
+                      "length": 222,
+                      "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                      "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                      "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "callnotchecked(address)"
+                }
+              }
+            }
+          },
+          {
+            "type": "node",
+            "name": "callee.call()",
+            "source_mapping": {
+              "start": 381,
+              "length": 13,
+              "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "is_dependency": false,
+              "lines": [
+                17
+              ],
+              "starting_column": 5,
+              "ending_column": 18
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "callnotchecked",
+                "source_mapping": {
+                  "start": 286,
+                  "length": 113,
+                  "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    15,
+                    16,
+                    17,
+                    18
+                  ],
+                  "starting_column": 3,
+                  "ending_column": 4
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "ReturnValue",
+                    "source_mapping": {
+                      "start": 179,
+                      "length": 222,
+                      "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                      "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                      "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "callnotchecked(address)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "ReturnValue.callnotchecked(address).callee (ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#15) lacks a zero-check on :\n\t\t- callee.call() (ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#17)\n",
+        "markdown": "[ReturnValue.callnotchecked(address).callee](ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#L15) lacks a zero-check on :\n\t\t- [callee.call()](ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#L17)\n",
+        "first_markdown_element": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#L15",
+        "id": "641edd674f056844f5002d4b73901444825b593703ed3d1ed6b49c44acd86118",
+        "check": "missing-zero-check",
+        "impact": "Low",
+        "confidence": "Medium"
+      },
+      {
+        "elements": [
+          {
+            "type": "pragma",
+            "name": "0.4.25",
+            "source_mapping": {
+              "start": 154,
+              "length": 23,
+              "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "is_dependency": false,
+              "lines": [
+                7
+              ],
+              "starting_column": 1,
+              "ending_column": 24
+            },
+            "type_specific_fields": {
+              "directive": [
+                "solidity",
+                "0.4",
+                ".25"
+              ]
+            }
+          }
+        ],
+        "description": "Version constraint 0.4.25 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- ABIDecodeTwoDimensionalArrayMemory\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t- SignedArrayStorageCopy\n\t- ABIEncoderV2StorageArrayWithMultiSlotElement\n\t- DynamicConstructorArgumentsClippedABIV2\n\t- UninitializedFunctionPointerInConstructor_0.4.x\n\t- IncorrectEventSignatureInLibraries_0.4.x\n\t- ABIEncoderV2PackedStorage_0.4.x.\nIt is used by:\n\t- 0.4.25 (ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#7)\n",
+        "markdown": "Version constraint 0.4.25 contains known severe issues (https://solidity.readthedocs.io/en/latest/bugs.html)\n\t- DirtyBytesArrayToStorage\n\t- ABIDecodeTwoDimensionalArrayMemory\n\t- KeccakCaching\n\t- EmptyByteArrayCopy\n\t- DynamicArrayCleanup\n\t- ImplicitConstructorCallvalueCheck\n\t- TupleAssignmentMultiStackSlotComponents\n\t- MemoryArrayCreationOverflow\n\t- privateCanBeOverridden\n\t- SignedArrayStorageCopy\n\t- ABIEncoderV2StorageArrayWithMultiSlotElement\n\t- DynamicConstructorArgumentsClippedABIV2\n\t- UninitializedFunctionPointerInConstructor_0.4.x\n\t- IncorrectEventSignatureInLibraries_0.4.x\n\t- ABIEncoderV2PackedStorage_0.4.x.\nIt is used by:\n\t- [0.4.25](ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#L7)\n",
+        "first_markdown_element": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#L7",
+        "id": "88f5eaca8cac0ec8e8e3d73cfb3b5702dea33c59b72f17df19813262d9323821",
+        "check": "solc-version",
+        "impact": "Informational",
+        "confidence": "High"
+      },
+      {
+        "elements": [],
+        "description": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n",
+        "markdown": "solc-0.4.25 is an outdated solc version. Use a more recent version (at least 0.8.0), if possible.\n",
+        "first_markdown_element": "",
+        "id": "ac1462fa4f49aef585a564df70976321999b9c7b6cf45f2bd4ae2df81eafff02",
+        "check": "solc-version",
+        "impact": "Informational",
+        "confidence": "High"
+      },
+      {
+        "elements": [
+          {
+            "type": "function",
+            "name": "callnotchecked",
+            "source_mapping": {
+              "start": 286,
+              "length": 113,
+              "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "is_dependency": false,
+              "lines": [
+                15,
+                16,
+                17,
+                18
+              ],
+              "starting_column": 3,
+              "ending_column": 4
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "ReturnValue",
+                "source_mapping": {
+                  "start": 179,
+                  "length": 222,
+                  "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 2
+                }
+              },
+              "signature": "callnotchecked(address)"
+            }
+          },
+          {
+            "type": "node",
+            "name": "callee.call()",
+            "source_mapping": {
+              "start": 381,
+              "length": 13,
+              "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "is_dependency": false,
+              "lines": [
+                17
+              ],
+              "starting_column": 5,
+              "ending_column": 18
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "callnotchecked",
+                "source_mapping": {
+                  "start": 286,
+                  "length": 113,
+                  "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    15,
+                    16,
+                    17,
+                    18
+                  ],
+                  "starting_column": 3,
+                  "ending_column": 4
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "ReturnValue",
+                    "source_mapping": {
+                      "start": 179,
+                      "length": 222,
+                      "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                      "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                      "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "callnotchecked(address)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "Low level call in ReturnValue.callnotchecked(address) (ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#15-18):\n\t- callee.call() (ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#17)\n",
+        "markdown": "Low level call in [ReturnValue.callnotchecked(address)](ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#L15-L18):\n\t- [callee.call()](ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#L17)\n",
+        "first_markdown_element": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#L15-L18",
+        "id": "800c2ff38f1258dc49ae3d31e68f9873364143f96c71f7f6eac04931318a0034",
+        "check": "low-level-calls",
+        "impact": "Informational",
+        "confidence": "High"
+      },
+      {
+        "elements": [
+          {
+            "type": "function",
+            "name": "callchecked",
+            "source_mapping": {
+              "start": 205,
+              "length": 77,
+              "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "is_dependency": false,
+              "lines": [
+                11,
+                12,
+                13
+              ],
+              "starting_column": 3,
+              "ending_column": 4
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "ReturnValue",
+                "source_mapping": {
+                  "start": 179,
+                  "length": 222,
+                  "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    17,
+                    18,
+                    19
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 2
+                }
+              },
+              "signature": "callchecked(address)"
+            }
+          },
+          {
+            "type": "node",
+            "name": "require(bool)(callee.call())",
+            "source_mapping": {
+              "start": 255,
+              "length": 22,
+              "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+              "is_dependency": false,
+              "lines": [
+                12
+              ],
+              "starting_column": 5,
+              "ending_column": 27
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "callchecked",
+                "source_mapping": {
+                  "start": 205,
+                  "length": 77,
+                  "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    11,
+                    12,
+                    13
+                  ],
+                  "starting_column": 3,
+                  "ending_column": 4
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "ReturnValue",
+                    "source_mapping": {
+                      "start": 179,
+                      "length": 222,
+                      "filename_relative": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                      "filename_absolute": "/Users/ashishraha/AI Detector/ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                      "filename_short": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        9,
+                        10,
+                        11,
+                        12,
+                        13,
+                        14,
+                        15,
+                        16,
+                        17,
+                        18,
+                        19
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "callchecked(address)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "Low level call in ReturnValue.callchecked(address) (ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#11-13):\n\t- require(bool)(callee.call()) (ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#12)\n",
+        "markdown": "Low level call in [ReturnValue.callchecked(address)](ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#L11-L13):\n\t- [require(bool)(callee.call())](ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#L12)\n",
+        "first_markdown_element": "ground_truth/smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol#L11-L13",
+        "id": "853949e9c28a9da48c84c61188a2ec6e24cab1a9cd7f71f56ee58c67b5c02a8c",
+        "check": "low-level-calls",
+        "impact": "Informational",
+        "confidence": "High"
+      }
+    ]
+  }
+}

@@ -3,6 +3,7 @@ from .arithmetic_agent import ArithmeticAgent
 from .base import AgentContext, BaseAgent
 from .detection_agent import DetectionAgent
 from .graph_agent import GraphAgent
+from .agreement import LLMAgreementAgent
 from .oracle_agent import OracleRiskAgent
 from .parser_agent import ParserAgent
 from .planner import PlanningAgent
@@ -17,6 +18,7 @@ __all__ = [
     "PlanningAgent",
     "ParserAgent",
     "GraphAgent",
+    "LLMAgreementAgent",
     "DetectionAgent",
     "ReentrancyAgent",
     "AccessControlAgent",

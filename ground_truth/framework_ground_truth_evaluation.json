@@ -2,7 +2,7 @@
   "dataset": "SmartBugs Curated subset",
   "evaluation_method": "category + function-aware + one-to-one line matching",
   "evaluator_version": "2.0",
-  "evaluated_at": "2026-12-03T14:00:14.414059+00:00",
+  "evaluated_at": "2026-12-04T16:26:27.363041+00:00",
   "corpus_sha256": "e9e65464a79f3e30b357f9b2dcbb54d708392ba235254aaf8f94ecd1ac312391",
   "contracts_evaluated": 121,
   "missing_sources": [],
@@ -42,38 +42,38 @@
       "f1": 0.3529
     },
     "unchecked_low_level_calls": {
-      "tp": 50,
+      "tp": 44,
       "fp": 38,
-      "fn": 25,
-      "precision": 0.5682,
-      "recall": 0.6667,
-      "f1": 0.6135
+      "fn": 31,
+      "precision": 0.5366,
+      "recall": 0.5867,
+      "f1": 0.5605
     }
   },
-  "tp": 104,
+  "tp": 98,
   "fp": 159,
-  "fn": 54,
-  "precision": 0.3954,
-  "recall": 0.6582,
-  "f1": 0.4941,
+  "fn": 60,
+  "precision": 0.3813,
+  "recall": 0.6203,
+  "f1": 0.4723,
   "cross_validation": {
     "0": {
       "held_out_contracts": 19,
-      "tp": 16,
+      "tp": 14,
       "fp": 28,
-      "fn": 6,
-      "precision": 0.3636,
-      "recall": 0.7273,
-      "f1": 0.4848
+      "fn": 8,
+      "precision": 0.3333,
+      "recall": 0.6364,
+      "f1": 0.4375
     },
     "1": {
       "held_out_contracts": 31,
-      "tp": 29,
+      "tp": 28,
       "fp": 40,
-      "fn": 11,
-      "precision": 0.4203,
-      "recall": 0.725,
-      "f1": 0.5321
+      "fn": 12,
+      "precision": 0.4118,
+      "recall": 0.7,
+      "f1": 0.5185
     },
     "2": {
       "held_out_contracts": 23,
@@ -95,12 +95,12 @@
     },
     "4": {
       "held_out_contracts": 26,
-      "tp": 28,
+      "tp": 25,
       "fp": 42,
-      "fn": 9,
-      "precision": 0.4,
-      "recall": 0.7568,
-      "f1": 0.5234
+      "fn": 12,
+      "precision": 0.3731,
+      "recall": 0.6757,
+      "f1": 0.4808
     }
   },
   "records": [
@@ -5695,71 +5695,12 @@
             "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
             "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
           }
-        },
-        {
-          "type": "ExternalCall",
-          "severity": "Medium",
-          "score": 2.1,
-          "confidence": 0.7,
-          "function": "donateToWhale",
-          "line_start": 197,
-          "line_end": 204,
-          "evidence": [
-            "asset-bearing external call does not visibly validate success"
-          ],
-          "exploit_path": [
-            "attacker triggers the risky contract path",
-            "execution reaches the sensitive condition identified by the scanner",
-            "the vulnerable state transition can be abused for unintended behavior",
-            "the contract outcome diverges from expected safety assumptions"
-          ],
-          "reasoning": {
-            "summary": "ExternalCall is present in function donateToWhale and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
-            "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
-            "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
-          }
-        },
-        {
-          "type": "ExternalCall",
-          "severity": "Medium",
-          "score": 2.1,
-          "confidence": 0.7,
-          "function": "loseWager",
-          "line_start": 209,
-          "line_end": 216,
-          "evidence": [
-            "asset-bearing external call does not visibly validate success"
-          ],
-          "exploit_path": [
-            "attacker triggers the risky contract path",
-            "execution reaches the sensitive condition identified by the scanner",
-            "the vulnerable state transition can be abused for unintended behavior",
-            "the contract outcome diverges from expected safety assumptions"
-          ],
-          "reasoning": {
-            "summary": "ExternalCall is present in function loseWager and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
-            "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
-            "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
-          }
         }
       ],
-      "matches": [
-        {
-          "finding_index": 6,
-          "ground_truth_index": 1,
-          "category": "unchecked_low_level_calls",
-          "match_score": 171
-        },
-        {
-          "finding_index": 5,
-          "ground_truth_index": 0,
-          "category": "unchecked_low_level_calls",
-          "match_score": 171
-        }
-      ],
-      "tp": 2,
+      "matches": [],
+      "tp": 0,
       "fp": 5,
-      "fn": 0
+      "fn": 2
     },
     {
       "name": "0x0cbe050f75bc8f8c2d6c0d249fea125fd6e1acc9.sol",
@@ -6727,42 +6668,11 @@
           ]
         }
       ],
-      "framework_findings": [
-        {
-          "type": "ExternalCall",
-          "severity": "Medium",
-          "score": 2.1,
-          "confidence": 0.7,
-          "function": "getTokens",
-          "line_start": 24,
-          "line_end": 29,
-          "evidence": [
-            "asset-bearing external call does not visibly validate success"
-          ],
-          "exploit_path": [
-            "attacker triggers the risky contract path",
-            "execution reaches the sensitive condition identified by the scanner",
-            "the vulnerable state transition can be abused for unintended behavior",
-            "the contract outcome diverges from expected safety assumptions"
-          ],
-          "reasoning": {
-            "summary": "ExternalCall is present in function getTokens and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
-            "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
-            "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
-          }
-        }
-      ],
-      "matches": [
-        {
-          "finding_index": 0,
-          "ground_truth_index": 0,
-          "category": "unchecked_low_level_calls",
-          "match_score": 171
-        }
-      ],
-      "tp": 1,
+      "framework_findings": [],
+      "matches": [],
+      "tp": 0,
       "fp": 0,
-      "fn": 0
+      "fn": 1
     },
     {
       "name": "0x5aa88d2901c68fda244f1d0584400368d2c8e739.sol",
@@ -7710,71 +7620,12 @@
             "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
             "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
           }
-        },
-        {
-          "type": "ExternalCall",
-          "severity": "Medium",
-          "score": 2.1,
-          "confidence": 0.7,
-          "function": "donateToWhale",
-          "line_start": 194,
-          "line_end": 201,
-          "evidence": [
-            "asset-bearing external call does not visibly validate success"
-          ],
-          "exploit_path": [
-            "attacker triggers the risky contract path",
-            "execution reaches the sensitive condition identified by the scanner",
-            "the vulnerable state transition can be abused for unintended behavior",
-            "the contract outcome diverges from expected safety assumptions"
-          ],
-          "reasoning": {
-            "summary": "ExternalCall is present in function donateToWhale and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
-            "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
-            "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
-          }
-        },
-        {
-          "type": "ExternalCall",
-          "severity": "Medium",
-          "score": 2.1,
-          "confidence": 0.7,
-          "function": "loseWager",
-          "line_start": 206,
-          "line_end": 213,
-          "evidence": [
-            "asset-bearing external call does not visibly validate success"
-          ],
-          "exploit_path": [
-            "attacker triggers the risky contract path",
-            "execution reaches the sensitive condition identified by the scanner",
-            "the vulnerable state transition can be abused for unintended behavior",
-            "the contract outcome diverges from expected safety assumptions"
-          ],
-          "reasoning": {
-            "summary": "ExternalCall is present in function loseWager and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
-            "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
-            "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
-          }
         }
       ],
-      "matches": [
-        {
-          "finding_index": 6,
-          "ground_truth_index": 1,
-          "category": "unchecked_low_level_calls",
-          "match_score": 171
-        },
-        {
-          "finding_index": 5,
-          "ground_truth_index": 0,
-          "category": "unchecked_low_level_calls",
-          "match_score": 171
-        }
-      ],
-      "tp": 2,
+      "matches": [],
+      "tp": 0,
       "fp": 5,
-      "fn": 0
+      "fn": 2
     },
     {
       "name": "0x806a6bd219f162442d992bdc4ee6eba1f2c5a707.sol",
@@ -9972,42 +9823,12 @@
             "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
             "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
           }
-        },
-        {
-          "type": "ExternalCall",
-          "severity": "Medium",
-          "score": 2.1,
-          "confidence": 0.7,
-          "function": "wager",
-          "line_start": 128,
-          "line_end": 159,
-          "evidence": [
-            "asset-bearing external call does not visibly validate success"
-          ],
-          "exploit_path": [
-            "attacker triggers the risky contract path",
-            "execution reaches the sensitive condition identified by the scanner",
-            "the vulnerable state transition can be abused for unintended behavior",
-            "the contract outcome diverges from expected safety assumptions"
-          ],
-          "reasoning": {
-            "summary": "ExternalCall is present in function wager and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
-            "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
-            "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
-          }
         }
       ],
-      "matches": [
-        {
-          "finding_index": 12,
-          "ground_truth_index": 0,
-          "category": "unchecked_low_level_calls",
-          "match_score": 171
-        }
-      ],
-      "tp": 1,
+      "matches": [],
+      "tp": 0,
       "fp": 12,
-      "fn": 0
+      "fn": 1
     },
     {
       "name": "0xe4eabdca81e31d9acbc4af76b30f532b6ed7f3bf.sol",

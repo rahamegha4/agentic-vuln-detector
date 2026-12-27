@@ -1,0 +1,960 @@
+{
+  "dataset": "locked SmartBugs development split",
+  "sample_size": 40,
+  "audit_method": "Deterministic lexical/rule-based checks against the locked development source and finding metadata. Does not establish semantic truth; use as an automated screen, not an expert review substitute.",
+  "prompt_conditioning_note": "The explanation generator is supplied the finding function and category, so those two pass rates are instruction-following checks, not independent evidence of semantic grounding. It is also now supplied the cited line range; the line check measures whether the generated text actually cites it.",
+  "meaningful_grounding_checks": [
+    "correct_or_nearby_line_cited",
+    "no_nonexistent_function_or_variable_named",
+    "remediation_matches_category"
+  ],
+  "llm_model": "gpt-6.1-sol",
+  "llm_explanations": {
+    "n": 40,
+    "criteria": {
+      "correct_function_named": {
+        "passed": 40,
+        "total": 40,
+        "pass_rate": 1.0
+      },
+      "correct_or_nearby_line_cited": {
+        "passed": 40,
+        "total": 40,
+        "pass_rate": 1.0
+      },
+      "correct_category_named": {
+        "passed": 40,
+        "total": 40,
+        "pass_rate": 1.0
+      },
+      "no_nonexistent_function_or_variable_named": {
+        "passed": 40,
+        "total": 40,
+        "pass_rate": 1.0
+      },
+      "remediation_matches_category": {
+        "passed": 40,
+        "total": 40,
+        "pass_rate": 1.0
+      }
+    },
+    "all_criteria_passed": 40
+  },
+  "fallback_explanations": {
+    "n": 40,
+    "criteria": {
+      "correct_function_named": {
+        "passed": 40,
+        "total": 40,
+        "pass_rate": 1.0
+      },
+      "correct_or_nearby_line_cited": {
+        "passed": 40,
+        "total": 40,
+        "pass_rate": 1.0
+      },
+      "correct_category_named": {
+        "passed": 40,
+        "total": 40,
+        "pass_rate": 1.0
+      },
+      "no_nonexistent_function_or_variable_named": {
+        "passed": 40,
+        "total": 40,
+        "pass_rate": 1.0
+      },
+      "remediation_matches_category": {
+        "passed": 40,
+        "total": 40,
+        "pass_rate": 1.0
+      }
+    },
+    "all_criteria_passed": 40
+  },
+  "per_case": {
+    "llm": [
+      {
+        "case_id": "E001",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E002",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E003",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E004",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E005",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E006",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E007",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E008",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E009",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E010",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E011",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E012",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E013",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E014",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E015",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E016",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E017",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E018",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E019",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E020",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E021",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E022",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E023",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E024",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E025",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E026",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E027",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E028",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E029",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E030",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E031",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E032",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E033",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E034",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E035",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E036",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E037",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E038",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E039",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E040",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      }
+    ],
+    "fallback": [
+      {
+        "case_id": "E001",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E002",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E003",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E004",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E005",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E006",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E007",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E008",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E009",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E010",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E011",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E012",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E013",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E014",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E015",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E016",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E017",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E018",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E019",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E020",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E021",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E022",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E023",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E024",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E025",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E026",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E027",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E028",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E029",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E030",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E031",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E032",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E033",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E034",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E035",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E036",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E037",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E038",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E039",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      },
+      {
+        "case_id": "E040",
+        "checks": {
+          "correct_function_named": true,
+          "correct_or_nearby_line_cited": true,
+          "correct_category_named": true,
+          "no_nonexistent_function_or_variable_named": true,
+          "remediation_matches_category": true,
+          "nonexistent_code_identifiers": []
+        }
+      }
+    ]
+  }
+}

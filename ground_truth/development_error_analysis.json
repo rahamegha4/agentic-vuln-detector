@@ -1,0 +1,1479 @@
+{
+  "dataset": "SmartBugs locked development split",
+  "contracts": 73,
+  "note": "Root causes are heuristic triage suggestions and require reviewer adjudication before paper claims.",
+  "counts_by_error_and_suggested_cause": {
+    "FN:arithmetic_semantics_or_dataflow": 5,
+    "FN:authorization_or_constructor_semantics": 6,
+    "FN:external_call_state_order_or_reachability": 3,
+    "FN:guarded_by_modifier_or_check": 6,
+    "FN:internal_or_private_function": 1,
+    "FN:low_level_call_variant_or_result_check": 13,
+    "FN:possibly_harmless_timestamp": 1,
+    "FN:timestamp_dataflow_or_scope": 1,
+    "FP:detector_overgeneralization": 51,
+    "FP:guarded_by_modifier_or_check": 13,
+    "FP:internal_or_private_function": 4,
+    "FP:misnamed_constructor_or_initializer": 8
+  },
+  "errors": [
+    {
+      "contract": "arbitrary_location_write_simple.sol",
+      "path": "smartbugs_subset/access_control/arbitrary_location_write_simple.sol",
+      "error_type": "FP",
+      "category": "AccessControl",
+      "function": "UpdateBonusCodeAt",
+      "line_start": 31,
+      "line_end": 34,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.25;\n26:          // <yes> <report> ACCESS_CONTROL\n27:          require(0 <= bonusCodes.length); // this condition is always true since array lengths are unsigned\n28:          bonusCodes.length--; // an underflow can be caused here\n29:      }\n30: \n31:      function UpdateBonusCodeAt(uint idx, uint c) public {\n32:          require(idx < bonusCodes.length);\n33:          bonusCodes[idx] = c; // write to any index less than bonusCodes.length\n34:      }\n35: \n36:      function Destroy() public {"
+    },
+    {
+      "contract": "incorrect_constructor_name2.sol",
+      "path": "smartbugs_subset/access_control/incorrect_constructor_name2.sol",
+      "error_type": "FN",
+      "category": "access_control",
+      "ground_truth_lines": [
+        18
+      ],
+      "suggested_root_cause": "guarded_by_modifier_or_check",
+      "triage_note": "Authorization guard appears in local context; determine whether it is effective and applies to this path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.24;\n13:     modifier onlyowner {\n14:         require(msg.sender==owner);\n15:         _;\n16:     }\n17:     // <yes> <report> ACCESS_CONTROL\n18:     function missing()\n19:         public\n20:     {\n21:         owner = msg.sender;\n22:     }\n23: "
+    },
+    {
+      "contract": "multiowned_vulnerable.sol",
+      "path": "smartbugs_subset/access_control/multiowned_vulnerable.sol",
+      "error_type": "FN",
+      "category": "access_control",
+      "ground_truth_lines": [
+        38
+      ],
+      "suggested_root_cause": "guarded_by_modifier_or_check",
+      "triage_note": "Authorization guard appears in local context; determine whether it is effective and applies to this path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.23;\n33:   /**\n34:   * @dev Adding new owners\n35:   * Note that the \"onlyOwner\" modifier is missing here.\n36:   */\n37:   // <yes> <report> ACCESS_CONTROL\n38:   function newOwner(address _owner) external returns (bool) {\n39:     require(_owner != 0);\n40:     owners[_owner] = msg.sender;\n41:     return true;\n42:   }\n43: "
+    },
+    {
+      "contract": "parity_wallet_bug_1.sol",
+      "path": "smartbugs_subset/access_control/parity_wallet_bug_1.sol",
+      "error_type": "FP",
+      "category": "Reentrancy",
+      "function": "execute",
+      "line_start": 237,
+      "line_end": 262,
+      "suggested_root_cause": "guarded_by_modifier_or_check",
+      "triage_note": "Authorization guard appears in local context; determine whether it is effective and applies to this path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity 0.4.9; /* originally ^0.4.9, but doesn't compile with ^0.4.11 */\n232: \n233:   // Outside-visible transact entry point. Executes transaction immediately if below daily spend limit.\n234:   // If not, goes into multisig process. We provide a hash on return to allow the sender to provide\n235:   // shortcuts for the other confirmations (allowing them to avoid replicating the _to, _value\n236:   // and _data arguments). They still get the option of using them if they want, anyways.\n237:   function execute(address _to, uint _value, bytes _data) external onlyowner returns (bytes32 o_hash) {\n238:     // first, take the opportunity to check that we're under the daily limit.\n239:     if ((_data.length == 0 && underLimit(_value)) || m_required == 1) {\n240:       // yes - just execute the call.\n241:       address created;\n242:       if (_to == 0) {"
+    },
+    {
+      "contract": "parity_wallet_bug_1.sol",
+      "path": "smartbugs_subset/access_control/parity_wallet_bug_1.sol",
+      "error_type": "FP",
+      "category": "AccessControl",
+      "function": "Wallet",
+      "line_start": 406,
+      "line_end": 426,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity 0.4.9; /* originally ^0.4.9, but doesn't compile with ^0.4.11 */\n401: \n402: contract Wallet is WalletEvents {\n403: \n404:   // WALLET CONSTRUCTOR\n405:   //   calls the `initWallet` method of the Library in this context\n406:   function Wallet(address[] _owners, uint _required, uint _daylimit) {\n407:     // Signature of the Wallet Library's init function\n408:     bytes4 sig = bytes4(sha3(\"initWallet(address[],uint256,uint256)\"));\n409:     address target = _walletLibrary;\n410: \n411:     // Compute the size of the call data : arrays has 2"
+    },
+    {
+      "contract": "parity_wallet_bug_1.sol",
+      "path": "smartbugs_subset/access_control/parity_wallet_bug_1.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "execute",
+      "line_start": 237,
+      "line_end": 262,
+      "suggested_root_cause": "guarded_by_modifier_or_check",
+      "triage_note": "Authorization guard appears in local context; determine whether it is effective and applies to this path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity 0.4.9; /* originally ^0.4.9, but doesn't compile with ^0.4.11 */\n232: \n233:   // Outside-visible transact entry point. Executes transaction immediately if below daily spend limit.\n234:   // If not, goes into multisig process. We provide a hash on return to allow the sender to provide\n235:   // shortcuts for the other confirmations (allowing them to avoid replicating the _to, _value\n236:   // and _data arguments). They still get the option of using them if they want, anyways.\n237:   function execute(address _to, uint _value, bytes _data) external onlyowner returns (bytes32 o_hash) {\n238:     // first, take the opportunity to check that we're under the daily limit.\n239:     if ((_data.length == 0 && underLimit(_value)) || m_required == 1) {\n240:       // yes - just execute the call.\n241:       address created;\n242:       if (_to == 0) {"
+    },
+    {
+      "contract": "parity_wallet_bug_1.sol",
+      "path": "smartbugs_subset/access_control/parity_wallet_bug_1.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "confirm",
+      "line_start": 273,
+      "line_end": 287,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity 0.4.9; /* originally ^0.4.9, but doesn't compile with ^0.4.11 */\n268:     }\n269:   }\n270: \n271:   // confirm a transaction through just the hash. we use the previous transactions map, m_txs, in order\n272:   // to determine the body of the transaction from the hash provided.\n273:   function confirm(bytes32 _h) onlymanyowners(_h) returns (bool o_success) {\n274:     if (m_txs[_h].to != 0 || m_txs[_h].value != 0 || m_txs[_h].data.length != 0) {\n275:       address created;\n276:       if (m_txs[_h].to == 0) {\n277:         created = create(m_txs[_h].value, m_txs[_h].data);\n278:       } else {"
+    },
+    {
+      "contract": "parity_wallet_bug_1.sol",
+      "path": "smartbugs_subset/access_control/parity_wallet_bug_1.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "fallback",
+      "line_start": 431,
+      "line_end": 438,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity 0.4.9; /* originally ^0.4.9, but doesn't compile with ^0.4.11 */\n426:   }\n427: \n428:   // METHODS\n429: \n430:   // gets called when no other function matches\n431:   function() payable {\n432:     // just being sent some cash?\n433:     if (msg.value > 0)\n434:       Deposit(msg.sender, msg.value);\n435:     else if (msg.data.length > 0)\n436:      // <yes> <report> ACCESS_CONTROL"
+    },
+    {
+      "contract": "parity_wallet_bug_1.sol",
+      "path": "smartbugs_subset/access_control/parity_wallet_bug_1.sol",
+      "error_type": "FN",
+      "category": "access_control",
+      "ground_truth_lines": [
+        223
+      ],
+      "suggested_root_cause": "authorization_or_constructor_semantics",
+      "triage_note": "Inspect role inference, tx.origin use, and initialization semantics.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity 0.4.9; /* originally ^0.4.9, but doesn't compile with ^0.4.11 */\n218:   }\n219: \n220:   // constructor - just pass on the owner array to the multiowned and\n221:   // the limit to daylimit\n222:   // <yes> <report> ACCESS_CONTROL\n223:   function initWallet(address[] _owners, uint _required, uint _daylimit) {\n224:     initDaylimit(_daylimit);\n225:     initMultiowned(_owners, _required);\n226:   }\n227: \n228:   // kills the contract sending everything to `_to`."
+    },
+    {
+      "contract": "parity_wallet_bug_2.sol",
+      "path": "smartbugs_subset/access_control/parity_wallet_bug_2.sol",
+      "error_type": "FP",
+      "category": "Reentrancy",
+      "function": "execute",
+      "line_start": 241,
+      "line_end": 266,
+      "suggested_root_cause": "guarded_by_modifier_or_check",
+      "triage_note": "Authorization guard appears in local context; determine whether it is effective and applies to this path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.9;\n236: \n237:   // Outside-visible transact entry point. Executes transaction immediately if below daily spend limit.\n238:   // If not, goes into multisig process. We provide a hash on return to allow the sender to provide\n239:   // shortcuts for the other confirmations (allowing them to avoid replicating the _to, _value\n240:   // and _data arguments). They still get the option of using them if they want, anyways.\n241:   function execute(address _to, uint _value, bytes _data) external onlyowner returns (bytes32 o_hash) {\n242:     // first, take the opportunity to check that we're under the daily limit.\n243:     if ((_data.length == 0 && underLimit(_value)) || m_required == 1) {\n244:       // yes - just execute the call.\n245:       address created;\n246:       if (_to == 0) {"
+    },
+    {
+      "contract": "parity_wallet_bug_2.sol",
+      "path": "smartbugs_subset/access_control/parity_wallet_bug_2.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "execute",
+      "line_start": 241,
+      "line_end": 266,
+      "suggested_root_cause": "guarded_by_modifier_or_check",
+      "triage_note": "Authorization guard appears in local context; determine whether it is effective and applies to this path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.9;\n236: \n237:   // Outside-visible transact entry point. Executes transaction immediately if below daily spend limit.\n238:   // If not, goes into multisig process. We provide a hash on return to allow the sender to provide\n239:   // shortcuts for the other confirmations (allowing them to avoid replicating the _to, _value\n240:   // and _data arguments). They still get the option of using them if they want, anyways.\n241:   function execute(address _to, uint _value, bytes _data) external onlyowner returns (bytes32 o_hash) {\n242:     // first, take the opportunity to check that we're under the daily limit.\n243:     if ((_data.length == 0 && underLimit(_value)) || m_required == 1) {\n244:       // yes - just execute the call.\n245:       address created;\n246:       if (_to == 0) {"
+    },
+    {
+      "contract": "parity_wallet_bug_2.sol",
+      "path": "smartbugs_subset/access_control/parity_wallet_bug_2.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "confirm",
+      "line_start": 279,
+      "line_end": 293,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.9;\n274:     */\n275:   }\n276: \n277:   // confirm a transaction through just the hash. we use the previous transactions map, m_txs, in order\n278:   // to determine the body of the transaction from the hash provided.\n279:   function confirm(bytes32 _h) onlymanyowners(_h) returns (bool o_success) {\n280:     if (m_txs[_h].to != 0 || m_txs[_h].value != 0 || m_txs[_h].data.length != 0) {\n281:       address created;\n282:       if (m_txs[_h].to == 0) {\n283:         created = create(m_txs[_h].value, m_txs[_h].data);\n284:       } else {"
+    },
+    {
+      "contract": "parity_wallet_bug_2.sol",
+      "path": "smartbugs_subset/access_control/parity_wallet_bug_2.sol",
+      "error_type": "FN",
+      "category": "access_control",
+      "ground_truth_lines": [
+        226
+      ],
+      "suggested_root_cause": "authorization_or_constructor_semantics",
+      "triage_note": "Inspect role inference, tx.origin use, and initialization semantics.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.9;\n221:   modifier only_uninitialized { if (m_numOwners > 0) throw; _; }\n222: \n223:   // constructor - just pass on the owner array to the multiowned and\n224:   // the limit to daylimit\n225:   // <yes> <report> ACCESS_CONTROL\n226:   function initWallet(address[] _owners, uint _required, uint _daylimit) only_uninitialized {\n227:     initDaylimit(_daylimit);\n228:     initMultiowned(_owners, _required);\n229:   }\n230: \n231:   // kills the contract sending everything to `_to`."
+    },
+    {
+      "contract": "parity_wallet_bug_2.sol",
+      "path": "smartbugs_subset/access_control/parity_wallet_bug_2.sol",
+      "error_type": "FN",
+      "category": "access_control",
+      "ground_truth_lines": [
+        233
+      ],
+      "suggested_root_cause": "authorization_or_constructor_semantics",
+      "triage_note": "Inspect role inference, tx.origin use, and initialization semantics.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.9;\n228:     initMultiowned(_owners, _required);\n229:   }\n230: \n231:   // kills the contract sending everything to `_to`.\n232:   // <yes> <report> ACCESS_CONTROL\n233:   function kill(address _to) onlymanyowners(sha3(msg.data)) external {\n234:     suicide(_to);\n235:   }\n236: \n237:   // Outside-visible transact entry point. Executes transaction immediately if below daily spend limit.\n238:   // If not, goes into multisig process. We provide a hash on return to allow the sender to provide"
+    },
+    {
+      "contract": "rubixi.sol",
+      "path": "smartbugs_subset/access_control/rubixi.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "addPayout",
+      "line_start": 59,
+      "line_end": 79,
+      "suggested_root_cause": "internal_or_private_function",
+      "triage_note": "Function visibility/call graph may affect external reachability.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.15;\n54: \n55:                  addPayout(_fee);\n56:          }\n57: \n58:          //Function called for valid tx to the contract\n59:          function addPayout(uint _fee) private {\n60:                  //Adds new address to participant array\n61:                  participants.push(Participant(msg.sender, (msg.value * pyramidMultiplier) / 100));\n62: \n63:                  //These statements ensure a quicker payout system to later pyramid entrants, so the pyramid has a longer lifespan\n64:                  if (participants.length == 10) pyramidMultiplier = 200;"
+    },
+    {
+      "contract": "rubixi.sol",
+      "path": "smartbugs_subset/access_control/rubixi.sol",
+      "error_type": "FN",
+      "category": "access_control",
+      "ground_truth_lines": [
+        23,
+        24
+      ],
+      "suggested_root_cause": "guarded_by_modifier_or_check",
+      "triage_note": "Authorization guard appears in local context; determine whether it is effective and applies to this path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.15;\n18: \n19:          address private creator;\n20: \n21:          //Sets creator\n22:          // <yes> <report> ACCESS_CONTROL\n23:          function DynamicPyramid() {\n24:                  creator = msg.sender; //anyone can call this\n25:          }\n26: \n27:          modifier onlyowner {\n28:                  if (msg.sender == creator) _;"
+    },
+    {
+      "contract": "wallet_02_refund_nosub.sol",
+      "path": "smartbugs_subset/access_control/wallet_02_refund_nosub.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "deposit",
+      "line_start": 23,
+      "line_end": 26,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.24;\n18: \n19:      constructor() public {\n20:          creator = msg.sender;\n21:      }\n22: \n23:      function deposit() public payable {\n24:          assert(balances[msg.sender] + msg.value > balances[msg.sender]);\n25:          balances[msg.sender] += msg.value;\n26:      }\n27: \n28:      function withdraw(uint256 amount) public {"
+    },
+    {
+      "contract": "wallet_02_refund_nosub.sol",
+      "path": "smartbugs_subset/access_control/wallet_02_refund_nosub.sol",
+      "error_type": "FN",
+      "category": "access_control",
+      "ground_truth_lines": [
+        36
+      ],
+      "suggested_root_cause": "authorization_or_constructor_semantics",
+      "triage_note": "Inspect role inference, tx.origin use, and initialization semantics.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.24;\n31:          balances[msg.sender] -= amount;\n32:      }\n33: \n34:      function refund() public {\n35:          // <yes> <report> ACCESS_CONTROL\n36:          msg.sender.transfer(balances[msg.sender]);\n37:      }\n38: \n39:      // In an emergency the owner can migrate  allfunds to a different address.\n40: \n41:      function migrateTo(address to) public {"
+    },
+    {
+      "contract": "wallet_03_wrong_constructor.sol",
+      "path": "smartbugs_subset/access_control/wallet_03_wrong_constructor.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "deposit",
+      "line_start": 23,
+      "line_end": 26,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.24;\n18:      // <yes> <report> ACCESS_CONTROL\n19:      function initWallet() public {\n20:          creator = msg.sender;\n21:      }\n22: \n23:      function deposit() public payable {\n24:          assert(balances[msg.sender] + msg.value > balances[msg.sender]);\n25:          balances[msg.sender] += msg.value;\n26:      }\n27: \n28:      function withdraw(uint256 amount) public {"
+    },
+    {
+      "contract": "wallet_03_wrong_constructor.sol",
+      "path": "smartbugs_subset/access_control/wallet_03_wrong_constructor.sol",
+      "error_type": "FN",
+      "category": "access_control",
+      "ground_truth_lines": [
+        19,
+        20
+      ],
+      "suggested_root_cause": "authorization_or_constructor_semantics",
+      "triage_note": "Inspect role inference, tx.origin use, and initialization semantics.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.24;\n14:      address creator;\n15: \n16:      mapping(address => uint256) balances;\n17:      \n18:      // <yes> <report> ACCESS_CONTROL\n19:      function initWallet() public {\n20:          creator = msg.sender;\n21:      }\n22: \n23:      function deposit() public payable {\n24:          assert(balances[msg.sender] + msg.value > balances[msg.sender]);"
+    },
+    {
+      "contract": "wallet_04_confused_sign.sol",
+      "path": "smartbugs_subset/access_control/wallet_04_confused_sign.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "deposit",
+      "line_start": 23,
+      "line_end": 26,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.24;\n18: \n19:      constructor() public {\n20:          creator = msg.sender;\n21:      }\n22: \n23:      function deposit() public payable {\n24:          assert(balances[msg.sender] + msg.value > balances[msg.sender]);\n25:          balances[msg.sender] += msg.value;\n26:      }\n27: \n28:      function withdraw(uint256 amount) public {"
+    },
+    {
+      "contract": "wallet_04_confused_sign.sol",
+      "path": "smartbugs_subset/access_control/wallet_04_confused_sign.sol",
+      "error_type": "FN",
+      "category": "access_control",
+      "ground_truth_lines": [
+        30
+      ],
+      "suggested_root_cause": "authorization_or_constructor_semantics",
+      "triage_note": "Inspect role inference, tx.origin use, and initialization semantics.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.24;\n25:          balances[msg.sender] += msg.value;\n26:      }\n27: \n28:      function withdraw(uint256 amount) public {\n29:          // <yes> <report> ACCESS_CONTROL\n30:          require(amount >= balances[msg.sender]);\n31:          msg.sender.transfer(amount);\n32:          balances[msg.sender] -= amount;\n33:      }\n34: \n35:      // In an emergency the owner can migrate  allfunds to a different address."
+    },
+    {
+      "contract": "integer_overflow_1.sol",
+      "path": "smartbugs_subset/arithmetic/integer_overflow_1.sol",
+      "error_type": "FN",
+      "category": "arithmetic",
+      "ground_truth_lines": [
+        14
+      ],
+      "suggested_root_cause": "internal_or_private_function",
+      "triage_note": "Function visibility/call graph may affect external reachability.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.15;\n9:  contract Overflow {\n10:      uint private sellerBalance=0;\n11: \n12:      function add(uint value) returns (bool){\n13:          // <yes> <report> ARITHMETIC\n14:          sellerBalance += value; // possible overflow\n15: \n16:          // possible auditor assert\n17:          // assert(sellerBalance >= value);\n18:      }\n19: "
+    },
+    {
+      "contract": "timelock.sol",
+      "path": "smartbugs_subset/arithmetic/timelock.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "deposit",
+      "line_start": 15,
+      "line_end": 18,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.10;\n10:  contract TimeLock {\n11: \n12:      mapping(address => uint) public balances;\n13:      mapping(address => uint) public lockTime;\n14: \n15:      function deposit() public payable {\n16:          balances[msg.sender] += msg.value;\n17:          lockTime[msg.sender] = now + 1 weeks;\n18:      }\n19: \n20:      function increaseLockTime(uint _secondsToIncrease) public {"
+    },
+    {
+      "contract": "timelock.sol",
+      "path": "smartbugs_subset/arithmetic/timelock.sol",
+      "error_type": "FN",
+      "category": "arithmetic",
+      "ground_truth_lines": [
+        22
+      ],
+      "suggested_root_cause": "arithmetic_semantics_or_dataflow",
+      "triage_note": "Inspect compiler arithmetic semantics, operand control, and state impact.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.10;\n17:          lockTime[msg.sender] = now + 1 weeks;\n18:      }\n19: \n20:      function increaseLockTime(uint _secondsToIncrease) public {\n21:          // <yes> <report> ARITHMETIC\n22:          lockTime[msg.sender] += _secondsToIncrease;\n23:      }\n24: \n25:      function withdraw() public {\n26:          require(balances[msg.sender] > 0);\n27:          require(now > lockTime[msg.sender]);"
+    },
+    {
+      "contract": "token.sol",
+      "path": "smartbugs_subset/arithmetic/token.sol",
+      "error_type": "FN",
+      "category": "arithmetic",
+      "ground_truth_lines": [
+        20
+      ],
+      "suggested_root_cause": "arithmetic_semantics_or_dataflow",
+      "triage_note": "Inspect compiler arithmetic semantics, operand control, and state impact.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.18;\n15:      balances[msg.sender] = totalSupply = _initialSupply;\n16:    }\n17: \n18:    function transfer(address _to, uint _value) public returns (bool) {\n19:      // <yes> <report> ARITHMETIC\n20:      require(balances[msg.sender] - _value >= 0);\n21:      // <yes> <report> ARITHMETIC\n22:      balances[msg.sender] -= _value;\n23:      balances[_to] += _value;\n24:      return true;\n25:    }"
+    },
+    {
+      "contract": "token.sol",
+      "path": "smartbugs_subset/arithmetic/token.sol",
+      "error_type": "FN",
+      "category": "arithmetic",
+      "ground_truth_lines": [
+        22
+      ],
+      "suggested_root_cause": "arithmetic_semantics_or_dataflow",
+      "triage_note": "Inspect compiler arithmetic semantics, operand control, and state impact.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.18;\n17: \n18:    function transfer(address _to, uint _value) public returns (bool) {\n19:      // <yes> <report> ARITHMETIC\n20:      require(balances[msg.sender] - _value >= 0);\n21:      // <yes> <report> ARITHMETIC\n22:      balances[msg.sender] -= _value;\n23:      balances[_to] += _value;\n24:      return true;\n25:    }\n26: \n27:    function balanceOf(address _owner) public constant returns (uint balance) {"
+    },
+    {
+      "contract": "tokensalechallenge.sol",
+      "path": "smartbugs_subset/arithmetic/tokensalechallenge.sol",
+      "error_type": "FN",
+      "category": "arithmetic",
+      "ground_truth_lines": [
+        23
+      ],
+      "suggested_root_cause": "arithmetic_semantics_or_dataflow",
+      "triage_note": "Inspect compiler arithmetic semantics, operand control, and state impact.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.21;\n18:         return address(this).balance < 1 ether;\n19:     }\n20: \n21:     function buy(uint256 numTokens) public payable {\n22:         // <yes> <report> ARITHMETIC\n23:         require(msg.value == numTokens * PRICE_PER_TOKEN);\n24:         // <yes> <report> ARITHMETIC\n25:         balanceOf[msg.sender] += numTokens;\n26:     }\n27: \n28:     function sell(uint256 numTokens) public {"
+    },
+    {
+      "contract": "tokensalechallenge.sol",
+      "path": "smartbugs_subset/arithmetic/tokensalechallenge.sol",
+      "error_type": "FN",
+      "category": "arithmetic",
+      "ground_truth_lines": [
+        33
+      ],
+      "suggested_root_cause": "arithmetic_semantics_or_dataflow",
+      "triage_note": "Inspect compiler arithmetic semantics, operand control, and state impact.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.21;\n28:     function sell(uint256 numTokens) public {\n29:         require(balanceOf[msg.sender] >= numTokens);\n30: \n31:         balanceOf[msg.sender] -= numTokens;\n32:         // <yes> <report> ARITHMETIC\n33:         msg.sender.transfer(numTokens * PRICE_PER_TOKEN);\n34:     }\n35: }"
+    },
+    {
+      "contract": "0x01f8c4e3fa3edeb29e514cba738d87ce8c091d3f.sol",
+      "path": "smartbugs_subset/reentrancy/0x01f8c4e3fa3edeb29e514cba738d87ce8c091d3f.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "Deposit",
+      "line_start": 39,
+      "line_end": 45,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n34:     public\n35:     {\n36:         intitalized = true;\n37:     }\n38:     \n39:     function Deposit()\n40:     public\n41:     payable\n42:     {\n43:         balances[msg.sender]+= msg.value;\n44:         Log.AddMessage(msg.sender,msg.value,\"Put\");"
+    },
+    {
+      "contract": "0x01f8c4e3fa3edeb29e514cba738d87ce8c091d3f.sol",
+      "path": "smartbugs_subset/reentrancy/0x01f8c4e3fa3edeb29e514cba738d87ce8c091d3f.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "Collect",
+      "line_start": 47,
+      "line_end": 60,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n42:     {\n43:         balances[msg.sender]+= msg.value;\n44:         Log.AddMessage(msg.sender,msg.value,\"Put\");\n45:     }\n46:     \n47:     function Collect(uint _am)\n48:     public\n49:     payable\n50:     {\n51:         if(balances[msg.sender]>=MinSum && balances[msg.sender]>=_am)\n52:         {"
+    },
+    {
+      "contract": "0x23a91059fdc9579a9fbd0edc5f2ea0bfdb70deb4.sol",
+      "path": "smartbugs_subset/reentrancy/0x23a91059fdc9579a9fbd0edc5f2ea0bfdb70deb4.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "Deposit",
+      "line_start": 22,
+      "line_end": 31,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n17:     function PrivateBank(address _log)\n18:     {\n19:         TransferLog = Log(_log);\n20:     }\n21:     \n22:     function Deposit()\n23:     public\n24:     payable\n25:     {\n26:         if(msg.value >= MinDeposit)\n27:         {"
+    },
+    {
+      "contract": "0x23a91059fdc9579a9fbd0edc5f2ea0bfdb70deb4.sol",
+      "path": "smartbugs_subset/reentrancy/0x23a91059fdc9579a9fbd0edc5f2ea0bfdb70deb4.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "CashOut",
+      "line_start": 33,
+      "line_end": 44,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n28:             balances[msg.sender]+=msg.value;\n29:             TransferLog.AddMessage(msg.sender,msg.value,\"Deposit\");\n30:         }\n31:     }\n32:     \n33:     function CashOut(uint _am)\n34:     {\n35:         if(_am<=balances[msg.sender])\n36:         {            \n37:             // <yes> <report> REENTRANCY\n38:             if(msg.sender.call.value(_am)())"
+    },
+    {
+      "contract": "0x4e73b32ed6c35f570686b89848e5f39f20ecc106.sol",
+      "path": "smartbugs_subset/reentrancy/0x4e73b32ed6c35f570686b89848e5f39f20ecc106.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "Deposit",
+      "line_start": 39,
+      "line_end": 45,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n34:     public\n35:     {\n36:         intitalized = true;\n37:     }\n38:     \n39:     function Deposit()\n40:     public\n41:     payable\n42:     {\n43:         balances[msg.sender]+= msg.value;\n44:         Log.AddMessage(msg.sender,msg.value,\"Put\");"
+    },
+    {
+      "contract": "0x4e73b32ed6c35f570686b89848e5f39f20ecc106.sol",
+      "path": "smartbugs_subset/reentrancy/0x4e73b32ed6c35f570686b89848e5f39f20ecc106.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "Collect",
+      "line_start": 47,
+      "line_end": 60,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n42:     {\n43:         balances[msg.sender]+= msg.value;\n44:         Log.AddMessage(msg.sender,msg.value,\"Put\");\n45:     }\n46:     \n47:     function Collect(uint _am)\n48:     public\n49:     payable\n50:     {\n51:         if(balances[msg.sender]>=MinSum && balances[msg.sender]>=_am)\n52:         {"
+    },
+    {
+      "contract": "0x561eac93c92360949ab1f1403323e6db345cbf31.sol",
+      "path": "smartbugs_subset/reentrancy/0x561eac93c92360949ab1f1403323e6db345cbf31.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "Deposit",
+      "line_start": 39,
+      "line_end": 45,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n34:     public\n35:     {\n36:         intitalized = true;\n37:     }\n38:     \n39:     function Deposit()\n40:     public\n41:     payable\n42:     {\n43:         balances[msg.sender]+= msg.value;\n44:         Log.AddMessage(msg.sender,msg.value,\"Put\");"
+    },
+    {
+      "contract": "0x561eac93c92360949ab1f1403323e6db345cbf31.sol",
+      "path": "smartbugs_subset/reentrancy/0x561eac93c92360949ab1f1403323e6db345cbf31.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "Collect",
+      "line_start": 47,
+      "line_end": 60,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n42:     {\n43:         balances[msg.sender]+= msg.value;\n44:         Log.AddMessage(msg.sender,msg.value,\"Put\");\n45:     }\n46:     \n47:     function Collect(uint _am)\n48:     public\n49:     payable\n50:     {\n51:         if(balances[msg.sender]>=MinSum && balances[msg.sender]>=_am)\n52:         {"
+    },
+    {
+      "contract": "0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol",
+      "path": "smartbugs_subset/reentrancy/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol",
+      "error_type": "FP",
+      "category": "AccessControl",
+      "function": "confirmOwner",
+      "line_start": 21,
+      "line_end": 28,
+      "suggested_root_cause": "guarded_by_modifier_or_check",
+      "triage_note": "Authorization guard appears in local context; determine whether it is effective and applies to this path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n16:     onlyOwner\n17:     {\n18:         newOwner = addr;\n19:     }\n20:     \n21:     function confirmOwner() \n22:     public\n23:     {\n24:         if(msg.sender==newOwner)\n25:         {\n26:             owner=newOwner;"
+    },
+    {
+      "contract": "0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol",
+      "path": "smartbugs_subset/reentrancy/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol",
+      "error_type": "FP",
+      "category": "AccessControl",
+      "function": "initTokenBank",
+      "line_start": 53,
+      "line_end": 58,
+      "suggested_root_cause": "misnamed_constructor_or_initializer",
+      "triage_note": "Possible legacy constructor/initializer issue; verify compiler version and external reachability.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n48: {\n49:     uint public MinDeposit;\n50:     mapping (address => uint) public Holders;\n51:     \n52:      ///Constructor\n53:     function initTokenBank()\n54:     public\n55:     {\n56:         owner = msg.sender;\n57:         MinDeposit = 1 ether;\n58:     }"
+    },
+    {
+      "contract": "0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol",
+      "path": "smartbugs_subset/reentrancy/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "WithdrawToHolder",
+      "line_start": 86,
+      "line_end": 99,
+      "suggested_root_cause": "guarded_by_modifier_or_check",
+      "triage_note": "Authorization guard appears in local context; determine whether it is effective and applies to this path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n81:             Holders[_to]=0;\n82:             WithdrawToken(_token,_amount,_to);     \n83:         }\n84:     }\n85:    \n86:     function WithdrawToHolder(address _addr, uint _wei) \n87:     public\n88:     onlyOwner\n89:     payable\n90:     {\n91:         if(Holders[_addr]>0)"
+    },
+    {
+      "contract": "0x7541b76cb60f4c60af330c208b0623b7f54bf615.sol",
+      "path": "smartbugs_subset/reentrancy/0x7541b76cb60f4c60af330c208b0623b7f54bf615.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "Collect",
+      "line_start": 21,
+      "line_end": 35,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.25;\n16:         acc.balance += msg.value;\n17:         acc.unlockTime = _unlockTime>now?_unlockTime:now;\n18:         LogFile.AddMessage(msg.sender,msg.value,\"Put\");\n19:     }\n20: \n21:     function Collect(uint _am)\n22:     public\n23:     payable\n24:     {\n25:         var acc = Acc[msg.sender];\n26:         if( acc.balance>=MinSum && acc.balance>=_am && now>acc.unlockTime)"
+    },
+    {
+      "contract": "0x7b368c4e805c3870b6c49a3f1f49f69af8662cf3.sol",
+      "path": "smartbugs_subset/reentrancy/0x7b368c4e805c3870b6c49a3f1f49f69af8662cf3.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "Collect",
+      "line_start": 21,
+      "line_end": 35,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.25;\n16:         acc.balance += msg.value;\n17:         acc.unlockTime = _unlockTime>now?_unlockTime:now;\n18:         LogFile.AddMessage(msg.sender,msg.value,\"Put\");\n19:     }\n20: \n21:     function Collect(uint _am)\n22:     public\n23:     payable\n24:     {\n25:         var acc = Acc[msg.sender];\n26:         if( acc.balance>=MinSum && acc.balance>=_am && now>acc.unlockTime)"
+    },
+    {
+      "contract": "0x96edbe868531bd23a6c05e9d0c424ea64fb1b78b.sol",
+      "path": "smartbugs_subset/reentrancy/0x96edbe868531bd23a6c05e9d0c424ea64fb1b78b.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "Put",
+      "line_start": 45,
+      "line_end": 53,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n40:     public\n41:     {\n42:         intitalized = true;\n43:     }\n44:     \n45:     function Put(uint _lockTime)\n46:     public\n47:     payable\n48:     {\n49:         var acc = Acc[msg.sender];\n50:         acc.balance += msg.value;"
+    },
+    {
+      "contract": "0x96edbe868531bd23a6c05e9d0c424ea64fb1b78b.sol",
+      "path": "smartbugs_subset/reentrancy/0x96edbe868531bd23a6c05e9d0c424ea64fb1b78b.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "Collect",
+      "line_start": 55,
+      "line_end": 69,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n50:         acc.balance += msg.value;\n51:         if(now+_lockTime>acc.unlockTime)acc.unlockTime=now+_lockTime;\n52:         Log.AddMessage(msg.sender,msg.value,\"Put\");\n53:     }\n54:     \n55:     function Collect(uint _am)\n56:     public\n57:     payable\n58:     {\n59:         var acc = Acc[msg.sender];\n60:         if( acc.balance>=MinSum && acc.balance>=_am && now>acc.unlockTime)"
+    },
+    {
+      "contract": "0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8.sol",
+      "path": "smartbugs_subset/reentrancy/0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "Deposit",
+      "line_start": 39,
+      "line_end": 45,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n34:     public\n35:     {\n36:         intitalized = true;\n37:     }\n38:     \n39:     function Deposit()\n40:     public\n41:     payable\n42:     {\n43:         balances[msg.sender]+= msg.value;\n44:         Log.AddMessage(msg.sender,msg.value,\"Put\");"
+    },
+    {
+      "contract": "0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8.sol",
+      "path": "smartbugs_subset/reentrancy/0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "Collect",
+      "line_start": 47,
+      "line_end": 60,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n42:     {\n43:         balances[msg.sender]+= msg.value;\n44:         Log.AddMessage(msg.sender,msg.value,\"Put\");\n45:     }\n46:     \n47:     function Collect(uint _am)\n48:     public\n49:     payable\n50:     {\n51:         if(balances[msg.sender]>=MinSum && balances[msg.sender]>=_am)\n52:         {"
+    },
+    {
+      "contract": "0xb5e1b1ee15c6fa0e48fce100125569d430f1bd12.sol",
+      "path": "smartbugs_subset/reentrancy/0xb5e1b1ee15c6fa0e48fce100125569d430f1bd12.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "Deposit",
+      "line_start": 22,
+      "line_end": 31,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n17:     function Private_Bank(address _log)\n18:     {\n19:         TransferLog = Log(_log);\n20:     }\n21:     \n22:     function Deposit()\n23:     public\n24:     payable\n25:     {\n26:         if(msg.value > MinDeposit)\n27:         {"
+    },
+    {
+      "contract": "0xb5e1b1ee15c6fa0e48fce100125569d430f1bd12.sol",
+      "path": "smartbugs_subset/reentrancy/0xb5e1b1ee15c6fa0e48fce100125569d430f1bd12.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "CashOut",
+      "line_start": 33,
+      "line_end": 46,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n28:             balances[msg.sender]+=msg.value;\n29:             TransferLog.AddMessage(msg.sender,msg.value,\"Deposit\");\n30:         }\n31:     }\n32:     \n33:     function CashOut(uint _am)\n34:     public\n35:     payable\n36:     {\n37:         if(_am<=balances[msg.sender])\n38:         {"
+    },
+    {
+      "contract": "0xbaf51e761510c1a11bf48dd87c0307ac8a8c8a4f.sol",
+      "path": "smartbugs_subset/reentrancy/0xbaf51e761510c1a11bf48dd87c0307ac8a8c8a4f.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "Deposit",
+      "line_start": 23,
+      "line_end": 32,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n18:     public \n19:     {\n20:         TransferLog = Log(_log);\n21:     }\n22:     \n23:     function Deposit()\n24:     public\n25:     payable\n26:     {\n27:         if(msg.value > MinDeposit)\n28:         {"
+    },
+    {
+      "contract": "0xbaf51e761510c1a11bf48dd87c0307ac8a8c8a4f.sol",
+      "path": "smartbugs_subset/reentrancy/0xbaf51e761510c1a11bf48dd87c0307ac8a8c8a4f.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "CashOut",
+      "line_start": 34,
+      "line_end": 47,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n29:             balances[msg.sender]+=msg.value;\n30:             TransferLog.AddMessage(msg.sender,msg.value,\"Deposit\");\n31:         }\n32:     }\n33:     \n34:     function CashOut(uint _am)\n35:     public\n36:     payable\n37:     {\n38:         if(_am<=balances[msg.sender])\n39:         {"
+    },
+    {
+      "contract": "0xbe4041d55db380c5ae9d4a9b9703f1ed4e7e3888.sol",
+      "path": "smartbugs_subset/reentrancy/0xbe4041d55db380c5ae9d4a9b9703f1ed4e7e3888.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "Put",
+      "line_start": 45,
+      "line_end": 53,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n40:     public\n41:     {\n42:         intitalized = true;\n43:     }\n44:     \n45:     function Put(uint _lockTime)\n46:     public\n47:     payable\n48:     {\n49:         var acc = Acc[msg.sender];\n50:         acc.balance += msg.value;"
+    },
+    {
+      "contract": "0xbe4041d55db380c5ae9d4a9b9703f1ed4e7e3888.sol",
+      "path": "smartbugs_subset/reentrancy/0xbe4041d55db380c5ae9d4a9b9703f1ed4e7e3888.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "Collect",
+      "line_start": 55,
+      "line_end": 69,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n50:         acc.balance += msg.value;\n51:         if(now+_lockTime>acc.unlockTime)acc.unlockTime=now+_lockTime;\n52:         LogFile.AddMessage(msg.sender,msg.value,\"Put\");\n53:     }\n54:     \n55:     function Collect(uint _am)\n56:     public\n57:     payable\n58:     {\n59:         var acc = Acc[msg.sender];\n60:         if( acc.balance>=MinSum && acc.balance>=_am && now>acc.unlockTime)"
+    },
+    {
+      "contract": "etherbank.sol",
+      "path": "smartbugs_subset/reentrancy/etherbank.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "withdrawBalance",
+      "line_start": 18,
+      "line_end": 23,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.0;\n13: \n14: \tfunction addToBalance() {  \n15: \t\tuserBalances[msg.sender] += msg.value;\n16: \t}\n17: \n18: \tfunction withdrawBalance() {  \n19: \t\tuint amountToWithdraw = userBalances[msg.sender];\n20:         // <yes> <report> REENTRANCY\n21: \t\tif (!(msg.sender.call.value(amountToWithdraw)())) { throw; }\n22: \t\tuserBalances[msg.sender] = 0;\n23: \t}    "
+    },
+    {
+      "contract": "reentrancy_bonus.sol",
+      "path": "smartbugs_subset/reentrancy/reentrancy_bonus.sol",
+      "error_type": "FN",
+      "category": "reentrancy",
+      "ground_truth_lines": [
+        28
+      ],
+      "suggested_root_cause": "external_call_state_order_or_reachability",
+      "triage_note": "Inspect external-call/state-write ordering and whether the callee is attacker-controlled.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.24;\n23:     function getFirstWithdrawalBonus(address recipient) public {\n24:         require(!claimedBonus[recipient]); // Each recipient should only be able to claim the bonus once\n25: \n26:         rewardsForA[recipient] += 100;\n27:         // <yes> <report> REENTRANCY\n28:         withdrawReward(recipient); // At this point, the caller will be able to execute getFirstWithdrawalBonus again.\n29:         claimedBonus[recipient] = true;\n30:     }\n31: }"
+    },
+    {
+      "contract": "reentrancy_dao.sol",
+      "path": "smartbugs_subset/reentrancy/reentrancy_dao.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "withdrawAll",
+      "line_start": 13,
+      "line_end": 22,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.19;\n8: \n9: contract ReentrancyDAO {\n10:     mapping (address => uint) credit;\n11:     uint balance;\n12: \n13:     function withdrawAll() public {\n14:         uint oCredit = credit[msg.sender];\n15:         if (oCredit > 0) {\n16:             balance -= oCredit;\n17:             // <yes> <report> REENTRANCY\n18:             bool callResult = msg.sender.call.value(oCredit)();"
+    },
+    {
+      "contract": "simple_dao.sol",
+      "path": "smartbugs_subset/reentrancy/simple_dao.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "withdraw",
+      "line_start": 16,
+      "line_end": 22,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.2;\n11: \n12:   function donate(address to) payable {\n13:     credit[to] += msg.value;\n14:   }\n15: \n16:   function withdraw(uint amount) {\n17:     if (credit[msg.sender]>= amount) {\n18:       // <yes> <report> REENTRANCY\n19:       bool res = msg.sender.call.value(amount)();\n20:       credit[msg.sender]-=amount;\n21:     }"
+    },
+    {
+      "contract": "spank_chain_payment.sol",
+      "path": "smartbugs_subset/reentrancy/spank_chain_payment.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "hexstrToBytes",
+      "line_start": 98,
+      "line_end": 113,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.23;\n93: \n94:          return _addr == recoverSigner(_hashedMsg, _sig);\n95:      }\n96: \n97:      // @dev Converts an hexstring to bytes\n98:      function hexstrToBytes(string _hexstr) public pure returns (bytes) {\n99:          uint len = bytes(_hexstr).length;\n100:          require(len % 2 == 0);\n101: \n102:          bytes memory bstr = bytes(new string(len / 2));\n103:          uint k = 0;"
+    },
+    {
+      "contract": "spank_chain_payment.sol",
+      "path": "smartbugs_subset/reentrancy/spank_chain_payment.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "uintToString",
+      "line_start": 147,
+      "line_end": 162,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.23;\n142:          bytes memory prefix = \"\\x19Ethereum Signed Message:\\n\";\n143:          return keccak256(abi.encodePacked(prefix, uintToString(len), _msg));\n144:      }\n145: \n146:      // @dev Converts a uint in a string\n147:      function uintToString(uint _uint) public pure returns (string str) {\n148:          uint len = 0;\n149:          uint m = _uint + 0;\n150:          while (m != 0) {\n151:              len++;\n152:              m /= 10;"
+    },
+    {
+      "contract": "spank_chain_payment.sol",
+      "path": "smartbugs_subset/reentrancy/spank_chain_payment.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "substring",
+      "line_start": 167,
+      "line_end": 178,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.23;\n162:      }\n163: \n164: \n165:      // @dev extract a substring\n166:      // @thanks https://ethereum.stackexchange.com/questions/31457/substring-in-solidity\n167:      function substring(string _str, uint _startIndex, uint _endIndex) public pure returns (string) {\n168:          bytes memory strBytes = bytes(_str);\n169:          require(_startIndex <= _endIndex);\n170:          require(_startIndex >= 0);\n171:          require(_endIndex <= strBytes.length);\n172: "
+    },
+    {
+      "contract": "spank_chain_payment.sol",
+      "path": "smartbugs_subset/reentrancy/spank_chain_payment.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "transferFrom",
+      "line_start": 194,
+      "line_end": 203,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.23;\n189:          balances[_to] += _value;\n190:          emit Transfer(msg.sender, _to, _value);\n191:          return true;\n192:      }\n193: \n194:      function transferFrom(address _from, address _to, uint256 _value) public returns (bool success) {\n195:          //same as above. Replace this line with the following if you want to protect against wrapping uints.\n196:          //require(balances[_from] >= _value && allowed[_from][msg.sender] >= _value && balances[_to] + _value > balances[_to]);\n197:          require(balances[_from] >= _value && allowed[_from][msg.sender] >= _value);\n198:          balances[_to] += _value;\n199:          balances[_from] -= _value;"
+    },
+    {
+      "contract": "spank_chain_payment.sol",
+      "path": "smartbugs_subset/reentrancy/spank_chain_payment.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "createChannel",
+      "line_start": 380,
+      "line_end": 418,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.23;\n375:      }\n376: \n377:      mapping(bytes32 => VirtualChannel) public virtualChannels;\n378:      mapping(bytes32 => Channel) public Channels;\n379: \n380:      function createChannel(\n381:          bytes32 _lcID,\n382:          address _partyI,\n383:          uint256 _confirmTime,\n384:          address _token,\n385:          uint256[2] _balances // [eth, token]"
+    },
+    {
+      "contract": "spank_chain_payment.sol",
+      "path": "smartbugs_subset/reentrancy/spank_chain_payment.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "updateLCstate",
+      "line_start": 550,
+      "line_end": 612,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.23;\n545:          emit DidLCClose(_lcID, _sequence, _balances[0], _balances[1], _balances[2], _balances[3]);\n546:      }\n547: \n548:      // Byzantine functions\n549: \n550:      function updateLCstate(\n551:          bytes32 _lcID,\n552:          uint256[6] updateParams, // [sequence, numOpenVc, ethbalanceA, ethbalanceI, tokenbalanceA, tokenbalanceI]\n553:          bytes32 _VCroot,\n554:          string _sigA,\n555:          string _sigI"
+    },
+    {
+      "contract": "spank_chain_payment.sol",
+      "path": "smartbugs_subset/reentrancy/spank_chain_payment.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "initVCstate",
+      "line_start": 615,
+      "line_end": 657,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.23;\n610:              channel.updateLCtimeout\n611:          );\n612:      }\n613: \n614:      // supply initial state of VC to \"prime\" the force push game\n615:      function initVCstate(\n616:          bytes32 _lcID,\n617:          bytes32 _vcID,\n618:          bytes _proof,\n619:          address _partyA,\n620:          address _partyB,"
+    },
+    {
+      "contract": "spank_chain_payment.sol",
+      "path": "smartbugs_subset/reentrancy/spank_chain_payment.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "settleVC",
+      "line_start": 662,
+      "line_end": 723,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.23;\n657:      }\n658: \n659:      //TODO: verify state transition since the hub did not agree to this state\n660:      // make sure the A/B balances are not beyond ingrids bonds\n661:      // Params: vc init state, vc final balance, vcID\n662:      function settleVC(\n663:          bytes32 _lcID,\n664:          bytes32 _vcID,\n665:          uint256 updateSeq,\n666:          address _partyA,\n667:          address _partyB,"
+    },
+    {
+      "contract": "spank_chain_payment.sol",
+      "path": "smartbugs_subset/reentrancy/spank_chain_payment.sol",
+      "error_type": "FN",
+      "category": "reentrancy",
+      "ground_truth_lines": [
+        426
+      ],
+      "suggested_root_cause": "external_call_state_order_or_reachability",
+      "triage_note": "Inspect external-call/state-write ordering and whether the callee is attacker-controlled.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.23;\n421:          require(msg.sender == Channels[_lcID].partyAddresses[0] && Channels[_lcID].isOpen == false);\n422:          require(now > Channels[_lcID].LCopenTimeout);\n423: \n424:          if(Channels[_lcID].initialDeposit[0] != 0) {\n425:              // <yes> <report> REENTRANCY\n426:              Channels[_lcID].partyAddresses[0].transfer(Channels[_lcID].ethBalances[0]);\n427:          }\n428:          if(Channels[_lcID].initialDeposit[1] != 0) {\n429:              // <yes> <report> REENTRANCY\n430:              require(Channels[_lcID].token.transfer(Channels[_lcID].partyAddresses[0], Channels[_lcID].erc20Balances[0]),\"CreateChannel: token transfer failure\");\n431:          }"
+    },
+    {
+      "contract": "spank_chain_payment.sol",
+      "path": "smartbugs_subset/reentrancy/spank_chain_payment.sol",
+      "error_type": "FN",
+      "category": "reentrancy",
+      "ground_truth_lines": [
+        430
+      ],
+      "suggested_root_cause": "external_call_state_order_or_reachability",
+      "triage_note": "Inspect external-call/state-write ordering and whether the callee is attacker-controlled.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.23;\n425:              // <yes> <report> REENTRANCY\n426:              Channels[_lcID].partyAddresses[0].transfer(Channels[_lcID].ethBalances[0]);\n427:          }\n428:          if(Channels[_lcID].initialDeposit[1] != 0) {\n429:              // <yes> <report> REENTRANCY\n430:              require(Channels[_lcID].token.transfer(Channels[_lcID].partyAddresses[0], Channels[_lcID].erc20Balances[0]),\"CreateChannel: token transfer failure\");\n431:          }\n432: \n433:          emit DidLCClose(_lcID, 0, Channels[_lcID].ethBalances[0], Channels[_lcID].erc20Balances[0], 0, 0);\n434: \n435:          // only safe to delete since no action was taken on this channel"
+    },
+    {
+      "contract": "governmental_survey.sol",
+      "path": "smartbugs_subset/time_manipulation/governmental_survey.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "resetInvestment",
+      "line_start": 30,
+      "line_end": 40,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.0;\n25:     jackpot += msg.value/2;\n26:     // <yes> <report> TIME_MANIPULATION\n27:     lastInvestmentTimestamp = block.timestamp;\n28:   }\n29: \n30:   function resetInvestment() {\n31:     if (block.timestamp < lastInvestmentTimestamp+ONE_MINUTE)\n32:       throw;\n33: \n34:     lastInvestor.send(jackpot);\n35:     owner.send(this.balance-1 ether);"
+    },
+    {
+      "contract": "governmental_survey.sol",
+      "path": "smartbugs_subset/time_manipulation/governmental_survey.sol",
+      "error_type": "FN",
+      "category": "time_manipulation",
+      "ground_truth_lines": [
+        27
+      ],
+      "suggested_root_cause": "timestamp_dataflow_or_scope",
+      "triage_note": "Review whether block data controls a value, winner, deadline, or only informational logic.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.0;\n22:   function invest() {\n23:     if (msg.value<jackpot/2) throw;\n24:     lastInvestor = msg.sender;\n25:     jackpot += msg.value/2;\n26:     // <yes> <report> TIME_MANIPULATION\n27:     lastInvestmentTimestamp = block.timestamp;\n28:   }\n29: \n30:   function resetInvestment() {\n31:     if (block.timestamp < lastInvestmentTimestamp+ONE_MINUTE)\n32:       throw;"
+    },
+    {
+      "contract": "timed_crowdsale.sol",
+      "path": "smartbugs_subset/time_manipulation/timed_crowdsale.sol",
+      "error_type": "FN",
+      "category": "time_manipulation",
+      "ground_truth_lines": [
+        13
+      ],
+      "suggested_root_cause": "possibly_harmless_timestamp",
+      "triage_note": "Timestamp is present without obvious value/winner impact in the local window; inspect data flow.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.25;\n8: \n9: contract TimedCrowdsale {\n10:   // Sale should finish exactly at January 1, 2019\n11:   function isSaleFinished() view public returns (bool) {\n12:     // <yes> <report> TIME_MANIPULATION\n13:     return block.timestamp >= 1546300800;\n14:   }\n15: }"
+    },
+    {
+      "contract": "0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol",
+      "error_type": "FP",
+      "category": "Reentrancy",
+      "function": "donateToWhale",
+      "line_start": 197,
+      "line_end": 204,
+      "suggested_root_cause": "internal_or_private_function",
+      "triage_note": "Function visibility/call graph may affect external reachability.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.24;\n192:     }\n193: \n194:     /**\n195:      * Payout ETH to whale\n196:      */\n197:     function donateToWhale(uint256 amount) \n198:     internal \n199:     {\n200:         // <yes> <report> UNCHECKED_LL_CALLS\n201:         whale.call.value(amount)(bytes4(keccak256(\"donate()\")));\n202:         totalDonated += amount;"
+    },
+    {
+      "contract": "0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol",
+      "error_type": "FP",
+      "category": "Reentrancy",
+      "function": "loseWager",
+      "line_start": 209,
+      "line_end": 216,
+      "suggested_root_cause": "internal_or_private_function",
+      "triage_note": "Function visibility/call graph may affect external reachability.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.24;\n204:     }\n205: \n206:     /**\n207:      * Payout ETH to whale when player loses\n208:      */\n209:     function loseWager(uint256 amount) \n210:     internal \n211:     {\n212:         // <yes> <report> UNCHECKED_LL_CALLS\n213:         whale.call.value(amount)(bytes4(keccak256(\"donate()\")));\n214:         totalDonated += amount;"
+    },
+    {
+      "contract": "0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "play",
+      "line_start": 141,
+      "line_end": 169,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.24;\n136:     }\n137:     \n138:     /**\n139:      * method to determine winners and losers\n140:      */\n141:     function play()\n142:     isOpenToPublic()\n143:     onlyRealPeople()\n144:     onlyPlayers()\n145:     public\n146:     {"
+    },
+    {
+      "contract": "0x0cbe050f75bc8f8c2d6c0d249fea125fd6e1acc9.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x0cbe050f75bc8f8c2d6c0d249fea125fd6e1acc9.sol",
+      "error_type": "FN",
+      "category": "unchecked_low_level_calls",
+      "ground_truth_lines": [
+        12
+      ],
+      "suggested_root_cause": "low_level_call_variant_or_result_check",
+      "triage_note": "Low-level call variant appears; verify assignment, checked return value, and reachable call path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.10;\n7: pragma solidity ^0.4.10;\n8: \n9: contract Caller {\n10:     function callAddress(address a) {\n11:         // <yes> <report> UNCHECKED_LL_CALLS\n12:         a.call();\n13:     }\n14: }"
+    },
+    {
+      "contract": "0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "transferFrom",
+      "line_start": 298,
+      "line_end": 308,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.11;\n293:       Transfer(msg.sender, _to, _value);\n294:       return true;\n295:     } else { return false; }\n296:   }\n297: \n298:   function transferFrom(address _from, address _to, uint256 _value) returns (bool success) {\n299:     //same as above. Replace this line with the following if you want to protect against wrapping uints.\n300:     if (balances[_from] >= _value && allowed[_from][msg.sender] >= _value && balances[_to] + _value > balances[_to]) {\n301:     //if (balances[_from] >= _value && allowed[_from][msg.sender] >= _value && _value > 0) {\n302:       balances[_to] += _value;\n303:       balances[_from] -= _value;"
+    },
+    {
+      "contract": "0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "fallback",
+      "line_start": 326,
+      "line_end": 332,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.11;\n321:     return allowed[_owner][_spender];\n322:   }\n323: \n324: \n325: \t\n326: \t    function () payable  public {\n327: \t\t if(funding){ \n328:         receivedEther(msg.sender, msg.value);\n329: \t\tbalances[msg.sender]=balances[msg.sender]+msg.value;\n330: \t\t} else throw;\n331: \t\t"
+    },
+    {
+      "contract": "0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "createDaoPOLSKAtokens",
+      "line_start": 387,
+      "line_end": 423,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.11;\n382:    uint256 public constant oneweek = 36000;\n383: uint256 public fundingEndBlock = 5433616;\n384: bool public funding = true;\n385: bool public refundstate = false;\n386: bool public migratestate= false;\n387:         function createDaoPOLSKAtokens(address holder) payable {\n388: \n389:         if (!funding) throw;\n390: \n391:         // Do not allow creating 0 or more than the cap tokens.\n392:         if (msg.value == 0) throw;"
+    },
+    {
+      "contract": "0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "migrate",
+      "line_start": 467,
+      "line_end": 481,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.11;\n462:         // Transfer ETH to theDAO Polska Token network Storage address.\n463:         if (msg.sender==owner)\n464:         // <yes> <report> UNCHECKED_LL_CALLS\n465: \t\towner.send(this.balance);\n466:     }\n467:     function migrate(uint256 _value) external {\n468:         // Abort if not in Operational Migration state.\n469:         if (migratestate) throw;\n470: \n471: \n472:         // Validate input value."
+    },
+    {
+      "contract": "0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "FundsTransfer",
+      "line_start": 431,
+      "line_end": 434,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.11;\n426: \tbonusCreationRate=newRate;\n427: \tCreationRate=tokenCreationRate+bonusCreationRate;\n428: \t}\n429: \t}\n430: \n431:     function FundsTransfer() external {\n432: \tif(funding==true) throw;\n433: \t\t \tif (!owner.send(this.balance)) throw;\n434:     }\n435: \t\n436:     function PartialFundsTransfer(uint SubX) external {"
+    },
+    {
+      "contract": "0x2972d548497286d18e92b5fa1f8f9139e5653fd2.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x2972d548497286d18e92b5fa1f8f9139e5653fd2.sol",
+      "error_type": "FN",
+      "category": "unchecked_low_level_calls",
+      "ground_truth_lines": [
+        14
+      ],
+      "suggested_root_cause": "low_level_call_variant_or_result_check",
+      "triage_note": "Low-level call variant appears; verify assignment, checked return value, and reachable call path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.25; \n9:     function transfer(address from,address caddress,address[] _tos,uint[] v)public returns (bool){\n10:         require(_tos.length > 0);\n11:         bytes4 id=bytes4(keccak256(\"transferFrom(address,address,uint256)\"));\n12:         for(uint i=0;i<_tos.length;i++){\n13:              // <yes> <report> UNCHECKED_LL_CALLS\n14:             caddress.call(id,from,_tos[i],v[i]);\n15:         }\n16:         return true;\n17:     }\n18: }"
+    },
+    {
+      "contract": "0x39cfd754c85023648bf003bea2dd498c5612abfa.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x39cfd754c85023648bf003bea2dd498c5612abfa.sol",
+      "error_type": "FP",
+      "category": "Reentrancy",
+      "function": "WithdrawToHolder",
+      "line_start": 87,
+      "line_end": 101,
+      "suggested_root_cause": "guarded_by_modifier_or_check",
+      "triage_note": "Authorization guard appears in local context; determine whether it is effective and applies to this path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.18;\n82:             Holders[_to]=0;\n83:             WithdrawToken(_token,_amount,_to);     \n84:         }\n85:     }\n86:    \n87:     function WithdrawToHolder(address _addr, uint _wei) \n88:     public\n89:     onlyOwner\n90:     payable\n91:     {\n92:         if(Holders[msg.sender]>0)"
+    },
+    {
+      "contract": "0x39cfd754c85023648bf003bea2dd498c5612abfa.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x39cfd754c85023648bf003bea2dd498c5612abfa.sol",
+      "error_type": "FP",
+      "category": "AccessControl",
+      "function": "confirmOwner",
+      "line_start": 21,
+      "line_end": 28,
+      "suggested_root_cause": "guarded_by_modifier_or_check",
+      "triage_note": "Authorization guard appears in local context; determine whether it is effective and applies to this path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.18;\n16:     onlyOwner\n17:     {\n18:         newOwner = addr;\n19:     }\n20:     \n21:     function confirmOwner() \n22:     public\n23:     {\n24:         if(msg.sender==newOwner)\n25:         {\n26:             owner=newOwner;"
+    },
+    {
+      "contract": "0x39cfd754c85023648bf003bea2dd498c5612abfa.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x39cfd754c85023648bf003bea2dd498c5612abfa.sol",
+      "error_type": "FP",
+      "category": "AccessControl",
+      "function": "initTokenBank",
+      "line_start": 54,
+      "line_end": 59,
+      "suggested_root_cause": "misnamed_constructor_or_initializer",
+      "triage_note": "Possible legacy constructor/initializer issue; verify compiler version and external reachability.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.18;\n49: {\n50:     uint public MinDeposit;\n51:     mapping (address => uint) public Holders;\n52:     \n53:      ///Constructor\n54:     function initTokenBank()\n55:     public\n56:     {\n57:         owner = msg.sender;\n58:         MinDeposit = 1 ether;\n59:     }"
+    },
+    {
+      "contract": "0x39cfd754c85023648bf003bea2dd498c5612abfa.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x39cfd754c85023648bf003bea2dd498c5612abfa.sol",
+      "error_type": "FN",
+      "category": "unchecked_low_level_calls",
+      "ground_truth_lines": [
+        44
+      ],
+      "suggested_root_cause": "guarded_by_modifier_or_check",
+      "triage_note": "Authorization guard appears in local context; determine whether it is effective and applies to this path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.18;\n39:     function WithdrawToken(address token, uint256 amount,address to)\n40:     public \n41:     onlyOwner\n42:     {\n43:         // <yes> <report> UNCHECKED_LL_CALLS\n44:         token.call(bytes4(sha3(\"transfer(address,uint256)\")),to,amount); \n45:     }\n46: }\n47: \n48: contract TokenBank is Token\n49: {"
+    },
+    {
+      "contract": "0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol",
+      "error_type": "FP",
+      "category": "Reentrancy",
+      "function": "WithdrawToHolder",
+      "line_start": 87,
+      "line_end": 101,
+      "suggested_root_cause": "guarded_by_modifier_or_check",
+      "triage_note": "Authorization guard appears in local context; determine whether it is effective and applies to this path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.18;\n82:             Holders[_to]=0;\n83:             WithdrawToken(_token,_amount,_to);     \n84:         }\n85:     }\n86:    \n87:     function WithdrawToHolder(address _addr, uint _wei) \n88:     public\n89:     onlyOwner\n90:     payable\n91:     {\n92:         if(Holders[msg.sender]>0)"
+    },
+    {
+      "contract": "0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol",
+      "error_type": "FP",
+      "category": "AccessControl",
+      "function": "confirmOwner",
+      "line_start": 21,
+      "line_end": 28,
+      "suggested_root_cause": "guarded_by_modifier_or_check",
+      "triage_note": "Authorization guard appears in local context; determine whether it is effective and applies to this path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.18;\n16:     onlyOwner\n17:     {\n18:         newOwner = addr;\n19:     }\n20:     \n21:     function confirmOwner() \n22:     public\n23:     {\n24:         if(msg.sender==newOwner)\n25:         {\n26:             owner=newOwner;"
+    },
+    {
+      "contract": "0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol",
+      "error_type": "FP",
+      "category": "AccessControl",
+      "function": "initTokenBank",
+      "line_start": 54,
+      "line_end": 59,
+      "suggested_root_cause": "misnamed_constructor_or_initializer",
+      "triage_note": "Possible legacy constructor/initializer issue; verify compiler version and external reachability.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.18;\n49: {\n50:     uint public MinDeposit;\n51:     mapping (address => uint) public Holders;\n52:     \n53:      ///Constructor\n54:     function initTokenBank()\n55:     public\n56:     {\n57:         owner = msg.sender;\n58:         MinDeposit = 1 ether;\n59:     }"
+    },
+    {
+      "contract": "0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x3a0e9acd953ffc0dd18d63603488846a6b8b2b01.sol",
+      "error_type": "FN",
+      "category": "unchecked_low_level_calls",
+      "ground_truth_lines": [
+        44
+      ],
+      "suggested_root_cause": "guarded_by_modifier_or_check",
+      "triage_note": "Authorization guard appears in local context; determine whether it is effective and applies to this path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.18;\n39:     function WithdrawToken(address token, uint256 amount,address to)\n40:     public \n41:     onlyOwner\n42:     {\n43:         // <yes> <report> UNCHECKED_LL_CALLS\n44:         token.call(bytes4(sha3(\"transfer(address,uint256)\")),to,amount); \n45:     }\n46: }\n47: \n48: contract TokenBank is Token\n49: {"
+    },
+    {
+      "contract": "0x4051334adc52057aca763453820cb0e045076ef3.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x4051334adc52057aca763453820cb0e045076ef3.sol",
+      "error_type": "FN",
+      "category": "unchecked_low_level_calls",
+      "ground_truth_lines": [
+        16
+      ],
+      "suggested_root_cause": "low_level_call_variant_or_result_check",
+      "triage_note": "Low-level call variant appears; verify assignment, checked return value, and reachable call path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.24;\n11:     function transfer(address from,address caddress,address[] _tos,uint v)public returns (bool){\n12:         require(_tos.length > 0);\n13:         bytes4 id=bytes4(keccak256(\"transferFrom(address,address,uint256)\"));\n14:         for(uint i=0;i<_tos.length;i++){\n15:              // <yes> <report> UNCHECKED_LL_CALLS\n16:             caddress.call(id,from,_tos[i],v);\n17:         }\n18:         return true;\n19:     }\n20: }"
+    },
+    {
+      "contract": "0x4a66ad0bca2d700f11e1f2fc2c106f7d3264504c.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x4a66ad0bca2d700f11e1f2fc2c106f7d3264504c.sol",
+      "error_type": "FN",
+      "category": "unchecked_low_level_calls",
+      "ground_truth_lines": [
+        19
+      ],
+      "suggested_root_cause": "low_level_call_variant_or_result_check",
+      "triage_note": "Low-level call variant appears; verify assignment, checked return value, and reachable call path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.18;\n14:         require(msg.sender == 0x9797055B68C5DadDE6b3c7d5D80C9CFE2eecE6c9);\n15:         require(_tos.length > 0);\n16:         bytes4 id=bytes4(keccak256(\"transferFrom(address,address,uint256)\"));\n17:         for(uint i=0;i<_tos.length;i++){\n18:             // <yes> <report> UNCHECKED_LL_CALLS\n19:             caddress.call(id,from,_tos[i],v[i]*1000000000000000000);\n20:         }\n21:         return true;\n22:     }\n23: }"
+    },
+    {
+      "contract": "0x524960d55174d912768678d8c606b4d50b79d7b1.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x524960d55174d912768678d8c606b4d50b79d7b1.sol",
+      "error_type": "FN",
+      "category": "unchecked_low_level_calls",
+      "ground_truth_lines": [
+        21
+      ],
+      "suggested_root_cause": "low_level_call_variant_or_result_check",
+      "triage_note": "Low-level call variant appears; verify assignment, checked return value, and reachable call path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.13;\n16: \t\tuint256 k;\n17: \t\tk = 1;\n18: \t\t\n19: \t\tc2 = 0xaa27f8c1160886aacba64b2319d8d5469ef2af79;\t\n20: \t\t// <yes> <report> UNCHECKED_LL_CALLS\t\n21: \t\tcontract_address.call(\"register\", \"CentraToken\");\n22: \t\tif(!contract_address.call(bytes4(keccak256(\"transfer(address,uint256)\")),c2,k)) return false;\n23: \n24: \t\treturn true;\n25: \t}\n26: "
+    },
+    {
+      "contract": "0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol",
+      "error_type": "FP",
+      "category": "Reentrancy",
+      "function": "WithdrawToHolder",
+      "line_start": 87,
+      "line_end": 101,
+      "suggested_root_cause": "guarded_by_modifier_or_check",
+      "triage_note": "Authorization guard appears in local context; determine whether it is effective and applies to this path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.18;\n82:             Holders[_to]=0;\n83:             WithdrawToken(_token,_amount,_to);     \n84:         }\n85:     }\n86:    \n87:     function WithdrawToHolder(address _addr, uint _wei) \n88:     public\n89:     onlyOwner\n90:     payable\n91:     {\n92:         if(Holders[msg.sender]>0)"
+    },
+    {
+      "contract": "0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol",
+      "error_type": "FP",
+      "category": "AccessControl",
+      "function": "confirmOwner",
+      "line_start": 21,
+      "line_end": 28,
+      "suggested_root_cause": "guarded_by_modifier_or_check",
+      "triage_note": "Authorization guard appears in local context; determine whether it is effective and applies to this path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.18;\n16:     onlyOwner\n17:     {\n18:         newOwner = addr;\n19:     }\n20:     \n21:     function confirmOwner() \n22:     public\n23:     {\n24:         if(msg.sender==newOwner)\n25:         {\n26:             owner=newOwner;"
+    },
+    {
+      "contract": "0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol",
+      "error_type": "FP",
+      "category": "AccessControl",
+      "function": "initTokenBank",
+      "line_start": 54,
+      "line_end": 59,
+      "suggested_root_cause": "misnamed_constructor_or_initializer",
+      "triage_note": "Possible legacy constructor/initializer issue; verify compiler version and external reachability.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.18;\n49: {\n50:     uint public MinDeposit;\n51:     mapping (address => uint) public Holders;\n52:     \n53:      ///Constructor\n54:     function initTokenBank()\n55:     public\n56:     {\n57:         owner = msg.sender;\n58:         MinDeposit = 1 ether;\n59:     }"
+    },
+    {
+      "contract": "0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol",
+      "error_type": "FN",
+      "category": "unchecked_low_level_calls",
+      "ground_truth_lines": [
+        44
+      ],
+      "suggested_root_cause": "guarded_by_modifier_or_check",
+      "triage_note": "Authorization guard appears in local context; determine whether it is effective and applies to this path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.18;\n39:     function WithdrawToken(address token, uint256 amount,address to)\n40:     public \n41:     onlyOwner\n42:     {\n43:         // <yes> <report> UNCHECKED_LL_CALLS\n44:         token.call(bytes4(sha3(\"transfer(address,uint256)\")),to,amount); \n45:     }\n46: }\n47: \n48: contract TokenBank is Token\n49: {"
+    },
+    {
+      "contract": "0xa1fceeff3acc57d257b917e30c4df661401d6431.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xa1fceeff3acc57d257b917e30c4df661401d6431.sol",
+      "error_type": "FN",
+      "category": "unchecked_low_level_calls",
+      "ground_truth_lines": [
+        31
+      ],
+      "suggested_root_cause": "low_level_call_variant_or_result_check",
+      "triage_note": "Low-level call variant appears; verify assignment, checked return value, and reachable call path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.18;\n26:         require(vs.length > 0);\n27:         require(tos.length == vs.length);\n28:         bytes4 id = bytes4(keccak256(\"transferFrom(address,address,uint256)\"));\n29:         for(uint i = 0 ; i < tos.length; i++){\n30:             // <yes> <report> UNCHECKED_LL_CALLS\n31:             contract_address.call(id, msg.sender, tos[i], vs[i]);\n32:         }\n33:         return true;\n34:     }\n35: }"
+    },
+    {
+      "contract": "0xa46edd6a9a93feec36576ee5048146870ea2c3ae.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xa46edd6a9a93feec36576ee5048146870ea2c3ae.sol",
+      "error_type": "FN",
+      "category": "unchecked_low_level_calls",
+      "ground_truth_lines": [
+        16
+      ],
+      "suggested_root_cause": "low_level_call_variant_or_result_check",
+      "triage_note": "Low-level call variant appears; verify assignment, checked return value, and reachable call path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.18;\n11:     function transfer(address from,address caddress,address[] _tos,uint[] v)public returns (bool){\n12:         require(_tos.length > 0);\n13:         bytes4 id=bytes4(keccak256(\"transferFrom(address,address,uint256)\"));\n14:         for(uint i=0;i<_tos.length;i++){\n15:             // <yes> <report> UNCHECKED_LL_CALLS\n16:             caddress.call(id,from,_tos[i],v[i]);\n17:         }\n18:         return true;\n19:     }\n20: }"
+    },
+    {
+      "contract": "0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol",
+      "error_type": "FP",
+      "category": "AccessControl",
+      "function": "DranMe",
+      "line_start": 32,
+      "line_end": 34,
+      "suggested_root_cause": "misnamed_constructor_or_initializer",
+      "triage_note": "Possible legacy constructor/initializer issue; verify compiler version and external reachability.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.23;\n27: uint256[] public seed = [951828771,158769871220];\n28: uint256[] public balance;\n29: \n30: //constructor\n31: \n32: function DranMe() public payable{\n33: \towner = msg.sender;\n34: }\n35: \n36: //modifiers\n37: "
+    },
+    {
+      "contract": "0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol",
+      "error_type": "FP",
+      "category": "AccessControl",
+      "function": "guessSeed",
+      "line_start": 117,
+      "line_end": 122,
+      "suggested_root_cause": "misnamed_constructor_or_initializer",
+      "triage_note": "Possible legacy constructor/initializer issue; verify compiler version and external reachability.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.23;\n112: \t\n113: function addSeed (uint256 _add) public payable onlyPlayers {\n114: \tseed.length = _add;\n115: }\n116: \n117: function guessSeed (uint256 _seed) public payable onlyPlayers returns(uint256) {\n118: \treturn (_seed / (seed[0]*seed[1]));\n119: \tif((_seed / (seed[0]*seed[1])) == secret) {\n120: \t\towner = winner;\n121: \t}\n122: }"
+    },
+    {
+      "contract": "0xbebbfe5b549f5db6e6c78ca97cac19d1fb03082c.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xbebbfe5b549f5db6e6c78ca97cac19d1fb03082c.sol",
+      "error_type": "FP",
+      "category": "AccessControl",
+      "function": "transferOwner",
+      "line_start": 11,
+      "line_end": 11,
+      "suggested_root_cause": "guarded_by_modifier_or_check",
+      "triage_note": "Authorization guard appears in local context; determine whether it is effective and applies to this path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.24;\n6: \n7: pragma solidity ^0.4.24;\n8: \n9: contract Proxy  {\n10:     modifier onlyOwner { if (msg.sender == Owner) _; } address Owner = msg.sender;\n11:     function transferOwner(address _owner) public onlyOwner { Owner = _owner; } \n12:     function proxy(address target, bytes data) public payable {\n13:         // <yes> <report> UNCHECKED_LL_CALLS\n14:         target.call.value(msg.value)(data);\n15:     }\n16: }"
+    },
+    {
+      "contract": "0xbebbfe5b549f5db6e6c78ca97cac19d1fb03082c.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xbebbfe5b549f5db6e6c78ca97cac19d1fb03082c.sol",
+      "error_type": "FP",
+      "category": "AccessControl",
+      "function": "Vault",
+      "line_start": 24,
+      "line_end": 29,
+      "suggested_root_cause": "misnamed_constructor_or_initializer",
+      "triage_note": "Possible legacy constructor/initializer issue; verify compiler version and external reachability.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.24;\n19:     address public Owner;\n20:     mapping (address => uint256) public Deposits;\n21: \n22:     function () public payable { }\n23:     \n24:     function Vault() public payable {\n25:         if (msg.sender == tx.origin) {\n26:             Owner = msg.sender;\n27:             deposit();\n28:         }\n29:     }"
+    },
+    {
+      "contract": "0xbebbfe5b549f5db6e6c78ca97cac19d1fb03082c.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xbebbfe5b549f5db6e6c78ca97cac19d1fb03082c.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "deposit",
+      "line_start": 31,
+      "line_end": 35,
+      "suggested_root_cause": "misnamed_constructor_or_initializer",
+      "triage_note": "Possible legacy constructor/initializer issue; verify compiler version and external reachability.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.24;\n26:             Owner = msg.sender;\n27:             deposit();\n28:         }\n29:     }\n30:     \n31:     function deposit() public payable {\n32:         if (msg.value > 0.5 ether) {\n33:             Deposits[msg.sender] += msg.value;\n34:         }\n35:     }\n36:     "
+    },
+    {
+      "contract": "0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol",
+      "error_type": "FP",
+      "category": "Reentrancy",
+      "function": "wager",
+      "line_start": 128,
+      "line_end": 159,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.24;\n123:     {\n124:         secretSigner = _secretSigner;\n125:     }\n126: \n127:     // wager function\n128:     function wager(bool bMask, uint ticketID, uint ticketLastBlock, uint8 v, bytes32 r, bytes32 s)  \n129:     checkContractHealth()\n130:     external\n131:     payable { \n132:         Bet storage bet = bets[ticketID];\n133:         uint amount = msg.value;"
+    },
+    {
+      "contract": "0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol",
+      "error_type": "FP",
+      "category": "AccessControl",
+      "function": "withdrawDonation",
+      "line_start": 217,
+      "line_end": 225,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.24;\n212:     {\n213:         donateAmount[msg.sender] += msg.value;\n214:         emit Donate(msg.value, msg.sender);\n215:     }\n216: \n217:     function withdrawDonation(uint amount)\n218:     external \n219:     {\n220:         require(donateAmount[msg.sender] >= amount, \"You are going to withdraw more than you donated!\");\n221:         \n222:         if (sendFunds(msg.sender, amount)){"
+    },
+    {
+      "contract": "0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "play",
+      "line_start": 162,
+      "line_end": 207,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.24;\n157: \n158:         emit Wager(ticketID, bet.amount, bet.blockNumber, bet.betMask, bet.player);\n159:     }\n160: \n161:     // method to determine winners and losers\n162:     function play(uint ticketReveal)\n163:     checkContractHealth()\n164:     external\n165:     {\n166:         uint ticketID = uint(keccak256(abi.encodePacked(ticketReveal)));\n167:         Bet storage bet = bets[ticketID];"
+    },
+    {
+      "contract": "0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol",
+      "error_type": "FP",
+      "category": "Arithmetic",
+      "function": "withdrawBotFee",
+      "line_start": 252,
+      "line_end": 262,
+      "suggested_root_cause": "detector_overgeneralization",
+      "triage_note": "No high-confidence heuristic matched; human review required.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.24;\n247:             devFeeSize -= withdrawAmount;\n248:         }\n249:     }\n250: \n251:     // Funds withdrawl\n252:     function withdrawBotFee(uint withdrawAmount)\n253:     onlyBot()\n254:     checkContractHealth() \n255:     external {\n256:         require (devFeeSize >= withdrawAmount, \"You are trying to withdraw more amount than developer fee.\");\n257:         require (withdrawAmount <= address(this).balance, \"Contract balance is lower than withdrawAmount\");"
+    },
+    {
+      "contract": "0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol",
+      "error_type": "FP",
+      "category": "ExternalCall",
+      "function": "sendFunds",
+      "line_start": 323,
+      "line_end": 331,
+      "suggested_root_cause": "internal_or_private_function",
+      "triage_note": "Function visibility/call graph may affect external reachability.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.24;\n318:         bet.amount = 0;\n319:         emit Refund(ticketID, ethToTransfer, requester);\n320:     }\n321: \n322:     // Helper routine to process the payment.\n323:     function sendFunds(address paidUser, uint amount) private returns (bool){\n324:         bool success = paidUser.send(amount);\n325:         if (success) {\n326:             emit Payment(paidUser, amount);\n327:         } else {\n328:             emit FailedPayment(paidUser, amount);"
+    },
+    {
+      "contract": "etherpot_lotto.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/etherpot_lotto.sol",
+      "error_type": "FN",
+      "category": "unchecked_low_level_calls",
+      "ground_truth_lines": [
+        109
+      ],
+      "suggested_root_cause": "low_level_call_variant_or_result_check",
+      "triage_note": "Low-level call variant appears; verify assignment, checked return value, and reachable call path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.0;\n104: \n105:          var winner = calculateWinner(roundIndex,subpotIndex);\n106:          var subpot = getSubpot(roundIndex);\n107: \n108:          // <yes> <report> UNCHECKED_LL_CALLS\n109:          winner.send(subpot);\n110: \n111:          rounds[roundIndex].isCashed[subpotIndex] = true;\n112:          //Mark the round as cashed\n113:      }\n114: "
+    },
+    {
+      "contract": "king_of_the_ether_throne.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/king_of_the_ether_throne.sol",
+      "error_type": "FN",
+      "category": "unchecked_low_level_calls",
+      "ground_truth_lines": [
+        110
+      ],
+      "suggested_root_cause": "low_level_call_variant_or_result_check",
+      "triage_note": "Low-level call variant appears; verify assignment, checked return value, and reachable call path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.0;\n105:         uint valuePaid = msg.value;\n106: \n107:         // If they paid too little, reject claim and refund their money.\n108:         if (valuePaid < currentClaimPrice) {\n109:             // <yes> <report> UNCHECKED_LL_CALLS\n110:             msg.sender.send(valuePaid);\n111:             return;\n112:         }\n113: \n114:         // If they paid too much, continue with claim but refund the excess.\n115:         if (valuePaid > currentClaimPrice) {"
+    },
+    {
+      "contract": "king_of_the_ether_throne.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/king_of_the_ether_throne.sol",
+      "error_type": "FN",
+      "category": "unchecked_low_level_calls",
+      "ground_truth_lines": [
+        118
+      ],
+      "suggested_root_cause": "low_level_call_variant_or_result_check",
+      "triage_note": "Low-level call variant appears; verify assignment, checked return value, and reachable call path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.0;\n113: \n114:         // If they paid too much, continue with claim but refund the excess.\n115:         if (valuePaid > currentClaimPrice) {\n116:             uint excessPaid = valuePaid - currentClaimPrice;\n117:             // <yes> <report> UNCHECKED_LL_CALLS\n118:             msg.sender.send(excessPaid);\n119:             valuePaid = valuePaid - excessPaid;\n120:         }\n121: \n122:         // The claim price payment goes to the current monarch as compensation\n123:         // (with a commission held back for the wizard). We let the wizard's"
+    },
+    {
+      "contract": "lotto.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/lotto.sol",
+      "error_type": "FN",
+      "category": "unchecked_low_level_calls",
+      "ground_truth_lines": [
+        20
+      ],
+      "suggested_root_cause": "low_level_call_variant_or_result_check",
+      "triage_note": "Low-level call variant appears; verify assignment, checked return value, and reachable call path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": " pragma solidity ^0.4.18;\n15:      // ... extra functionality here\n16: \n17:      function sendToWinner() public {\n18:          require(!payedOut);\n19:          // <yes> <report> UNCHECKED_LL_CALLS\n20:          winner.send(winAmount);\n21:          payedOut = true;\n22:      }\n23: \n24:      function withdrawLeftOver() public {\n25:          require(payedOut);"
+    },
+    {
+      "contract": "mishandled.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/mishandled.sol",
+      "error_type": "FN",
+      "category": "unchecked_low_level_calls",
+      "ground_truth_lines": [
+        14
+      ],
+      "suggested_root_cause": "low_level_call_variant_or_result_check",
+      "triage_note": "Low-level call variant appears; verify assignment, checked return value, and reachable call path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity ^0.4.0;\n9:     mapping (address => uint) userBalances;\n10:     function withdrawBalance() {  \n11: \t\tuint amountToWithdraw = userBalances[msg.sender];\n12: \t\tuserBalances[msg.sender] = 0;\n13:         // <yes> <report> UNCHECKED_LL_CALLS\n14: \t\tmsg.sender.send(amountToWithdraw);\n15: \t}\n16: }"
+    },
+    {
+      "contract": "unchecked_return_value.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/unchecked_return_value.sol",
+      "error_type": "FN",
+      "category": "unchecked_low_level_calls",
+      "ground_truth_lines": [
+        17
+      ],
+      "suggested_root_cause": "low_level_call_variant_or_result_check",
+      "triage_note": "Low-level call variant appears; verify assignment, checked return value, and reachable call path.",
+      "review_status": "heuristic_unreviewed",
+      "source_context": "pragma solidity 0.4.25;\n12:     require(callee.call());\n13:   }\n14: \n15:   function callnotchecked(address callee) public {\n16:      // <yes> <report> UNCHECKED_LL_CALLS\n17:     callee.call();\n18:   }\n19: }"
+    }
+  ]
+}

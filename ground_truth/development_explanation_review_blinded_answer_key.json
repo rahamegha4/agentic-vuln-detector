@@ -1,0 +1,164 @@
+{
+  "answer_key": {
+    "E001": {
+      "a": "fallback",
+      "b": "llm"
+    },
+    "E002": {
+      "a": "llm",
+      "b": "fallback"
+    },
+    "E003": {
+      "a": "llm",
+      "b": "fallback"
+    },
+    "E004": {
+      "a": "llm",
+      "b": "fallback"
+    },
+    "E005": {
+      "a": "fallback",
+      "b": "llm"
+    },
+    "E006": {
+      "a": "fallback",
+      "b": "llm"
+    },
+    "E007": {
+      "a": "fallback",
+      "b": "llm"
+    },
+    "E008": {
+      "a": "llm",
+      "b": "fallback"
+    },
+    "E009": {
+      "a": "fallback",
+      "b": "llm"
+    },
+    "E010": {
+      "a": "fallback",
+      "b": "llm"
+    },
+    "E011": {
+      "a": "llm",
+      "b": "fallback"
+    },
+    "E012": {
+      "a": "fallback",
+      "b": "llm"
+    },
+    "E013": {
+      "a": "llm",
+      "b": "fallback"
+    },
+    "E014": {
+      "a": "fallback",
+      "b": "llm"
+    },
+    "E015": {
+      "a": "fallback",
+      "b": "llm"
+    },
+    "E016": {
+      "a": "fallback",
+      "b": "llm"
+    },
+    "E017": {
+      "a": "fallback",
+      "b": "llm"
+    },
+    "E018": {
+      "a": "fallback",
+      "b": "llm"
+    },
+    "E019": {
+      "a": "llm",
+      "b": "fallback"
+    },
+    "E020": {
+      "a": "fallback",
+      "b": "llm"
+    },
+    "E021": {
+      "a": "llm",
+      "b": "fallback"
+    },
+    "E022": {
+      "a": "llm",
+      "b": "fallback"
+    },
+    "E023": {
+      "a": "llm",
+      "b": "fallback"
+    },
+    "E024": {
+      "a": "fallback",
+      "b": "llm"
+    },
+    "E025": {
+      "a": "llm",
+      "b": "fallback"
+    },
+    "E026": {
+      "a": "fallback",
+      "b": "llm"
+    },
+    "E027": {
+      "a": "llm",
+      "b": "fallback"
+    },
+    "E028": {
+      "a": "llm",
+      "b": "fallback"
+    },
+    "E029": {
+      "a": "fallback",
+      "b": "llm"
+    },
+    "E030": {
+      "a": "llm",
+      "b": "fallback"
+    },
+    "E031": {
+      "a": "llm",
+      "b": "fallback"
+    },
+    "E032": {
+      "a": "fallback",
+      "b": "llm"
+    },
+    "E033": {
+      "a": "llm",
+      "b": "fallback"
+    },
+    "E034": {
+      "a": "llm",
+      "b": "fallback"
+    },
+    "E035": {
+      "a": "llm",
+      "b": "fallback"
+    },
+    "E036": {
+      "a": "llm",
+      "b": "fallback"
+    },
+    "E037": {
+      "a": "fallback",
+      "b": "llm"
+    },
+    "E038": {
+      "a": "fallback",
+      "b": "llm"
+    },
+    "E039": {
+      "a": "llm",
+      "b": "fallback"
+    },
+    "E040": {
+      "a": "fallback",
+      "b": "llm"
+    }
+  }
+}

@@ -1,0 +1,2181 @@
+{
+  "generated_at": "2026-12-20T16:17:25.106638+00:00",
+  "iterations": [
+    {
+      "iteration": 1,
+      "records": [
+        {
+          "contract": "WETH9",
+          "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.021,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "USDC",
+          "address": "0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "DAI",
+          "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Router",
+          "address": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V3 Router",
+          "address": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "1inch Router v5",
+          "address": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Factory",
+          "address": "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Pair",
+          "address": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "UNI",
+          "address": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "AAVE",
+          "address": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "LINK",
+          "address": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "SHIB",
+          "address": "0x95aD61b0a150d79219dCF64E1e6Cc01f0B64c4ce",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "MKR",
+          "address": "0x9f8F72aA9304c8B593d555F12eF6589cC3A01A07",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "CRV",
+          "address": "0xD533a949740bb3306d119CC777fa900ba034cd52",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "SUSHI",
+          "address": "0x6B3595068778DD592e39A122f4f5a5cF09D4eE3F",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "stETH",
+          "address": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "WBTC",
+          "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Compound cDAI",
+          "address": "0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "ENS",
+          "address": "0xC18360217D8F7Ab5e7c516566761ea12Ce7F9D9d",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Curve 3pool",
+          "address": "0xbEbc44782C7db0a1A60Cb6fe97d0b483032FF1C7",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "WETH9",
+          "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.625,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "USDC",
+          "address": "0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.366,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "DAI",
+          "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.763,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Router",
+          "address": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.74,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V3 Router",
+          "address": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 4.429,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "1inch Router v5",
+          "address": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 7.952,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Factory",
+          "address": "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 4.621,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Pair",
+          "address": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.743,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "UNI",
+          "address": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 7.896,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "AAVE",
+          "address": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 4.423,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "LINK",
+          "address": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 4.422,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "SHIB",
+          "address": "0x95aD61b0a150d79219dCF64E1e6Cc01f0B64c4ce",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 7.088,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "MKR",
+          "address": "0x9f8F72aA9304c8B593d555F12eF6589cC3A01A07",
+          "status": "no_code",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.749,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "CRV",
+          "address": "0xD533a949740bb3306d119CC777fa900ba034cd52",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.782,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "SUSHI",
+          "address": "0x6B3595068778DD592e39A122f4f5a5cF09D4eE3F",
+          "status": "no_code",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 1.164,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "stETH",
+          "address": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 9.847,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "WBTC",
+          "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 3.417,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Compound cDAI",
+          "address": "0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 7.365,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "ENS",
+          "address": "0xC18360217D8F7Ab5e7c516566761ea12Ce7F9D9d",
+          "status": "no_code",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 1.433,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Curve 3pool",
+          "address": "0xbEbc44782C7db0a1A60Cb6fe97d0b483032FF1C7",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.524,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "records": [
+        {
+          "contract": "WETH9",
+          "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "USDC",
+          "address": "0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "DAI",
+          "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Router",
+          "address": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V3 Router",
+          "address": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "1inch Router v5",
+          "address": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Factory",
+          "address": "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Pair",
+          "address": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "UNI",
+          "address": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "AAVE",
+          "address": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "LINK",
+          "address": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "SHIB",
+          "address": "0x95aD61b0a150d79219dCF64E1e6Cc01f0B64c4ce",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "MKR",
+          "address": "0x9f8F72aA9304c8B593d555F12eF6589cC3A01A07",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "CRV",
+          "address": "0xD533a949740bb3306d119CC777fa900ba034cd52",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "SUSHI",
+          "address": "0x6B3595068778DD592e39A122f4f5a5cF09D4eE3F",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "stETH",
+          "address": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "WBTC",
+          "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.002,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Compound cDAI",
+          "address": "0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "ENS",
+          "address": "0xC18360217D8F7Ab5e7c516566761ea12Ce7F9D9d",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Curve 3pool",
+          "address": "0xbEbc44782C7db0a1A60Cb6fe97d0b483032FF1C7",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "WETH9",
+          "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.419,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "USDC",
+          "address": "0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 7.75,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "DAI",
+          "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 8.146,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Router",
+          "address": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.534,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V3 Router",
+          "address": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 8.157,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "1inch Router v5",
+          "address": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 8.21,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Factory",
+          "address": "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.99,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Pair",
+          "address": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 4.681,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "UNI",
+          "address": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.723,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "AAVE",
+          "address": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.936,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "LINK",
+          "address": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 4.162,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "SHIB",
+          "address": "0x95aD61b0a150d79219dCF64E1e6Cc01f0B64c4ce",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.813,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "MKR",
+          "address": "0x9f8F72aA9304c8B593d555F12eF6589cC3A01A07",
+          "status": "no_code",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.881,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "CRV",
+          "address": "0xD533a949740bb3306d119CC777fa900ba034cd52",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.869,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "SUSHI",
+          "address": "0x6B3595068778DD592e39A122f4f5a5cF09D4eE3F",
+          "status": "no_code",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.98,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "stETH",
+          "address": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 9.087,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "WBTC",
+          "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.624,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Compound cDAI",
+          "address": "0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.785,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "ENS",
+          "address": "0xC18360217D8F7Ab5e7c516566761ea12Ce7F9D9d",
+          "status": "no_code",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 1.043,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Curve 3pool",
+          "address": "0xbEbc44782C7db0a1A60Cb6fe97d0b483032FF1C7",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.419,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "records": [
+        {
+          "contract": "WETH9",
+          "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "USDC",
+          "address": "0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "DAI",
+          "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Router",
+          "address": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V3 Router",
+          "address": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "1inch Router v5",
+          "address": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Factory",
+          "address": "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Pair",
+          "address": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "UNI",
+          "address": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "AAVE",
+          "address": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "LINK",
+          "address": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "SHIB",
+          "address": "0x95aD61b0a150d79219dCF64E1e6Cc01f0B64c4ce",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "MKR",
+          "address": "0x9f8F72aA9304c8B593d555F12eF6589cC3A01A07",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "CRV",
+          "address": "0xD533a949740bb3306d119CC777fa900ba034cd52",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "SUSHI",
+          "address": "0x6B3595068778DD592e39A122f4f5a5cF09D4eE3F",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "stETH",
+          "address": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "WBTC",
+          "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Compound cDAI",
+          "address": "0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "ENS",
+          "address": "0xC18360217D8F7Ab5e7c516566761ea12Ce7F9D9d",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.002,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Curve 3pool",
+          "address": "0xbEbc44782C7db0a1A60Cb6fe97d0b483032FF1C7",
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "WETH9",
+          "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 4.4,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "USDC",
+          "address": "0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 7.708,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "DAI",
+          "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.336,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Router",
+          "address": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.808,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V3 Router",
+          "address": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.106,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "1inch Router v5",
+          "address": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.02,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Factory",
+          "address": "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.032,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Pair",
+          "address": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 9.493,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "UNI",
+          "address": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 8.465,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "AAVE",
+          "address": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 4.518,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "LINK",
+          "address": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.054,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "SHIB",
+          "address": "0x95aD61b0a150d79219dCF64E1e6Cc01f0B64c4ce",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.196,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "MKR",
+          "address": "0x9f8F72aA9304c8B593d555F12eF6589cC3A01A07",
+          "status": "no_code",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.837,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "CRV",
+          "address": "0xD533a949740bb3306d119CC777fa900ba034cd52",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 7.034,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "SUSHI",
+          "address": "0x6B3595068778DD592e39A122f4f5a5cF09D4eE3F",
+          "status": "no_code",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 1.172,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "stETH",
+          "address": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 7.787,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "WBTC",
+          "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 8.784,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Compound cDAI",
+          "address": "0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.834,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "ENS",
+          "address": "0xC18360217D8F7Ab5e7c516566761ea12Ce7F9D9d",
+          "status": "no_code",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 1.029,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Curve 3pool",
+          "address": "0xbEbc44782C7db0a1A60Cb6fe97d0b483032FF1C7",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.577,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        }
+      ]
+    }
+  ],
+  "source_map": {}
+}

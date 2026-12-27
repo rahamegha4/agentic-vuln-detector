@@ -1,0 +1,3062 @@
+{
+  "dataset": "SmartBugs Curated subset",
+  "evaluation_method": "category + source-line overlap (\u00b11 line) + one-to-one matching",
+  "evaluator_version": "3.0",
+  "evaluated_at": "2026-12-20T15:01:42.383933+00:00",
+  "corpus_sha256": "e9e65464a79f3e30b357f9b2dcbb54d708392ba235254aaf8f94ecd1ac312391",
+  "contracts_evaluated": 48,
+  "missing_sources": [],
+  "bootstrap_iterations": 1000,
+  "bootstrap_seed": 20261201,
+  "bootstrap_confidence_intervals": {
+    "precision": {
+      "lower": 0.3434,
+      "upper": 0.5571
+    },
+    "recall": {
+      "lower": 0.4783,
+      "upper": 0.7368
+    },
+    "f1": {
+      "lower": 0.4113,
+      "upper": 0.6
+    }
+  },
+  "per_category": {
+    "access_control": {
+      "tp": 4,
+      "fp": 8,
+      "fn": 4,
+      "precision": 0.3333,
+      "recall": 0.5,
+      "f1": 0.4
+    },
+    "arithmetic": {
+      "tp": 2,
+      "fp": 18,
+      "fn": 4,
+      "precision": 0.1,
+      "recall": 0.3333,
+      "f1": 0.1538
+    },
+    "reentrancy": {
+      "tp": 11,
+      "fp": 6,
+      "fn": 1,
+      "precision": 0.6471,
+      "recall": 0.9167,
+      "f1": 0.7586
+    },
+    "time_manipulation": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 3,
+      "precision": 0.5,
+      "recall": 0.25,
+      "f1": 0.3333
+    },
+    "unchecked_low_level_calls": {
+      "tp": 19,
+      "fp": 15,
+      "fn": 12,
+      "precision": 0.5588,
+      "recall": 0.6129,
+      "f1": 0.5846
+    }
+  },
+  "tp": 37,
+  "fp": 48,
+  "fn": 24,
+  "precision": 0.4353,
+  "recall": 0.6066,
+  "f1": 0.5068,
+  "development_hash_folds": {
+    "0": {
+      "development_contracts": 9,
+      "tp": 7,
+      "fp": 13,
+      "fn": 3,
+      "precision": 0.35,
+      "recall": 0.7,
+      "f1": 0.4667
+    },
+    "1": {
+      "development_contracts": 12,
+      "tp": 11,
+      "fp": 11,
+      "fn": 5,
+      "precision": 0.5,
+      "recall": 0.6875,
+      "f1": 0.5789
+    },
+    "2": {
+      "development_contracts": 5,
+      "tp": 3,
+      "fp": 3,
+      "fn": 3,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5
+    },
+    "3": {
+      "development_contracts": 9,
+      "tp": 5,
+      "fp": 12,
+      "fn": 7,
+      "precision": 0.2941,
+      "recall": 0.4167,
+      "f1": 0.3448
+    },
+    "4": {
+      "development_contracts": 13,
+      "tp": 11,
+      "fp": 9,
+      "fn": 6,
+      "precision": 0.55,
+      "recall": 0.6471,
+      "f1": 0.5946
+    }
+  },
+  "records": [
+    {
+      "name": "FibonacciBalance.sol",
+      "path": "smartbugs_subset/access_control/FibonacciBalance.sol",
+      "corpus_fold": 2,
+      "ground_truth": [
+        {
+          "lines": [
+            31
+          ],
+          "category": "access_control",
+          "function": "withdraw",
+          "function_candidates": [
+            "withdraw"
+          ],
+          "status": "public_label",
+          "line_set": [
+            31
+          ]
+        },
+        {
+          "lines": [
+            38
+          ],
+          "category": "access_control",
+          "function": "fallback",
+          "function_candidates": [
+            "fallback"
+          ],
+          "status": "public_label",
+          "line_set": [
+            38
+          ]
+        }
+      ],
+      "framework_findings": [],
+      "matches": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 2
+    },
+    {
+      "name": "incorrect_constructor_name1.sol",
+      "path": "smartbugs_subset/access_control/incorrect_constructor_name1.sol",
+      "corpus_fold": 4,
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "access_control",
+          "function": "IamMissing",
+          "function_candidates": [
+            "IamMissing"
+          ],
+          "status": "public_label",
+          "line_set": [
+            20
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "AccessControl",
+          "severity": "High",
+          "score": 3.44,
+          "confidence": 0.86,
+          "function": "IamMissing",
+          "line_start": 20,
+          "line_end": 24,
+          "evidence": [
+            "privileged role or owner assignment has no access restriction",
+            "public initializer may assign privileges without constructor semantics"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "access_control",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "incorrect_constructor_name3.sol",
+      "path": "smartbugs_subset/access_control/incorrect_constructor_name3.sol",
+      "corpus_fold": 1,
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "access_control",
+          "function": "Constructor",
+          "function_candidates": [
+            "Constructor"
+          ],
+          "status": "public_label",
+          "line_set": [
+            17
+          ]
+        }
+      ],
+      "framework_findings": [],
+      "matches": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "name": "mycontract.sol",
+      "path": "smartbugs_subset/access_control/mycontract.sol",
+      "corpus_fold": 4,
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "access_control",
+          "function": "sendTo",
+          "function_candidates": [
+            "sendTo"
+          ],
+          "status": "public_label",
+          "line_set": [
+            20
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "AccessControl",
+          "severity": "High",
+          "score": 3.44,
+          "confidence": 0.86,
+          "function": "sendTo",
+          "line_start": 18,
+          "line_end": 22,
+          "evidence": [
+            "authorization relies on tx.origin"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "access_control",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "phishable.sol",
+      "path": "smartbugs_subset/access_control/phishable.sol",
+      "corpus_fold": 4,
+      "ground_truth": [
+        {
+          "lines": [
+            20
+          ],
+          "category": "access_control",
+          "function": "withdrawAll",
+          "function_candidates": [
+            "withdrawAll"
+          ],
+          "status": "public_label",
+          "line_set": [
+            20
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "AccessControl",
+          "severity": "High",
+          "score": 3.44,
+          "confidence": 0.86,
+          "function": "withdrawAll",
+          "line_start": 18,
+          "line_end": 22,
+          "evidence": [
+            "authorization relies on tx.origin"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "access_control",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "simple_suicide.sol",
+      "path": "smartbugs_subset/access_control/simple_suicide.sol",
+      "corpus_fold": 3,
+      "ground_truth": [
+        {
+          "lines": [
+            12,
+            13
+          ],
+          "category": "access_control",
+          "function": "sudicideAnyone",
+          "function_candidates": [
+            "sudicideAnyone"
+          ],
+          "status": "public_label",
+          "line_set": [
+            12,
+            13
+          ]
+        }
+      ],
+      "framework_findings": [],
+      "matches": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "name": "unprotected0.sol",
+      "path": "smartbugs_subset/access_control/unprotected0.sol",
+      "corpus_fold": 1,
+      "ground_truth": [
+        {
+          "lines": [
+            25
+          ],
+          "category": "access_control",
+          "function": "changeOwner",
+          "function_candidates": [
+            "changeOwner"
+          ],
+          "status": "public_label",
+          "line_set": [
+            25
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "AccessControl",
+          "severity": "High",
+          "score": 3.44,
+          "confidence": 0.86,
+          "function": "changeOwner",
+          "line_start": 25,
+          "line_end": 29,
+          "evidence": [
+            "privileged role or owner assignment has no access restriction",
+            "privileged operation lacks an owner or role guard"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "access_control",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "BECToken.sol",
+      "path": "smartbugs_subset/arithmetic/BECToken.sol",
+      "corpus_fold": 2,
+      "ground_truth": [
+        {
+          "lines": [
+            264
+          ],
+          "category": "arithmetic",
+          "function": "batchTransfer",
+          "function_candidates": [
+            "batchTransfer"
+          ],
+          "status": "public_label",
+          "line_set": [
+            264
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "BecToken",
+          "line_start": 297,
+          "line_end": 300,
+          "evidence": [
+            "mapping state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [],
+      "tp": 0,
+      "fp": 1,
+      "fn": 1
+    },
+    {
+      "name": "insecure_transfer.sol",
+      "path": "smartbugs_subset/arithmetic/insecure_transfer.sol",
+      "corpus_fold": 1,
+      "ground_truth": [
+        {
+          "lines": [
+            18
+          ],
+          "category": "arithmetic",
+          "function": "transfer",
+          "function_candidates": [
+            "transfer"
+          ],
+          "status": "public_label",
+          "line_set": [
+            18
+          ]
+        }
+      ],
+      "framework_findings": [],
+      "matches": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "name": "integer_overflow_mapping_sym_1.sol",
+      "path": "smartbugs_subset/arithmetic/integer_overflow_mapping_sym_1.sol",
+      "corpus_fold": 3,
+      "ground_truth": [
+        {
+          "lines": [
+            16
+          ],
+          "category": "arithmetic",
+          "function": "init",
+          "function_candidates": [
+            "init"
+          ],
+          "status": "public_label",
+          "line_set": [
+            16
+          ]
+        }
+      ],
+      "framework_findings": [],
+      "matches": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "name": "integer_overflow_minimal.sol",
+      "path": "smartbugs_subset/arithmetic/integer_overflow_minimal.sol",
+      "corpus_fold": 1,
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "arithmetic",
+          "function": "run",
+          "function_candidates": [
+            "run"
+          ],
+          "status": "public_label",
+          "line_set": [
+            17
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "run",
+          "line_start": 15,
+          "line_end": 18,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "arithmetic",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "integer_overflow_multitx_multifunc_feasible.sol",
+      "path": "smartbugs_subset/arithmetic/integer_overflow_multitx_multifunc_feasible.sol",
+      "corpus_fold": 0,
+      "ground_truth": [
+        {
+          "lines": [
+            25
+          ],
+          "category": "arithmetic",
+          "function": "run",
+          "function_candidates": [
+            "run"
+          ],
+          "status": "public_label",
+          "line_set": [
+            25
+          ]
+        }
+      ],
+      "framework_findings": [],
+      "matches": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "name": "integer_overflow_multitx_onefunc_feasible.sol",
+      "path": "smartbugs_subset/arithmetic/integer_overflow_multitx_onefunc_feasible.sol",
+      "corpus_fold": 2,
+      "ground_truth": [
+        {
+          "lines": [
+            22
+          ],
+          "category": "arithmetic",
+          "function": "run",
+          "function_candidates": [
+            "run"
+          ],
+          "status": "public_label",
+          "line_set": [
+            22
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "run",
+          "line_start": 16,
+          "line_end": 23,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "arithmetic",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "0x4320e6f8c05b27ab4707cd1f6d5ce6f3e4b3a5a1.sol",
+      "path": "smartbugs_subset/reentrancy/0x4320e6f8c05b27ab4707cd1f6d5ce6f3e4b3a5a1.sol",
+      "corpus_fold": 0,
+      "ground_truth": [
+        {
+          "lines": [
+            55
+          ],
+          "category": "reentrancy",
+          "function": "Collect",
+          "function_candidates": [
+            "Collect"
+          ],
+          "status": "public_label",
+          "line_set": [
+            55
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "Collect",
+          "line_start": 48,
+          "line_end": 61,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "Deposit",
+          "line_start": 40,
+          "line_end": 46,
+          "evidence": [
+            "mapping state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "Collect",
+          "line_start": 48,
+          "line_end": 61,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "reentrancy",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 2,
+      "fn": 0
+    },
+    {
+      "name": "0x7a8721a9d64c74da899424c1b52acbf58ddc9782.sol",
+      "path": "smartbugs_subset/reentrancy/0x7a8721a9d64c74da899424c1b52acbf58ddc9782.sol",
+      "corpus_fold": 3,
+      "ground_truth": [
+        {
+          "lines": [
+            52
+          ],
+          "category": "reentrancy",
+          "function": "CashOut",
+          "function_candidates": [
+            "CashOut"
+          ],
+          "status": "public_label",
+          "line_set": [
+            52
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "CashOut",
+          "line_start": 47,
+          "line_end": 58,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "Deposit",
+          "line_start": 36,
+          "line_end": 45,
+          "evidence": [
+            "mapping state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "CashOut",
+          "line_start": 47,
+          "line_end": 58,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "reentrancy",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 2,
+      "fn": 0
+    },
+    {
+      "name": "0x8c7777c45481dba411450c228cb692ac3d550344.sol",
+      "path": "smartbugs_subset/reentrancy/0x8c7777c45481dba411450c228cb692ac3d550344.sol",
+      "corpus_fold": 3,
+      "ground_truth": [
+        {
+          "lines": [
+            41
+          ],
+          "category": "reentrancy",
+          "function": "CashOut",
+          "function_candidates": [
+            "CashOut"
+          ],
+          "status": "public_label",
+          "line_set": [
+            41
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "CashOut",
+          "line_start": 34,
+          "line_end": 47,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "Deposit",
+          "line_start": 23,
+          "line_end": 32,
+          "evidence": [
+            "mapping state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "CashOut",
+          "line_start": 34,
+          "line_end": 47,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "reentrancy",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 2,
+      "fn": 0
+    },
+    {
+      "name": "0x93c32845fae42c83a70e5f06214c8433665c2ab5.sol",
+      "path": "smartbugs_subset/reentrancy/0x93c32845fae42c83a70e5f06214c8433665c2ab5.sol",
+      "corpus_fold": 3,
+      "ground_truth": [
+        {
+          "lines": [
+            29
+          ],
+          "category": "reentrancy",
+          "function": "Collect",
+          "function_candidates": [
+            "Collect"
+          ],
+          "status": "public_label",
+          "line_set": [
+            29
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "Collect",
+          "line_start": 21,
+          "line_end": 35,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "Collect",
+          "line_start": 21,
+          "line_end": 35,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "reentrancy",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 1,
+      "fn": 0
+    },
+    {
+      "name": "0x941d225236464a25eb18076df7da6a91d0f95e9e.sol",
+      "path": "smartbugs_subset/reentrancy/0x941d225236464a25eb18076df7da6a91d0f95e9e.sol",
+      "corpus_fold": 1,
+      "ground_truth": [
+        {
+          "lines": [
+            44
+          ],
+          "category": "reentrancy",
+          "function": "CashOut",
+          "function_candidates": [
+            "CashOut"
+          ],
+          "status": "public_label",
+          "line_set": [
+            44
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "CashOut",
+          "line_start": 37,
+          "line_end": 50,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "Deposit",
+          "line_start": 25,
+          "line_end": 35,
+          "evidence": [
+            "mapping state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "CashOut",
+          "line_start": 37,
+          "line_end": 50,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "reentrancy",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 2,
+      "fn": 0
+    },
+    {
+      "name": "0xb93430ce38ac4a6bb47fb1fc085ea669353fd89e.sol",
+      "path": "smartbugs_subset/reentrancy/0xb93430ce38ac4a6bb47fb1fc085ea669353fd89e.sol",
+      "corpus_fold": 0,
+      "ground_truth": [
+        {
+          "lines": [
+            38
+          ],
+          "category": "reentrancy",
+          "function": "CashOut",
+          "function_candidates": [
+            "CashOut"
+          ],
+          "status": "public_label",
+          "line_set": [
+            38
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "CashOut",
+          "line_start": 33,
+          "line_end": 44,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "Deposit",
+          "line_start": 22,
+          "line_end": 31,
+          "evidence": [
+            "mapping state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "CashOut",
+          "line_start": 33,
+          "line_end": 44,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "reentrancy",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 2,
+      "fn": 0
+    },
+    {
+      "name": "0xcead721ef5b11f1a7b530171aab69b16c5e66b6e.sol",
+      "path": "smartbugs_subset/reentrancy/0xcead721ef5b11f1a7b530171aab69b16c5e66b6e.sol",
+      "corpus_fold": 3,
+      "ground_truth": [
+        {
+          "lines": [
+            29
+          ],
+          "category": "reentrancy",
+          "function": "Collect",
+          "function_candidates": [
+            "Collect"
+          ],
+          "status": "public_label",
+          "line_set": [
+            29
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "Collect",
+          "line_start": 21,
+          "line_end": 35,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "Collect",
+          "line_start": 21,
+          "line_end": 35,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "reentrancy",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 1,
+      "fn": 0
+    },
+    {
+      "name": "0xf015c35649c82f5467c9c74b7f28ee67665aad68.sol",
+      "path": "smartbugs_subset/reentrancy/0xf015c35649c82f5467c9c74b7f28ee67665aad68.sol",
+      "corpus_fold": 4,
+      "ground_truth": [
+        {
+          "lines": [
+            29
+          ],
+          "category": "reentrancy",
+          "function": "Collect",
+          "function_candidates": [
+            "Collect"
+          ],
+          "status": "public_label",
+          "line_set": [
+            29
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "Collect",
+          "line_start": 21,
+          "line_end": 35,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "Collect",
+          "line_start": 21,
+          "line_end": 35,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "reentrancy",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 1,
+      "fn": 0
+    },
+    {
+      "name": "etherstore.sol",
+      "path": "smartbugs_subset/reentrancy/etherstore.sol",
+      "corpus_fold": 1,
+      "ground_truth": [
+        {
+          "lines": [
+            27
+          ],
+          "category": "reentrancy",
+          "function": "withdrawFunds",
+          "function_candidates": [
+            "withdrawFunds"
+          ],
+          "status": "public_label",
+          "line_set": [
+            27
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "withdrawFunds",
+          "line_start": 20,
+          "line_end": 30,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "depositFunds",
+          "line_start": 16,
+          "line_end": 18,
+          "evidence": [
+            "mapping state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "reentrancy",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 1,
+      "fn": 0
+    },
+    {
+      "name": "modifier_reentrancy.sol",
+      "path": "smartbugs_subset/reentrancy/modifier_reentrancy.sol",
+      "corpus_fold": 0,
+      "ground_truth": [
+        {
+          "lines": [
+            15
+          ],
+          "category": "reentrancy",
+          "function": "airDrop",
+          "function_candidates": [
+            "airDrop"
+          ],
+          "status": "public_label",
+          "line_set": [
+            15
+          ]
+        }
+      ],
+      "framework_findings": [],
+      "matches": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "name": "reentrance.sol",
+      "path": "smartbugs_subset/reentrancy/reentrance.sol",
+      "corpus_fold": 2,
+      "ground_truth": [
+        {
+          "lines": [
+            24
+          ],
+          "category": "reentrancy",
+          "function": "withdraw",
+          "function_candidates": [
+            "withdraw"
+          ],
+          "status": "public_label",
+          "line_set": [
+            24
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "withdraw",
+          "line_start": 21,
+          "line_end": 29,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "donate",
+          "line_start": 13,
+          "line_end": 15,
+          "evidence": [
+            "mapping state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "withdraw",
+          "line_start": 21,
+          "line_end": 29,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "reentrancy",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 2,
+      "fn": 0
+    },
+    {
+      "name": "reentrancy_simple.sol",
+      "path": "smartbugs_subset/reentrancy/reentrancy_simple.sol",
+      "corpus_fold": 1,
+      "ground_truth": [
+        {
+          "lines": [
+            24
+          ],
+          "category": "reentrancy",
+          "function": "withdrawBalance",
+          "function_candidates": [
+            "withdrawBalance"
+          ],
+          "status": "public_label",
+          "line_set": [
+            24
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "withdrawBalance",
+          "line_start": 20,
+          "line_end": 28,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "withdrawBalance",
+          "line_start": 20,
+          "line_end": 28,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "reentrancy",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 1,
+      "fn": 0
+    },
+    {
+      "name": "lottopollo.sol",
+      "path": "smartbugs_subset/time_manipulation/lottopollo.sol",
+      "corpus_fold": 4,
+      "ground_truth": [
+        {
+          "lines": [
+            13
+          ],
+          "category": "time_manipulation",
+          "function": "payOut",
+          "function_candidates": [
+            "payOut"
+          ],
+          "status": "public_label",
+          "line_set": [
+            13
+          ]
+        },
+        {
+          "lines": [
+            27
+          ],
+          "category": "time_manipulation",
+          "function": "randomGen",
+          "function_candidates": [
+            "randomGen"
+          ],
+          "status": "public_label",
+          "line_set": [
+            27
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "payOut",
+          "line_start": 11,
+          "line_end": 24,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [],
+      "tp": 0,
+      "fp": 1,
+      "fn": 2
+    },
+    {
+      "name": "roulette.sol",
+      "path": "smartbugs_subset/time_manipulation/roulette.sol",
+      "corpus_fold": 4,
+      "ground_truth": [
+        {
+          "lines": [
+            18
+          ],
+          "category": "time_manipulation",
+          "function": "fallback",
+          "function_candidates": [
+            "fallback"
+          ],
+          "status": "public_label",
+          "line_set": [
+            18
+          ]
+        },
+        {
+          "lines": [
+            20
+          ],
+          "category": "time_manipulation",
+          "function": "fallback",
+          "function_candidates": [
+            "fallback"
+          ],
+          "status": "public_label",
+          "line_set": [
+            20
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "OracleRisk",
+          "severity": "Medium",
+          "score": 2.34,
+          "confidence": 0.78,
+          "function": "fallback",
+          "line_start": 15,
+          "line_end": 24,
+          "evidence": [
+            "predictable block data affects a randomized winner or value-moving outcome"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 1,
+          "category": "time_manipulation",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "name": "0x3e013fc32a54c4c5b6991ba539dcd0ec4355c859.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x3e013fc32a54c4c5b6991ba539dcd0ec4355c859.sol",
+      "corpus_fold": 1,
+      "ground_truth": [
+        {
+          "lines": [
+            29
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "Command",
+          "function_candidates": [
+            "Command"
+          ],
+          "status": "public_label",
+          "line_set": [
+            29
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "Command",
+          "line_start": 23,
+          "line_end": 30,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "unchecked_low_level_calls",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "0x3f2ef511aa6e75231e4deafc7a3d2ecab3741de2.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x3f2ef511aa6e75231e4deafc7a3d2ecab3741de2.sol",
+      "corpus_fold": 1,
+      "ground_truth": [
+        {
+          "lines": [
+            45
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "Command",
+          "function_candidates": [
+            "Command"
+          ],
+          "status": "public_label",
+          "line_set": [
+            45
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "Command",
+          "line_start": 39,
+          "line_end": 46,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "unchecked_low_level_calls",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "0x4b71ad9c1a84b9b643aa54fdd66e2dec96e8b152.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x4b71ad9c1a84b9b643aa54fdd66e2dec96e8b152.sol",
+      "corpus_fold": 3,
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "transfer",
+          "function_candidates": [
+            "transfer"
+          ],
+          "status": "public_label",
+          "line_set": [
+            17
+          ]
+        }
+      ],
+      "framework_findings": [],
+      "matches": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "name": "0x5aa88d2901c68fda244f1d0584400368d2c8e739.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x5aa88d2901c68fda244f1d0584400368d2c8e739.sol",
+      "corpus_fold": 4,
+      "ground_truth": [
+        {
+          "lines": [
+            29
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "Command",
+          "function_candidates": [
+            "Command"
+          ],
+          "status": "public_label",
+          "line_set": [
+            29
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "Command",
+          "line_start": 23,
+          "line_end": 30,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "unchecked_low_level_calls",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol",
+      "corpus_fold": 0,
+      "ground_truth": [
+        {
+          "lines": [
+            44
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "WithdrawToken",
+          "function_candidates": [
+            "WithdrawToken"
+          ],
+          "status": "public_label",
+          "line_set": [
+            44
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "WithdrawToHolder",
+          "line_start": 87,
+          "line_end": 99,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "AccessControl",
+          "severity": "High",
+          "score": 3.44,
+          "confidence": 0.86,
+          "function": "confirmOwner",
+          "line_start": 21,
+          "line_end": 28,
+          "evidence": [
+            "public initializer may assign privileges without constructor semantics"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "AccessControl",
+          "severity": "High",
+          "score": 3.44,
+          "confidence": 0.86,
+          "function": "initTokenBank",
+          "line_start": 54,
+          "line_end": 59,
+          "evidence": [
+            "privileged role or owner assignment has no access restriction",
+            "public initializer may assign privileges without constructor semantics"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "WithdrawToHolder",
+          "line_start": 87,
+          "line_end": 99,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [],
+      "tp": 0,
+      "fp": 4,
+      "fn": 1
+    },
+    {
+      "name": "0x663e4229142a27f00bafb5d087e1e730648314c3.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x663e4229142a27f00bafb5d087e1e730648314c3.sol",
+      "corpus_fold": 4,
+      "ground_truth": [
+        {
+          "lines": [
+            1152
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "giveBirth",
+          "function_candidates": [
+            "giveBirth"
+          ],
+          "status": "public_label",
+          "line_set": [
+            1152
+          ]
+        },
+        {
+          "lines": [
+            1496
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "withdrawBalance",
+          "function_candidates": [
+            "withdrawBalance"
+          ],
+          "status": "public_label",
+          "line_set": [
+            1496
+          ]
+        },
+        {
+          "lines": [
+            2467
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "withdrawBalance",
+          "function_candidates": [
+            "withdrawBalance"
+          ],
+          "status": "public_label",
+          "line_set": [
+            2467
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "AccessControl",
+          "severity": "High",
+          "score": 3.44,
+          "confidence": 0.86,
+          "function": "giveBirth",
+          "line_start": 1091,
+          "line_end": 1158,
+          "evidence": [
+            "public initializer may assign privileges without constructor semantics"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "_computeCurrentPrice",
+          "line_start": 1359,
+          "line_end": 1394,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "bid",
+          "line_start": 1776,
+          "line_end": 1791,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "surprisePanda",
+          "line_start": 1804,
+          "line_end": 1821,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "_bidERC20",
+          "line_start": 1966,
+          "line_end": 2016,
+          "evidence": [
+            "mapping state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "bidOnSiringAuction",
+          "line_start": 2166,
+          "line_end": 2186,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "OracleRisk",
+          "severity": "Medium",
+          "score": 2.34,
+          "confidence": 0.78,
+          "function": "giveBirth",
+          "line_start": 1091,
+          "line_end": 1158,
+          "evidence": [
+            "predictable block data affects a randomized winner or value-moving outcome"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "withdrawBalance",
+          "line_start": 1487,
+          "line_end": 1497,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "withdrawBalance",
+          "line_start": 2460,
+          "line_end": 2469,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 8,
+          "ground_truth_index": 2,
+          "category": "unchecked_low_level_calls",
+          "match_score": 121
+        },
+        {
+          "finding_index": 7,
+          "ground_truth_index": 1,
+          "category": "unchecked_low_level_calls",
+          "match_score": 121
+        }
+      ],
+      "tp": 2,
+      "fp": 7,
+      "fn": 1
+    },
+    {
+      "name": "0x70f9eddb3931491aab1aeafbc1e7f1ca2a012db4.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x70f9eddb3931491aab1aeafbc1e7f1ca2a012db4.sol",
+      "corpus_fold": 0,
+      "ground_truth": [
+        {
+          "lines": [
+            29
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "Command",
+          "function_candidates": [
+            "Command"
+          ],
+          "status": "public_label",
+          "line_set": [
+            29
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "Command",
+          "line_start": 26,
+          "line_end": 30,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "unchecked_low_level_calls",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "0x7d09edb07d23acb532a82be3da5c17d9d85806b4.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x7d09edb07d23acb532a82be3da5c17d9d85806b4.sol",
+      "corpus_fold": 0,
+      "ground_truth": [
+        {
+          "lines": [
+            198
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "donateToWhale",
+          "function_candidates": [
+            "donateToWhale"
+          ],
+          "status": "public_label",
+          "line_set": [
+            198
+          ]
+        },
+        {
+          "lines": [
+            210
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "loseWager",
+          "function_candidates": [
+            "loseWager"
+          ],
+          "status": "public_label",
+          "line_set": [
+            210
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "donateToWhale",
+          "line_start": 194,
+          "line_end": 201,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "loseWager",
+          "line_start": 206,
+          "line_end": 213,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "play",
+          "line_start": 138,
+          "line_end": 166,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "donateToWhale",
+          "line_start": 194,
+          "line_end": 201,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "loseWager",
+          "line_start": 206,
+          "line_end": 213,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 4,
+          "ground_truth_index": 1,
+          "category": "unchecked_low_level_calls",
+          "match_score": 121
+        },
+        {
+          "finding_index": 3,
+          "ground_truth_index": 0,
+          "category": "unchecked_low_level_calls",
+          "match_score": 121
+        }
+      ],
+      "tp": 2,
+      "fp": 3,
+      "fn": 0
+    },
+    {
+      "name": "0x806a6bd219f162442d992bdc4ee6eba1f2c5a707.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x806a6bd219f162442d992bdc4ee6eba1f2c5a707.sol",
+      "corpus_fold": 2,
+      "ground_truth": [
+        {
+          "lines": [
+            44
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "Command",
+          "function_candidates": [
+            "Command"
+          ],
+          "status": "public_label",
+          "line_set": [
+            44
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "Command",
+          "line_start": 38,
+          "line_end": 45,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "unchecked_low_level_calls",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "0x84d9ec85c9c568eb332b7226a8f826d897e0a4a8.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x84d9ec85c9c568eb332b7226a8f826d897e0a4a8.sol",
+      "corpus_fold": 4,
+      "ground_truth": [
+        {
+          "lines": [
+            56
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "execute",
+          "function_candidates": [
+            "execute"
+          ],
+          "status": "public_label",
+          "line_set": [
+            56
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "execute",
+          "line_start": 54,
+          "line_end": 57,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "unchecked_low_level_calls",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "0x89c1b3807d4c67df034fffb62f3509561218d30b.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0x89c1b3807d4c67df034fffb62f3509561218d30b.sol",
+      "corpus_fold": 3,
+      "ground_truth": [
+        {
+          "lines": [
+            162
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "deliver",
+          "function_candidates": [
+            "deliver"
+          ],
+          "status": "public_label",
+          "line_set": [
+            162
+          ]
+        },
+        {
+          "lines": [
+            175
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "deliver",
+          "function_candidates": [
+            "deliver"
+          ],
+          "status": "public_label",
+          "line_set": [
+            175
+          ]
+        },
+        {
+          "lines": [
+            180
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "deliver",
+          "function_candidates": [
+            "deliver"
+          ],
+          "status": "public_label",
+          "line_set": [
+            180
+          ]
+        },
+        {
+          "lines": [
+            192
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "deliver",
+          "function_candidates": [
+            "deliver"
+          ],
+          "status": "public_label",
+          "line_set": [
+            192
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "request",
+          "line_start": 100,
+          "line_end": 140,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "cancel",
+          "line_start": 196,
+          "line_end": 221,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "reset",
+          "line_start": 71,
+          "line_end": 78,
+          "evidence": [
+            "public state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "withdraw",
+          "line_start": 92,
+          "line_end": 98,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "request",
+          "line_start": 100,
+          "line_end": 140,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "deliver",
+          "line_start": 142,
+          "line_end": 194,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "cancel",
+          "line_start": 196,
+          "line_end": 221,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 5,
+          "ground_truth_index": 3,
+          "category": "unchecked_low_level_calls",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 6,
+      "fn": 3
+    },
+    {
+      "name": "0xb0510d68f210b7db66e8c7c814f22680f2b8d1d6.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xb0510d68f210b7db66e8c7c814f22680f2b8d1d6.sol",
+      "corpus_fold": 1,
+      "ground_truth": [
+        {
+          "lines": [
+            69
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "fundPuppets",
+          "function_candidates": [
+            "fundPuppets"
+          ],
+          "status": "public_label",
+          "line_set": [
+            69
+          ]
+        },
+        {
+          "lines": [
+            71
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "fundPuppets",
+          "function_candidates": [
+            "fundPuppets"
+          ],
+          "status": "public_label",
+          "line_set": [
+            71
+          ]
+        },
+        {
+          "lines": [
+            73
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "fundPuppets",
+          "function_candidates": [
+            "fundPuppets"
+          ],
+          "status": "public_label",
+          "line_set": [
+            73
+          ]
+        },
+        {
+          "lines": [
+            75
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "fundPuppets",
+          "function_candidates": [
+            "fundPuppets"
+          ],
+          "status": "public_label",
+          "line_set": [
+            75
+          ]
+        },
+        {
+          "lines": [
+            102
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "fallback",
+          "function_candidates": [
+            "fallback"
+          ],
+          "status": "public_label",
+          "line_set": [
+            102
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "AccessControl",
+          "severity": "High",
+          "score": 3.44,
+          "confidence": 0.86,
+          "function": "withdraw",
+          "line_start": 107,
+          "line_end": 110,
+          "evidence": [
+            "privileged operation lacks an owner or role guard"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "fundPuppets",
+          "line_start": 65,
+          "line_end": 76,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "fallback",
+          "line_start": 99,
+          "line_end": 104,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 2,
+          "ground_truth_index": 4,
+          "category": "unchecked_low_level_calls",
+          "match_score": 121
+        },
+        {
+          "finding_index": 1,
+          "ground_truth_index": 3,
+          "category": "unchecked_low_level_calls",
+          "match_score": 121
+        }
+      ],
+      "tp": 2,
+      "fp": 1,
+      "fn": 3
+    },
+    {
+      "name": "0xb11b2fed6c9354f7aa2f658d3b4d7b31d8a13b77.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xb11b2fed6c9354f7aa2f658d3b4d7b31d8a13b77.sol",
+      "corpus_fold": 1,
+      "ground_truth": [
+        {
+          "lines": [
+            14
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "proxy",
+          "function_candidates": [
+            "proxy"
+          ],
+          "status": "public_label",
+          "line_set": [
+            14
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "AccessControl",
+          "severity": "High",
+          "score": 3.44,
+          "confidence": 0.86,
+          "function": "transferOwner",
+          "line_start": 11,
+          "line_end": 11,
+          "evidence": [
+            "public initializer may assign privileges without constructor semantics"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "AccessControl",
+          "severity": "High",
+          "score": 3.44,
+          "confidence": 0.86,
+          "function": "Vault",
+          "line_start": 24,
+          "line_end": 29,
+          "evidence": [
+            "authorization relies on tx.origin",
+            "privileged role or owner assignment has no access restriction",
+            "public initializer may assign privileges without constructor semantics"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "deposit",
+          "line_start": 31,
+          "line_end": 35,
+          "evidence": [
+            "mapping state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "proxy",
+          "line_start": 12,
+          "line_end": 15,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 3,
+          "ground_truth_index": 0,
+          "category": "unchecked_low_level_calls",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 3,
+      "fn": 0
+    },
+    {
+      "name": "0xb7c5c5aa4d42967efe906e1b66cb8df9cebf04f7.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xb7c5c5aa4d42967efe906e1b66cb8df9cebf04f7.sol",
+      "corpus_fold": 0,
+      "ground_truth": [
+        {
+          "lines": [
+            25
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "withdraw",
+          "function_candidates": [
+            "withdraw"
+          ],
+          "status": "public_label",
+          "line_set": [
+            25
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "Reentrancy",
+          "severity": "Critical",
+          "score": 4.6,
+          "confidence": 0.92,
+          "function": "withdraw",
+          "line_start": 23,
+          "line_end": 27,
+          "evidence": [
+            "low-level call with value transfer",
+            "state update occurs after external call"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "fallback",
+          "line_start": 19,
+          "line_end": 21,
+          "evidence": [
+            "mapping state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "withdraw",
+          "line_start": 23,
+          "line_end": 27,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 2,
+          "ground_truth_index": 0,
+          "category": "unchecked_low_level_calls",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 2,
+      "fn": 0
+    },
+    {
+      "name": "0xbaa3de6504690efb064420d89e871c27065cdd52.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xbaa3de6504690efb064420d89e871c27065cdd52.sol",
+      "corpus_fold": 1,
+      "ground_truth": [
+        {
+          "lines": [
+            14
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "proxy",
+          "function_candidates": [
+            "proxy"
+          ],
+          "status": "public_label",
+          "line_set": [
+            14
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "AccessControl",
+          "severity": "High",
+          "score": 3.44,
+          "confidence": 0.86,
+          "function": "transferOwner",
+          "line_start": 11,
+          "line_end": 11,
+          "evidence": [
+            "public initializer may assign privileges without constructor semantics"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "AccessControl",
+          "severity": "High",
+          "score": 3.44,
+          "confidence": 0.86,
+          "function": "Vault",
+          "line_start": 24,
+          "line_end": 29,
+          "evidence": [
+            "authorization relies on tx.origin",
+            "privileged role or owner assignment has no access restriction",
+            "public initializer may assign privileges without constructor semantics"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "Arithmetic",
+          "severity": "Medium",
+          "score": 2.25,
+          "confidence": 0.75,
+          "function": "deposit",
+          "line_start": 31,
+          "line_end": 35,
+          "evidence": [
+            "mapping state arithmetic is not protected by a recognized safe pattern"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        },
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "proxy",
+          "line_start": 12,
+          "line_end": 15,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 3,
+          "ground_truth_index": 0,
+          "category": "unchecked_low_level_calls",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 3,
+      "fn": 0
+    },
+    {
+      "name": "0xd5967fed03e85d1cce44cab284695b41bc675b5c.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xd5967fed03e85d1cce44cab284695b41bc675b5c.sol",
+      "corpus_fold": 4,
+      "ground_truth": [
+        {
+          "lines": [
+            16
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "transfer",
+          "function_candidates": [
+            "transfer"
+          ],
+          "status": "public_label",
+          "line_set": [
+            16
+          ]
+        }
+      ],
+      "framework_findings": [],
+      "matches": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "name": "0xdb1c55f6926e7d847ddf8678905ad871a68199d2.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xdb1c55f6926e7d847ddf8678905ad871a68199d2.sol",
+      "corpus_fold": 0,
+      "ground_truth": [
+        {
+          "lines": [
+            39
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "Command",
+          "function_candidates": [
+            "Command"
+          ],
+          "status": "public_label",
+          "line_set": [
+            39
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "Command",
+          "line_start": 33,
+          "line_end": 40,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "unchecked_low_level_calls",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "0xe82f0742a71a02b9e9ffc142fdcb6eb1ed06fb87.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xe82f0742a71a02b9e9ffc142fdcb6eb1ed06fb87.sol",
+      "corpus_fold": 4,
+      "ground_truth": [
+        {
+          "lines": [
+            39
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "Command",
+          "function_candidates": [
+            "Command"
+          ],
+          "status": "public_label",
+          "line_set": [
+            39
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "Command",
+          "line_start": 33,
+          "line_end": 40,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "unchecked_low_level_calls",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "0xe894d54dca59cb53fe9cbc5155093605c7068220.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xe894d54dca59cb53fe9cbc5155093605c7068220.sol",
+      "corpus_fold": 4,
+      "ground_truth": [
+        {
+          "lines": [
+            17
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "transfer",
+          "function_candidates": [
+            "transfer"
+          ],
+          "status": "public_label",
+          "line_set": [
+            17
+          ]
+        }
+      ],
+      "framework_findings": [],
+      "matches": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    },
+    {
+      "name": "0xec329ffc97d75fe03428ae155fc7793431487f63.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xec329ffc97d75fe03428ae155fc7793431487f63.sol",
+      "corpus_fold": 4,
+      "ground_truth": [
+        {
+          "lines": [
+            30
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "execute",
+          "function_candidates": [
+            "execute"
+          ],
+          "status": "public_label",
+          "line_set": [
+            30
+          ]
+        }
+      ],
+      "framework_findings": [
+        {
+          "type": "ExternalCall",
+          "severity": "Medium",
+          "score": 2.1,
+          "confidence": 0.7,
+          "function": "execute",
+          "line_start": 28,
+          "line_end": 31,
+          "evidence": [
+            "asset-bearing external call does not visibly validate success"
+          ],
+          "exploit_path": [],
+          "reasoning": {}
+        }
+      ],
+      "matches": [
+        {
+          "finding_index": 0,
+          "ground_truth_index": 0,
+          "category": "unchecked_low_level_calls",
+          "match_score": 121
+        }
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "name": "0xf2570186500a46986f3139f65afedc2afe4f445d.sol",
+      "path": "smartbugs_subset/unchecked_low_level_calls/0xf2570186500a46986f3139f65afedc2afe4f445d.sol",
+      "corpus_fold": 3,
+      "ground_truth": [
+        {
+          "lines": [
+            18
+          ],
+          "category": "unchecked_low_level_calls",
+          "function": "makeOldFucks",
+          "function_candidates": [
+            "makeOldFucks"
+          ],
+          "status": "public_label",
+          "line_set": [
+            18
+          ]
+        }
+      ],
+      "framework_findings": [],
+      "matches": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1
+    }
+  ],
+  "evaluation_split": "heldout"
+}

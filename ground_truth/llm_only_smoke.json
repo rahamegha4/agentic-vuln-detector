@@ -1,0 +1,62 @@
+{
+  "dataset": "SmartBugs development split",
+  "model": "gpt-6.1-sol",
+  "temperature": 1.0,
+  "matching": "category + source-line overlap (\u00b11 line), one-to-one",
+  "runs_requested": 1,
+  "contracts": 2,
+  "note": "Held-out inference is allowed only with --final-evaluation and must not be used for tuning.",
+  "runs": [
+    {
+      "run": 1,
+      "tp": 0,
+      "fp": 0,
+      "fn": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "per_category": {
+        "access_control": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "contract_metrics": [
+        {
+          "path": "smartbugs_subset/access_control/arbitrary_location_write_simple.sol",
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "path": "smartbugs_subset/access_control/incorrect_constructor_name2.sol",
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        }
+      ],
+      "records": [
+        {
+          "path": "smartbugs_subset/access_control/arbitrary_location_write_simple.sol",
+          "name": "arbitrary_location_write_simple.sol",
+          "status": "error:HTTPError",
+          "finding_count": 0,
+          "elapsed_seconds": 0.924,
+          "findings": []
+        },
+        {
+          "path": "smartbugs_subset/access_control/incorrect_constructor_name2.sol",
+          "name": "incorrect_constructor_name2.sol",
+          "status": "error:HTTPError",
+          "finding_count": 0,
+          "elapsed_seconds": 0.522,
+          "findings": []
+        }
+      ]
+    }
+  ]
+}

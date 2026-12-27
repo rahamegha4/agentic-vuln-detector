@@ -8,10 +8,11 @@ class PlanningAgent(BaseAgent):
         context.workflow.append(self.name)
         context.metadata["analysis_plan"] = [
             "parse_contract",
-            "detect_vulnerabilities",
+            "deterministic_detection",
             "validate_findings",
-            "score_findings",
-            "report_summary",
+            "llm_veto_only_filter",
+            "explain_surviving_findings",
+            "report_surviving_findings",
         ]
         context.agents.append(self.name)
         return context

@@ -1,0 +1,32 @@
+{
+  "completed": 1,
+  "total": 20,
+  "settings": {
+    "execution_timeout_seconds": 300,
+    "process_timeout_seconds": 360,
+    "max_depth": 22,
+    "transaction_count": 1,
+    "dependency_pruning": false,
+    "onchain_data": false
+  },
+  "results": [
+    {
+      "contract": "WETH9",
+      "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+      "status": "ok",
+      "compiler": "0.4.18",
+      "finding_count": 0,
+      "findings": [],
+      "unique_checks": [],
+      "return_code": 0,
+      "settings": {
+        "execution_timeout_seconds": 300,
+        "process_timeout_seconds": 360,
+        "max_depth": 22,
+        "transaction_count": 1,
+        "dependency_pruning": false,
+        "onchain_data": false
+      }
+    }
+  ]
+}

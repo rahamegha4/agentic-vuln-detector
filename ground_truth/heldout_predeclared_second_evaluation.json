@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "predeclared_on": "2026-12-23",
+  "completed_on": "2026-12-23",
+  "authorization": "User explicitly requested a second, pre-declared held-out run after the first held-out evaluation had completed framework and cached Slither evaluation but left LLM-only unavailable and Mythril incomplete.",
+  "prior_marker": "heldout_final_evaluation_started.json remains unchanged; it records the first held-out attempt and its rerun prohibition.",
+  "scope": [
+    "Clean LLM-only baseline, 3 runs, 48 held-out contracts, comment-stripped source-only prompts, 60s timeout, up to 2 retries.",
+    "Frozen agreement hybrid derived from those same 3 LLM runs and the already-recorded held-out EviGate/framework predictions; no tuning after viewing held-out labels."
+  ],
+  "frozen_configuration": "hybrid_frozen_config.json",
+  "outputs": {
+    "llm_only": "llm_only_heldout_predeclared_second.json",
+    "hybrid": "hybrid_heldout_predeclared_second.json"
+  },
+  "disclosure": "This is a second pre-declared held-out analysis, distinct from the original one-shot evaluation, and must be explicitly disclosed as such. The original heldout_final_evaluation_started.json is not changed or reset. The corrected frozen majority-hybrid score is computed only from the same three saved LLM-only outputs; no additional held-out model calls were made.",
+  "corrected_frozen_hybrid_rule": "Per contract, retain an original EviGate finding only if at least 2 of 3 independent source-only LLM scans match normalized category and line intervals within one line. If any call for that contract fails, retain all EviGate findings for that contract."
+}

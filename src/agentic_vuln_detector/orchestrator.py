@@ -8,6 +8,7 @@ from .agents import (
     ArithmeticAgent,
     DetectionAgent,
     GraphAgent,
+    LLMAgreementAgent,
     OracleRiskAgent,
     ParserAgent,
     PlanningAgent,
@@ -30,6 +31,7 @@ class SecurityOrchestrator:
             ArithmeticAgent(),
             OracleRiskAgent(),
             ValidationAgent(),
+            LLMAgreementAgent(),
             ReasonerAgent(),
             ReportingAgent(),
         ]

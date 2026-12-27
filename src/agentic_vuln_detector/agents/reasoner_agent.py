@@ -55,6 +55,8 @@ class ReasonerAgent(BaseAgent):
                     "severity": finding.severity,
                     "function": finding.function,
                     "evidence": finding.evidence,
+                    "line_start": finding.line_start,
+                    "line_end": finding.line_end,
                 }
             )
         context.workflow.append(self.name)

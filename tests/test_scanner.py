@@ -7,6 +7,9 @@ from agentic_vuln_detector.cli import main
 from agentic_vuln_detector.dashboard import build_dashboard_html
 from agentic_vuln_detector.live import BlockchainRPCClient, LiveContractValidator
 from agentic_vuln_detector.orchestrator import SecurityOrchestrator
+from agentic_vuln_detector.agents.base import AgentContext
+from agentic_vuln_detector.agents.agreement import LLMAgreementAgent
+from agentic_vuln_detector.models import Finding
 
 
 def _start_test_server(handler):
@@ -40,6 +43,46 @@ def test_gpt_6_1_sol_uses_compatible_openai_parameters():
     assert "max_tokens" not in payload
     assert payload["max_completion_tokens"] > 0
     assert payload["temperature"] == 1
+
+
+def test_explanation_prompt_cites_the_finding_line_range():
+    from agentic_vuln_detector.reasoning import LLMReasoner
+
+    reasoner = LLMReasoner(api_key="test-key", model="gpt-6.1-sol", base_url="https://example.test")
+    prompt = reasoner._build_prompt({
+        "type": "Reentrancy",
+        "severity": "High",
+        "function": "withdraw",
+        "line_start": 10,
+        "line_end": 12,
+        "evidence": ["external call before state update"],
+    })
+
+    assert "source_location=lines 10-12" in prompt
+    assert "Explicitly cite lines 10-12" in prompt
+
+
+def test_fallback_explanation_has_lines_and_category_specific_fixes():
+    from agentic_vuln_detector.reasoning import LLMReasoner
+
+    reasoner = LLMReasoner(api_key=None)
+    cases = {
+        "Reentrancy": ("checks-effects-interactions", "reentrancy guard"),
+        "AccessControl": ("role-based authorization", "privileged functions"),
+        "Arithmetic": ("checked arithmetic", "overflow"),
+        "ExternalCall": ("success result", "SafeERC20"),
+        "OracleRisk": ("TWAP", "freshness"),
+    }
+    for category, expected_terms in cases.items():
+        result = reasoner._fallback_reasoning({
+            "type": category,
+            "function": "withdraw",
+            "line_start": 10,
+            "line_end": 12,
+            "evidence": ["test evidence"],
+        })
+        assert "source lines 10-12" in result["summary"]
+        assert all(term.lower() in result["recommendation"].lower() for term in expected_terms)
 
 
 def test_live_contract_validator_runs_static_analysis_on_live_source():
@@ -253,6 +296,8 @@ def test_multi_agent_orchestrator_wires_agents():
     assert "findings" in result
     assert "reporter" in result["agents"]
     assert isinstance(result["agents"], list)
+    assert "llm_agreement" in result["workflow"]
+    assert not {"review_status", "analyst_review", "awaiting_analyst_review", "approval_status"}.intersection(result)
 
 
 def test_agentic_workflow_includes_graph_and_reasoning_agents():
@@ -274,6 +319,7 @@ def test_agentic_workflow_includes_graph_and_reasoning_agents():
     workflow = result["workflow"]
     assert "graph" in workflow
     assert "reentrancy" in workflow
+    assert workflow.index("validator") < workflow.index("llm_agreement") < workflow.index("reasoner")
     assert "reasoner" in workflow
     assert any("exploit_path" in finding for finding in result["findings"])
 
@@ -281,6 +327,81 @@ def test_agentic_workflow_includes_graph_and_reasoning_agents():
     assert "reasoning" in reentrancy_finding
     assert "summary" in reentrancy_finding["reasoning"]
     assert "recommendation" in reentrancy_finding["reasoning"]
+
+
+def test_llm_agreement_agent_keeps_only_two_of_three_independent_matches():
+    class FakeDetector:
+        def __init__(self):
+            self.runs = iter([
+                ([{"type": "Reentrancy", "line_start": 11, "line_end": 11}, {"type": "Arithmetic", "line_start": 20, "line_end": 20}], True),
+                ([{"type": "Reentrancy", "line_start": 13, "line_end": 13}], True),
+                ([{"type": "Reentrancy", "line_start": 12, "line_end": 12}], True),
+            ])
+
+        def detect_findings(self, source):
+            assert source == "contract source"
+            return next(self.runs)
+
+    first = Finding("Reentrancy", "High", 4.0, 0.9, function="withdraw", line_start=10, line_end=12)
+    second = Finding("Arithmetic", "Medium", 2.0, 0.8, function="deposit", line_start=20, line_end=20)
+    context = AgentContext(contract_source="contract source", findings=[first, second])
+
+    result = LLMAgreementAgent(reasoner=FakeDetector()).run(context)
+
+    assert result.findings == [first]
+    assert result.findings[0] is first
+    assert "llm_agreement" in result.workflow
+
+
+def test_llm_agreement_agent_fails_open_if_any_run_fails():
+    class IncompleteDetector:
+        def __init__(self):
+            self.calls = 0
+
+        def detect_findings(self, source):
+            self.calls += 1
+            return ([{"type": "AccessControl", "line_start": 4, "line_end": 4}], self.calls != 2)
+
+    finding = Finding("AccessControl", "High", 4.0, 0.9, function="setOwner", line_start=4, line_end=4)
+    context = AgentContext(contract_source="contract source", findings=[finding])
+
+    model = IncompleteDetector()
+    result = LLMAgreementAgent(reasoner=model).run(context)
+
+    assert result.findings == [finding]
+    assert model.calls == 3
+
+
+def test_llm_detector_reads_source_not_candidates_and_strips_comments(monkeypatch):
+    from agentic_vuln_detector.reasoning import LLMReasoner
+
+    class FakeResponse:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return json.dumps({"choices": [{"message": {"content": json.dumps({"findings": [
+                {"category": "Reentrancy", "function": "withdraw", "line_start": 8, "line_end": 9, "confidence": 0.9, "evidence": ["external call"]}
+            ]})}}]}).encode()
+
+    captured = {}
+
+    def fake_urlopen(req, **kwargs):
+        captured["payload"] = json.loads(req.data.decode())
+        return FakeResponse()
+
+    monkeypatch.setattr("agentic_vuln_detector.reasoning.request.urlopen", fake_urlopen)
+    reasoner = LLMReasoner(api_key="test-key", model="test-model", base_url="https://example.test")
+
+    findings, success = reasoner.detect_findings('contract X { // <yes> <report>\n function withdraw() public {} }')
+
+    assert success
+    assert len(findings) == 1 and findings[0].type == "Reentrancy"
+    assert "<yes>" not in captured["payload"]["messages"][1]["content"]
+    assert "candidates" not in captured["payload"]["messages"][1]["content"]
 
 
 def test_compact_single_line_contract_is_parsed():
@@ -388,10 +509,22 @@ def test_arithmetic_detection():
     '''
 
     result = scan_contract(contract)
+    assert not any(f["type"] == "Arithmetic" for f in result["findings"])
+
+
+def test_pre_08_arithmetic_detection():
+    contract = '''
+    pragma solidity ^0.7.6;
+    contract BadMath {
+        uint256 public total;
+        function add(uint256 value) public { total += value; }
+    }
+    '''
+    result = scan_contract(contract)
     assert any(f["type"] == "Arithmetic" for f in result["findings"])
 
 
-def test_checked_arithmetic_is_not_reported():
+def test_unchecked_arithmetic_is_reported():
     contract = '''
     pragma solidity ^0.8.0;
     contract SafeMathCase {
@@ -403,6 +536,31 @@ def test_checked_arithmetic_is_not_reported():
     '''
     result = scan_contract(contract)
     assert any(f["type"] == "Arithmetic" for f in result["findings"])
+
+
+def test_legacy_unchecked_arithmetic_is_reported():
+    contract = '''
+    pragma solidity >=0.7.0 <0.8.0;
+    contract LegacyMath {
+        uint256 total;
+        function add(uint256 value) public { total += value; }
+    }
+    '''
+    result = scan_contract(contract)
+    assert any(f["type"] == "Arithmetic" for f in result["findings"])
+
+
+def test_safemath_protected_mapping_assignment_is_not_reported():
+    contract = '''
+    pragma solidity ^0.7.6;
+    contract SafeMathCase {
+        using SafeMath for uint256;
+        mapping(address => uint256) balances;
+        function add(uint256 amount) public { balances[msg.sender] = balances[msg.sender].add(amount); }
+    }
+    '''
+    result = scan_contract(contract)
+    assert not any(f["type"] == "Arithmetic" for f in result["findings"])
 
 
 def test_view_arithmetic_is_not_reported():
@@ -434,6 +592,38 @@ def test_checked_external_call_is_not_reported():
     '''
     result = scan_contract(contract)
     assert not any(f["type"] == "ExternalCall" for f in result["findings"])
+
+
+def test_unchecked_low_level_call_variants_are_reported():
+    for expression in (
+        "to.send(amount);",
+        "to.call.value(amount)(\"\");",
+        "to.delegatecall(data);",
+        "to.callcode(data);",
+    ):
+        contract = f'''
+        pragma solidity ^0.4.24;
+        contract UncheckedCall {{
+            function execute(address to, uint amount, bytes data) public {{
+                {expression}
+            }}
+        }}
+        '''
+        result = scan_contract(contract)
+        assert any(f["type"] == "ExternalCall" for f in result["findings"]), expression
+
+
+def test_assigned_but_ignored_call_result_is_reported():
+    contract = '''
+    pragma solidity ^0.8.0;
+    contract UncheckedCall {
+        function execute(address payable to) public {
+            (bool success, ) = to.call{value: 1}("");
+        }
+    }
+    '''
+    result = scan_contract(contract)
+    assert any(f["type"] == "ExternalCall" for f in result["findings"])
 
 
 def test_report_is_json_serializable():
@@ -490,6 +680,32 @@ def test_role_modifier_guard_is_not_false_positive():
     '''
     result = scan_contract(contract)
     assert not any(f["type"] == "AccessControl" for f in result["findings"])
+
+
+def test_role_specific_minter_modifier_is_not_false_positive():
+    contract = '''
+    pragma solidity ^0.8.0;
+    contract MinterVault {
+        mapping(address => bool) minters;
+        modifier onlyMinter() { require(minters[msg.sender]); _; }
+        function mint(address account) public onlyMinter { balances[account] += 1; }
+        mapping(address => uint256) balances;
+    }
+    '''
+    result = scan_contract(contract)
+    assert not any(f["type"] == "AccessControl" for f in result["findings"])
+
+
+def test_same_name_function_is_not_constructor_on_modern_solidity():
+    contract = '''
+    pragma solidity ^0.8.0;
+    contract OwnerVault {
+        address owner;
+        function OwnerVault() public { owner = msg.sender; }
+    }
+    '''
+    result = scan_contract(contract)
+    assert any(f["type"] == "AccessControl" for f in result["findings"])
 
 
 def test_mapping_balance_arithmetic_is_reported():
@@ -671,3 +887,66 @@ def test_regular_timestamp_asset_transfer_is_not_time_manipulation():
     '''
     result = scan_contract(contract)
     assert not any(f["type"] == "OracleRisk" for f in result["findings"])
+
+
+def test_semantic_validation_rejects_withdrawal_arithmetic():
+    from agentic_vuln_detector.agent import validate_findings
+    from agentic_vuln_detector.detectors import _build_finding
+
+    source = '''
+    pragma solidity ^0.7.6;
+    contract T {
+        mapping(address => uint256) balances;
+        function withdraw(uint256 amount) public {
+            require(balances[msg.sender] >= amount);
+            balances[msg.sender] -= amount;
+        }
+    }
+    '''
+    finding = _build_finding(
+        "Arithmetic", "Medium", 3.0, 0.75, "withdraw",
+        6, 6, ["mapping state arithmetic is not protected"],
+    )
+    validated = validate_findings([finding], source)
+    assert validated == []
+
+
+def test_semantic_validation_rejects_checked_external_call():
+    from agentic_vuln_detector.agent import validate_findings
+    from agentic_vuln_detector.detectors import _build_finding
+
+    finding = _build_finding(
+        "ExternalCall", "Medium", 2.8, 0.70, "withdraw",
+        10, 15, ["asset-bearing external call does not visibly validate success"],
+    )
+    source = "contract T { function withdraw() public { (bool success,) = msg.sender.call{value: 1}(\"\"); require(success); } }"
+    validated = validate_findings([finding], source)
+    assert validated == []
+
+
+def test_semantic_validation_keeps_strong_reentrancy():
+    from agentic_vuln_detector.agent import validate_findings
+    from agentic_vuln_detector.detectors import _build_finding
+
+    finding = _build_finding(
+        "Reentrancy", "Critical", 4.8, 0.92, "withdraw",
+        10, 20, ["state update occurs after external call", "balances decreases after low-level call"],
+    )
+    validated = validate_findings([finding], "mapping(address => uint) balances; function withdraw() public { msg.sender.call{value: 1}(\"\"); balances[msg.sender] -= 1; }")
+    assert len(validated) == 1
+
+
+def test_validator_rejects_internal_only_unreachable_finding():
+    from agentic_vuln_detector.agent import validate_findings
+    from agentic_vuln_detector.detectors import _build_finding
+
+    finding = _build_finding("AccessControl", "High", 3.8, 0.9, "_setOwner", 1, 1, ["privileged role assignment is unrestricted"])
+    source = "pragma solidity ^0.8.0; contract T { function _setOwner() internal { owner = msg.sender; } }"
+    assert validate_findings([finding], source) == []
+
+
+def test_validator_recognizes_compact_external_entry_point():
+    from agentic_vuln_detector.agent import _reachable_functions
+
+    source = "pragma solidity ^0.8.0; contract T { function withdraw() public { } }"
+    assert "withdraw" in _reachable_functions(source)

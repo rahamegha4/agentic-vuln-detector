@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-25T15:20:43.315921+00:00",
+  "generated_at": "2026-12-20T16:17:25.109244+00:00",
   "iterations": [
     {
       "iteration": 1,
@@ -7,508 +7,233 @@
         {
           "contract": "WETH9",
           "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 3,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
-            "medium": 3,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 42.25,
-          "llm_reasoning_records": 3,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.021,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "USDC",
           "address": "0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 2.317,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "DAI",
           "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 2.393,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "Uniswap V2 Router",
           "address": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 4,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
-            "medium": 4,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 44.763,
-          "llm_reasoning_records": 4,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "Uniswap V3 Router",
           "address": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 9,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
-            "medium": 9,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 72.379,
-          "llm_reasoning_records": 9,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "1inch Router v5",
           "address": "0x1111111254EEB25477B68fb85Ed929f73A960582",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 11,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
-            "critical": 2,
-            "high": 1,
-            "medium": 8,
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 94.053,
-          "llm_reasoning_records": 11,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "Uniswap V2 Factory",
           "address": "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 4,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
-            "medium": 4,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 36.183,
-          "llm_reasoning_records": 4,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "Uniswap V2 Pair",
           "address": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 4,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
-            "medium": 4,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 34.557,
-          "llm_reasoning_records": 4,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "UNI",
           "address": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 2,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
-            "medium": 2,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 18.255,
-          "llm_reasoning_records": 2,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "AAVE",
           "address": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 4,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
-            "high": 1,
-            "medium": 3,
+            "high": 0,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 34.532,
-          "llm_reasoning_records": 4,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "LINK",
           "address": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 5.675,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "SHIB",
           "address": "0x95aD61b0a150d79219dCF64E1e6Cc01f0B64c4ce",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 2.18,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "MKR",
           "address": "0x9f8F72aA9304c8B593d555F12eF6589cC3A01A07",
-          "status": "no_code",
+          "status": "error",
           "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 0.753,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
           "agents": [],
           "workflow": []
@@ -516,57 +241,35 @@
         {
           "contract": "CRV",
           "address": "0xD533a949740bb3306d119CC777fa900ba034cd52",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 3.639,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "SUSHI",
           "address": "0x6B3595068778DD592e39A122f4f5a5cF09D4eE3F",
-          "status": "no_code",
+          "status": "error",
           "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 0.732,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
           "agents": [],
           "workflow": []
@@ -574,139 +277,71 @@
         {
           "contract": "stETH",
           "address": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 2.367,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "WBTC",
           "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 2,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
-            "high": 2,
+            "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 16.209,
-          "llm_reasoning_records": 2,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "Compound cDAI",
           "address": "0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 2.977,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "ENS",
           "address": "0xC18360217D8F7Ab5e7c516566761ea12Ce7F9D9d",
-          "status": "no_code",
+          "status": "error",
           "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 0.988,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
           "agents": [],
           "workflow": []
@@ -714,43 +349,380 @@
         {
           "contract": "Curve 3pool",
           "address": "0xbEbc44782C7db0a1A60Cb6fe97d0b483032FF1C7",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 2.682,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "WETH9",
+          "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.625,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "USDC",
+          "address": "0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.366,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "DAI",
+          "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.763,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Router",
+          "address": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.74,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V3 Router",
+          "address": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 4.429,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "1inch Router v5",
+          "address": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 7.952,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Factory",
+          "address": "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 4.621,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Pair",
+          "address": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.743,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "UNI",
+          "address": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 7.896,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "AAVE",
+          "address": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 4.423,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "LINK",
+          "address": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 4.422,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "SHIB",
+          "address": "0x95aD61b0a150d79219dCF64E1e6Cc01f0B64c4ce",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 7.088,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "MKR",
+          "address": "0x9f8F72aA9304c8B593d555F12eF6589cC3A01A07",
+          "status": "no_code",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.749,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "CRV",
+          "address": "0xD533a949740bb3306d119CC777fa900ba034cd52",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.782,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "SUSHI",
+          "address": "0x6B3595068778DD592e39A122f4f5a5cF09D4eE3F",
+          "status": "no_code",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 1.164,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "stETH",
+          "address": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 9.847,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "WBTC",
+          "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 3.417,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Compound cDAI",
+          "address": "0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 7.365,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "ENS",
+          "address": "0xC18360217D8F7Ab5e7c516566761ea12Ce7F9D9d",
+          "status": "no_code",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 1.433,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Curve 3pool",
+          "address": "0xbEbc44782C7db0a1A60Cb6fe97d0b483032FF1C7",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.524,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         }
       ]
     },
@@ -760,508 +732,233 @@
         {
           "contract": "WETH9",
           "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 3,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
-            "medium": 3,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 28.442,
-          "llm_reasoning_records": 3,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "USDC",
           "address": "0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 3.187,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "DAI",
           "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 3.219,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "Uniswap V2 Router",
           "address": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 4,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
-            "medium": 4,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 37.006,
-          "llm_reasoning_records": 4,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "Uniswap V3 Router",
           "address": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 9,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
-            "medium": 9,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 78.173,
-          "llm_reasoning_records": 9,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "1inch Router v5",
           "address": "0x1111111254EEB25477B68fb85Ed929f73A960582",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 11,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
-            "critical": 2,
-            "high": 1,
-            "medium": 8,
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 85.669,
-          "llm_reasoning_records": 11,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "Uniswap V2 Factory",
           "address": "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 4,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
-            "medium": 4,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 35.124,
-          "llm_reasoning_records": 4,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "Uniswap V2 Pair",
           "address": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 4,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
-            "medium": 4,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 36.762,
-          "llm_reasoning_records": 4,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "UNI",
           "address": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 2,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
-            "medium": 2,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 22.103,
-          "llm_reasoning_records": 2,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "AAVE",
           "address": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 4,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
-            "high": 1,
-            "medium": 3,
+            "high": 0,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 35.247,
-          "llm_reasoning_records": 4,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "LINK",
           "address": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 10.959,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "SHIB",
           "address": "0x95aD61b0a150d79219dCF64E1e6Cc01f0B64c4ce",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 3.371,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "MKR",
           "address": "0x9f8F72aA9304c8B593d555F12eF6589cC3A01A07",
-          "status": "no_code",
+          "status": "error",
           "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 0.752,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
           "agents": [],
           "workflow": []
@@ -1269,57 +966,35 @@
         {
           "contract": "CRV",
           "address": "0xD533a949740bb3306d119CC777fa900ba034cd52",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 3.373,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "SUSHI",
           "address": "0x6B3595068778DD592e39A122f4f5a5cF09D4eE3F",
-          "status": "no_code",
+          "status": "error",
           "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 0.868,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
           "agents": [],
           "workflow": []
@@ -1327,139 +1002,71 @@
         {
           "contract": "stETH",
           "address": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 2.158,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "WBTC",
           "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 2,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
-            "high": 2,
+            "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 15.208,
-          "llm_reasoning_records": 2,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.002,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "Compound cDAI",
           "address": "0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 4.473,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "ENS",
           "address": "0xC18360217D8F7Ab5e7c516566761ea12Ce7F9D9d",
-          "status": "no_code",
+          "status": "error",
           "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 0.728,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
           "agents": [],
           "workflow": []
@@ -1467,43 +1074,380 @@
         {
           "contract": "Curve 3pool",
           "address": "0xbEbc44782C7db0a1A60Cb6fe97d0b483032FF1C7",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 3.971,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "WETH9",
+          "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.419,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "USDC",
+          "address": "0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 7.75,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "DAI",
+          "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 8.146,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Router",
+          "address": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.534,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V3 Router",
+          "address": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 8.157,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "1inch Router v5",
+          "address": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 8.21,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Factory",
+          "address": "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.99,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Pair",
+          "address": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 4.681,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "UNI",
+          "address": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.723,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "AAVE",
+          "address": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.936,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "LINK",
+          "address": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 4.162,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "SHIB",
+          "address": "0x95aD61b0a150d79219dCF64E1e6Cc01f0B64c4ce",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.813,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "MKR",
+          "address": "0x9f8F72aA9304c8B593d555F12eF6589cC3A01A07",
+          "status": "no_code",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.881,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "CRV",
+          "address": "0xD533a949740bb3306d119CC777fa900ba034cd52",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.869,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "SUSHI",
+          "address": "0x6B3595068778DD592e39A122f4f5a5cF09D4eE3F",
+          "status": "no_code",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.98,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "stETH",
+          "address": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 9.087,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "WBTC",
+          "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.624,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Compound cDAI",
+          "address": "0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.785,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "ENS",
+          "address": "0xC18360217D8F7Ab5e7c516566761ea12Ce7F9D9d",
+          "status": "no_code",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 1.043,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Curve 3pool",
+          "address": "0xbEbc44782C7db0a1A60Cb6fe97d0b483032FF1C7",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.419,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         }
       ]
     },
@@ -1513,508 +1457,233 @@
         {
           "contract": "WETH9",
           "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 3,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
-            "medium": 3,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 29.075,
-          "llm_reasoning_records": 3,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "USDC",
           "address": "0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 3.007,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "DAI",
           "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 4.814,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "Uniswap V2 Router",
           "address": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 4,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
-            "medium": 4,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 34.456,
-          "llm_reasoning_records": 4,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "Uniswap V3 Router",
           "address": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 9,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
-            "medium": 9,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 76.522,
-          "llm_reasoning_records": 9,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "1inch Router v5",
           "address": "0x1111111254EEB25477B68fb85Ed929f73A960582",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 11,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
-            "critical": 2,
-            "high": 1,
-            "medium": 8,
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 91.959,
-          "llm_reasoning_records": 11,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "Uniswap V2 Factory",
           "address": "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 4,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
-            "medium": 4,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 33.412,
-          "llm_reasoning_records": 4,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "Uniswap V2 Pair",
           "address": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 4,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
-            "medium": 4,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 34.073,
-          "llm_reasoning_records": 4,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "UNI",
           "address": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 2,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
-            "medium": 2,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 19.917,
-          "llm_reasoning_records": 2,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "AAVE",
           "address": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 4,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
-            "high": 1,
-            "medium": 3,
+            "high": 0,
+            "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 32.478,
-          "llm_reasoning_records": 4,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "LINK",
           "address": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 2.184,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "SHIB",
           "address": "0x95aD61b0a150d79219dCF64E1e6Cc01f0B64c4ce",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 2.496,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "MKR",
           "address": "0x9f8F72aA9304c8B593d555F12eF6589cC3A01A07",
-          "status": "no_code",
+          "status": "error",
           "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 0.876,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
           "agents": [],
           "workflow": []
@@ -2022,57 +1691,35 @@
         {
           "contract": "CRV",
           "address": "0xD533a949740bb3306d119CC777fa900ba034cd52",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 3.186,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "SUSHI",
           "address": "0x6B3595068778DD592e39A122f4f5a5cF09D4eE3F",
-          "status": "no_code",
+          "status": "error",
           "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 0.715,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
           "agents": [],
           "workflow": []
@@ -2080,139 +1727,71 @@
         {
           "contract": "stETH",
           "address": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 2.456,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "WBTC",
           "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
-          "status": "ok",
-          "source_status": "verified",
-          "finding_count": 2,
+          "status": "error",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
-            "high": 2,
+            "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 17.882,
-          "llm_reasoning_records": 2,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "elapsed_seconds": 0.001,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "Compound cDAI",
           "address": "0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 5.062,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
         },
         {
           "contract": "ENS",
           "address": "0xC18360217D8F7Ab5e7c516566761ea12Ce7F9D9d",
-          "status": "no_code",
+          "status": "error",
           "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 0.869,
+          "elapsed_seconds": 0.002,
           "llm_reasoning_records": 0,
           "agents": [],
           "workflow": []
@@ -2220,43 +1799,380 @@
         {
           "contract": "Curve 3pool",
           "address": "0xbEbc44782C7db0a1A60Cb6fe97d0b483032FF1C7",
-          "status": "ok",
-          "source_status": "verified",
+          "status": "error",
+          "source_status": null,
           "finding_count": 0,
+          "findings": [],
           "severity": {
             "critical": 0,
             "high": 0,
             "medium": 0,
             "low": 0
           },
-          "elapsed_seconds": 3.172,
+          "elapsed_seconds": 0.001,
           "llm_reasoning_records": 0,
-          "agents": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ],
-          "workflow": [
-            "planner",
-            "parser",
-            "graph",
-            "detector",
-            "reentrancy",
-            "access_control",
-            "arithmetic",
-            "oracle",
-            "validator",
-            "reasoner",
-            "reporter"
-          ]
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "WETH9",
+          "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 4.4,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "USDC",
+          "address": "0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 7.708,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "DAI",
+          "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.336,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Router",
+          "address": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.808,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V3 Router",
+          "address": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.106,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "1inch Router v5",
+          "address": "0x1111111254EEB25477B68fb85Ed929f73A960582",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.02,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Factory",
+          "address": "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.032,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Uniswap V2 Pair",
+          "address": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 9.493,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "UNI",
+          "address": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 8.465,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "AAVE",
+          "address": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 4.518,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "LINK",
+          "address": "0x514910771AF9Ca656af840dff83E8264EcF986CA",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.054,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "SHIB",
+          "address": "0x95aD61b0a150d79219dCF64E1e6Cc01f0B64c4ce",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 6.196,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "MKR",
+          "address": "0x9f8F72aA9304c8B593d555F12eF6589cC3A01A07",
+          "status": "no_code",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 0.837,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "CRV",
+          "address": "0xD533a949740bb3306d119CC777fa900ba034cd52",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 7.034,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "SUSHI",
+          "address": "0x6B3595068778DD592e39A122f4f5a5cF09D4eE3F",
+          "status": "no_code",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 1.172,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "stETH",
+          "address": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 7.787,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "WBTC",
+          "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 8.784,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Compound cDAI",
+          "address": "0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.834,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "ENS",
+          "address": "0xC18360217D8F7Ab5e7c516566761ea12Ce7F9D9d",
+          "status": "no_code",
+          "source_status": null,
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 1.029,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
+        },
+        {
+          "contract": "Curve 3pool",
+          "address": "0xbEbc44782C7db0a1A60Cb6fe97d0b483032FF1C7",
+          "status": "bytecode_only",
+          "source_status": "not_verified",
+          "finding_count": 0,
+          "findings": [],
+          "severity": {
+            "critical": 0,
+            "high": 0,
+            "medium": 0,
+            "low": 0
+          },
+          "elapsed_seconds": 5.577,
+          "llm_reasoning_records": 0,
+          "agents": [],
+          "workflow": []
         }
       ]
     }
@@ -2266,13 +2182,17 @@
       "contract": "WETH9",
       "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
       "iterations": [
-        3,
-        3,
-        3
+        0,
+        0,
+        0
       ],
-      "mean_findings": 3.0,
+      "mean_findings": 0.0,
       "std_findings": 0.0,
-      "status_consistency": true
+      "status_consistency": true,
+      "finding_repeatability_jaccard": 1.0,
+      "stable_finding_count": 0,
+      "union_finding_count": 0,
+      "finding_frequency": []
     },
     {
       "contract": "USDC",
@@ -2284,7 +2204,11 @@
       ],
       "mean_findings": 0.0,
       "std_findings": 0.0,
-      "status_consistency": true
+      "status_consistency": true,
+      "finding_repeatability_jaccard": 1.0,
+      "stable_finding_count": 0,
+      "union_finding_count": 0,
+      "finding_frequency": []
     },
     {
       "contract": "DAI",
@@ -2296,91 +2220,123 @@
       ],
       "mean_findings": 0.0,
       "std_findings": 0.0,
-      "status_consistency": true
+      "status_consistency": true,
+      "finding_repeatability_jaccard": 1.0,
+      "stable_finding_count": 0,
+      "union_finding_count": 0,
+      "finding_frequency": []
     },
     {
       "contract": "Uniswap V2 Router",
       "address": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
       "iterations": [
-        4,
-        4,
-        4
+        0,
+        0,
+        0
       ],
-      "mean_findings": 4.0,
+      "mean_findings": 0.0,
       "std_findings": 0.0,
-      "status_consistency": true
+      "status_consistency": true,
+      "finding_repeatability_jaccard": 1.0,
+      "stable_finding_count": 0,
+      "union_finding_count": 0,
+      "finding_frequency": []
     },
     {
       "contract": "Uniswap V3 Router",
       "address": "0xE592427A0AEce92De3Edee1F18E0157C05861564",
       "iterations": [
-        9,
-        9,
-        9
+        0,
+        0,
+        0
       ],
-      "mean_findings": 9.0,
+      "mean_findings": 0.0,
       "std_findings": 0.0,
-      "status_consistency": true
+      "status_consistency": true,
+      "finding_repeatability_jaccard": 1.0,
+      "stable_finding_count": 0,
+      "union_finding_count": 0,
+      "finding_frequency": []
     },
     {
       "contract": "1inch Router v5",
       "address": "0x1111111254EEB25477B68fb85Ed929f73A960582",
       "iterations": [
-        11,
-        11,
-        11
+        0,
+        0,
+        0
       ],
-      "mean_findings": 11.0,
+      "mean_findings": 0.0,
       "std_findings": 0.0,
-      "status_consistency": true
+      "status_consistency": true,
+      "finding_repeatability_jaccard": 1.0,
+      "stable_finding_count": 0,
+      "union_finding_count": 0,
+      "finding_frequency": []
     },
     {
       "contract": "Uniswap V2 Factory",
       "address": "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f",
       "iterations": [
-        4,
-        4,
-        4
+        0,
+        0,
+        0
       ],
-      "mean_findings": 4.0,
+      "mean_findings": 0.0,
       "std_findings": 0.0,
-      "status_consistency": true
+      "status_consistency": true,
+      "finding_repeatability_jaccard": 1.0,
+      "stable_finding_count": 0,
+      "union_finding_count": 0,
+      "finding_frequency": []
     },
     {
       "contract": "Uniswap V2 Pair",
       "address": "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc",
       "iterations": [
-        4,
-        4,
-        4
+        0,
+        0,
+        0
       ],
-      "mean_findings": 4.0,
+      "mean_findings": 0.0,
       "std_findings": 0.0,
-      "status_consistency": true
+      "status_consistency": true,
+      "finding_repeatability_jaccard": 1.0,
+      "stable_finding_count": 0,
+      "union_finding_count": 0,
+      "finding_frequency": []
     },
     {
       "contract": "UNI",
       "address": "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984",
       "iterations": [
-        2,
-        2,
-        2
+        0,
+        0,
+        0
       ],
-      "mean_findings": 2.0,
+      "mean_findings": 0.0,
       "std_findings": 0.0,
-      "status_consistency": true
+      "status_consistency": true,
+      "finding_repeatability_jaccard": 1.0,
+      "stable_finding_count": 0,
+      "union_finding_count": 0,
+      "finding_frequency": []
     },
     {
       "contract": "AAVE",
       "address": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9",
       "iterations": [
-        4,
-        4,
-        4
+        0,
+        0,
+        0
       ],
-      "mean_findings": 4.0,
+      "mean_findings": 0.0,
       "std_findings": 0.0,
-      "status_consistency": true
+      "status_consistency": true,
+      "finding_repeatability_jaccard": 1.0,
+      "stable_finding_count": 0,
+      "union_finding_count": 0,
+      "finding_frequency": []
     },
     {
       "contract": "LINK",
@@ -2392,7 +2348,11 @@
       ],
       "mean_findings": 0.0,
       "std_findings": 0.0,
-      "status_consistency": true
+      "status_consistency": true,
+      "finding_repeatability_jaccard": 1.0,
+      "stable_finding_count": 0,
+      "union_finding_count": 0,
+      "finding_frequency": []
     },
     {
       "contract": "SHIB",
@@ -2404,7 +2364,11 @@
       ],
       "mean_findings": 0.0,
       "std_findings": 0.0,
-      "status_consistency": true
+      "status_consistency": true,
+      "finding_repeatability_jaccard": 1.0,
+      "stable_finding_count": 0,
+      "union_finding_count": 0,
+      "finding_frequency": []
     },
     {
       "contract": "MKR",
@@ -2416,7 +2380,11 @@
       ],
       "mean_findings": 0.0,
       "std_findings": 0.0,
-      "status_consistency": true
+      "status_consistency": true,
+      "finding_repeatability_jaccard": 1.0,
+      "stable_finding_count": 0,
+      "union_finding_count": 0,
+      "finding_frequency": []
     },
     {
       "contract": "CRV",
@@ -2428,7 +2396,11 @@
       ],
       "mean_findings": 0.0,
       "std_findings": 0.0,
-      "status_consistency": true
+      "status_consistency": true,
+      "finding_repeatability_jaccard": 1.0,
+      "stable_finding_count": 0,
+      "union_finding_count": 0,
+      "finding_frequency": []
     },
     {
       "contract": "SUSHI",
@@ -2440,7 +2412,11 @@
       ],
       "mean_findings": 0.0,
       "std_findings": 0.0,
-      "status_consistency": true
+      "status_consistency": true,
+      "finding_repeatability_jaccard": 1.0,
+      "stable_finding_count": 0,
+      "union_finding_count": 0,
+      "finding_frequency": []
     },
     {
       "contract": "stETH",
@@ -2452,19 +2428,27 @@
       ],
       "mean_findings": 0.0,
       "std_findings": 0.0,
-      "status_consistency": true
+      "status_consistency": true,
+      "finding_repeatability_jaccard": 1.0,
+      "stable_finding_count": 0,
+      "union_finding_count": 0,
+      "finding_frequency": []
     },
     {
       "contract": "WBTC",
       "address": "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599",
       "iterations": [
-        2,
-        2,
-        2
+        0,
+        0,
+        0
       ],
-      "mean_findings": 2.0,
+      "mean_findings": 0.0,
       "std_findings": 0.0,
-      "status_consistency": true
+      "status_consistency": true,
+      "finding_repeatability_jaccard": 1.0,
+      "stable_finding_count": 0,
+      "union_finding_count": 0,
+      "finding_frequency": []
     },
     {
       "contract": "Compound cDAI",
@@ -2476,7 +2460,11 @@
       ],
       "mean_findings": 0.0,
       "std_findings": 0.0,
-      "status_consistency": true
+      "status_consistency": true,
+      "finding_repeatability_jaccard": 1.0,
+      "stable_finding_count": 0,
+      "union_finding_count": 0,
+      "finding_frequency": []
     },
     {
       "contract": "ENS",
@@ -2488,7 +2476,11 @@
       ],
       "mean_findings": 0.0,
       "std_findings": 0.0,
-      "status_consistency": true
+      "status_consistency": true,
+      "finding_repeatability_jaccard": 1.0,
+      "stable_finding_count": 0,
+      "union_finding_count": 0,
+      "finding_frequency": []
     },
     {
       "contract": "Curve 3pool",
@@ -2500,26 +2492,12 @@
       ],
       "mean_findings": 0.0,
       "std_findings": 0.0,
-      "status_consistency": true
+      "status_consistency": true,
+      "finding_repeatability_jaccard": 1.0,
+      "stable_finding_count": 0,
+      "union_finding_count": 0,
+      "finding_frequency": []
     }
   ],
-  "source_map": {
-    "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2": "/Users/ashishraha/AI Detector/repeated_benchmark/sources/0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2.sol",
-    "0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": "/Users/ashishraha/AI Detector/repeated_benchmark/sources/0xA0b86991c6218b36c1d19d4a2e9eb0ce3606eb48.sol",
-    "0x6B175474E89094C44Da98b954EedeAC495271d0F": "/Users/ashishraha/AI Detector/repeated_benchmark/sources/0x6B175474E89094C44Da98b954EedeAC495271d0F.sol",
-    "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D": "/Users/ashishraha/AI Detector/repeated_benchmark/sources/0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D.sol",
-    "0xE592427A0AEce92De3Edee1F18E0157C05861564": "/Users/ashishraha/AI Detector/repeated_benchmark/sources/0xE592427A0AEce92De3Edee1F18E0157C05861564.sol",
-    "0x1111111254EEB25477B68fb85Ed929f73A960582": "/Users/ashishraha/AI Detector/repeated_benchmark/sources/0x1111111254EEB25477B68fb85Ed929f73A960582.sol",
-    "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f": "/Users/ashishraha/AI Detector/repeated_benchmark/sources/0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f.sol",
-    "0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc": "/Users/ashishraha/AI Detector/repeated_benchmark/sources/0xB4e16d0168e52d35CaCD2c6185b44281Ec28C9Dc.sol",
-    "0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984": "/Users/ashishraha/AI Detector/repeated_benchmark/sources/0x1f9840a85d5aF5bf1D1762F925BDADdC4201F984.sol",
-    "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9": "/Users/ashishraha/AI Detector/repeated_benchmark/sources/0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9.sol",
-    "0x514910771AF9Ca656af840dff83E8264EcF986CA": "/Users/ashishraha/AI Detector/repeated_benchmark/sources/0x514910771AF9Ca656af840dff83E8264EcF986CA.sol",
-    "0x95aD61b0a150d79219dCF64E1e6Cc01f0B64c4ce": "/Users/ashishraha/AI Detector/repeated_benchmark/sources/0x95aD61b0a150d79219dCF64E1e6Cc01f0B64c4ce.sol",
-    "0xD533a949740bb3306d119CC777fa900ba034cd52": "/Users/ashishraha/AI Detector/repeated_benchmark/sources/0xD533a949740bb3306d119CC777fa900ba034cd52.sol",
-    "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84": "/Users/ashishraha/AI Detector/repeated_benchmark/sources/0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84.sol",
-    "0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599": "/Users/ashishraha/AI Detector/repeated_benchmark/sources/0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599.sol",
-    "0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643": "/Users/ashishraha/AI Detector/repeated_benchmark/sources/0x5d3a536E4D6DbD6114cc1Ead35777bAB948E3643.sol",
-    "0xbEbc44782C7db0a1A60Cb6fe97d0b483032FF1C7": "/Users/ashishraha/AI Detector/repeated_benchmark/sources/0xbEbc44782C7db0a1A60Cb6fe97d0b483032FF1C7.sol"
-  }
+  "source_map": {}
 }

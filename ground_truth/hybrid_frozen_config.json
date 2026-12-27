@@ -1,0 +1,43 @@
+{
+  "status": "frozen_development_only",
+  "selected_option": "agreement",
+  "selection_basis": "Among the evaluated development-only union and frozen 2-of-3 majority-agreement policies, majority agreement gave F1 0.5767 versus union F1 0.5615. Held-out data was not used for selection. Only 8 of 76 EviGate false positives were also flagged in at least 2 of 3 LLM runs, so a filter over EviGate candidates was not selected.",
+  "dataset": "SmartBugs development split",
+  "development_contracts": 73,
+  "development_annotations": 97,
+  "development_overlap_majority_llm": {
+    "both_found": 44,
+    "saint_only": 17,
+    "llm_only": 23,
+    "neither": 13,
+    "saint_false_positives_also_flagged_by_llm_in_at_least_2_of_3_runs": 8,
+    "saint_false_positives_total": 76
+  },
+  "matching": {
+    "category": "normalized vulnerability category must match",
+    "source_lines": "finding line ranges must overlap or be within 1 line",
+    "assignment": "one-to-one greedy matching; prioritize smallest line gap, then largest line overlap"
+  },
+  "llm_policy": {
+    "independent_source_scans": 3,
+    "quorum": "2 of 3 successful runs",
+    "candidate_visibility": "LLM receives the comment-stripped Solidity source only; it is not shown EviGate/framework candidate findings or file paths.",
+    "agreement": "An EviGate/framework finding is supported by an LLM run only when normalized category matches and source-line intervals overlap or have a gap of at most 1 line; assignment is one-to-one within each run.",
+    "output_constraint": "Retain a subset of deterministic EviGate/framework findings only. LLM findings never become report findings.",
+    "fail_open": "If any of the three contract-level calls fails or returns malformed output, retain all deterministic findings for that contract."
+  },
+  "rule": "For each contract, retain an EviGate/framework finding only when it is matched by at least 2 of the 3 independent LLM source scans under the matching rule. Keep the original EviGate finding representation. The LLM cannot add, rewrite, or suggest report findings. If any one of the three contract-level calls fails, fail open for that contract and retain all EviGate findings. No LLM judge or threshold tuning.",
+  "development_comparison": {
+    "evigate_f1": 0.5214,
+    "llm_clean_f1_mean": 0.6187,
+    "union_f1_by_run": [0.5503, 0.5704, 0.5638],
+    "union_f1_mean": 0.5615,
+    "agreement_majority": {"tp": 47, "fp": 19, "fn": 50, "precision": 0.7121, "recall": 0.4845, "f1": 0.5767, "predicted_alerts": 66}
+  },
+  "heldout_plan": "User-requested second predeclared held-out evaluation: run clean LLM-only 3 times on the 48 held-out contracts and derive the frozen agreement hybrid from those same outputs. Do not tune or alter the rule after held-out labels are observed; disclose that this is a second predeclared run because an earlier held-out evaluation marker already exists.",
+  "notes": [
+    "The development overlap analysis and frozen hybrid use the clean LLM-only artifact and majority support in at least 2 of 3 runs.",
+    "The prior agreement_f1_by_run values used independent single-run agreement and did not implement the frozen majority rule; they are superseded and must not be reported for this policy.",
+    "The separate identifier-renaming sensitivity run is ongoing and is not used to select this hybrid."
+  ]
+}

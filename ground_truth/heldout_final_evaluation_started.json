@@ -1,0 +1,26 @@
+{
+  "status": "incomplete",
+  "started_at": "2026-12-20T15:01:41.465851+00:00",
+  "finished_at": "2026-12-20T15:35:00+00:00",
+  "holdout_accessed": true,
+  "reruns_allowed": false,
+  "failure_reason": "The first held-out framework evaluation completed, then the combined Slither/Mythril command was interrupted during Mythril (16 of 48 contracts started). No held-out tool summary was written. Do not rerun or tune on the holdout.",
+  "llm_requested": false,
+  "llm_skipped_reason": "OPENAI_API_KEY was unavailable; the LLM-only held-out baseline was not run.",
+  "commands": [
+    [
+      "/Users/ashishraha/AI Detector/.venv/bin/python",
+      "/Users/ashishraha/AI Detector/ground_truth/evaluate_framework_ground_truth.py",
+      "--split",
+      "heldout",
+      "--final-evaluation"
+    ],
+    [
+      "/Users/ashishraha/AI Detector/.venv/bin/python",
+      "/Users/ashishraha/AI Detector/ground_truth/evaluate_smartbugs_tools.py",
+      "--split",
+      "heldout",
+      "--final-evaluation"
+    ]
+  ]
+}

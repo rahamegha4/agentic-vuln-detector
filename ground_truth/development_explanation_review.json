@@ -1,0 +1,1104 @@
+{
+  "dataset": "locked SmartBugs development split",
+  "sample_size": 40,
+  "sampling_seed": 20261220,
+  "rating_scale": [
+    "correct",
+    "partly_correct",
+    "wrong"
+  ],
+  "note": "Blind the explanation source/order for raters. Reviewers assess factual correctness against the provided code and finding evidence.",
+  "llm_model": null,
+  "cases": [
+    {
+      "case_id": "E001",
+      "contract": "spank_chain_payment.sol",
+      "source_path": "smartbugs_subset/reentrancy/spank_chain_payment.sol",
+      "category": "Arithmetic",
+      "function": "hexstrToBytes",
+      "line_start": 98,
+      "line_end": 113,
+      "evidence": [
+        "public state arithmetic is not protected by a recognized safe pattern"
+      ],
+      "source_snippet": "     }\n\n     // @dev Converts an hexstring to bytes\n     function hexstrToBytes(string _hexstr) public pure returns (bytes) {\n         uint len = bytes(_hexstr).length;\n         require(len % 2 == 0);\n\n         bytes memory bstr = bytes(new string(len / 2));\n         uint k = 0;\n         string memory s;\n         string memory r;\n         for (uint i = 0; i < len; i += 2) {\n             s = substring(_hexstr, i, i + 1);\n             r = substring(_hexstr, i + 1, i + 2);\n             uint p = parseInt16Char(s) * 16 + parseInt16Char(r);\n             bstr[k++] = uintToBytes32(p)[31];\n         }\n         return bstr;\n     }\n\n     // @dev Parses a hexchar, like 'a', and returns its hex value, in this case 10\n     function parseInt16Char(string _char) public pure returns (uint) {",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "Arithmetic is present in function hexstrToBytes and the code evidence matches a security pattern. The patterns public state arithmetic is not protected by a recognized safe pattern indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E002",
+      "contract": "0xbebbfe5b549f5db6e6c78ca97cac19d1fb03082c.sol",
+      "source_path": "smartbugs_subset/unchecked_low_level_calls/0xbebbfe5b549f5db6e6c78ca97cac19d1fb03082c.sol",
+      "category": "ExternalCall",
+      "function": "proxy",
+      "line_start": 12,
+      "line_end": 15,
+      "evidence": [
+        "asset-bearing external call does not visibly validate success"
+      ],
+      "source_snippet": "contract Proxy  {\n    modifier onlyOwner { if (msg.sender == Owner) _; } address Owner = msg.sender;\n    function transferOwner(address _owner) public onlyOwner { Owner = _owner; } \n    function proxy(address target, bytes data) public payable {\n        // <yes> <report> UNCHECKED_LL_CALLS\n        target.call.value(msg.value)(data);\n    }\n}\n\ncontract VaultProxy is Proxy {",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "ExternalCall is present in function proxy and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E003",
+      "contract": "0x78c2a1e91b52bca4130b6ed9edd9fbcfd4671c37.sol",
+      "source_path": "smartbugs_subset/unchecked_low_level_calls/0x78c2a1e91b52bca4130b6ed9edd9fbcfd4671c37.sol",
+      "category": "ExternalCall",
+      "function": "Command",
+      "line_start": 39,
+      "line_end": 46,
+      "evidence": [
+        "asset-bearing external call does not visibly validate success"
+      ],
+      "source_snippet": "        Owner.transfer(this.balance);\n    }\n    \n    function Command(address adr,bytes data)\n    payable\n    public\n    {\n        require(msg.sender == Owner);\n        // <yes> <report> UNCHECKED_LL_CALLS\n        adr.call.value(msg.value)(data);\n    }\n}",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "ExternalCall is present in function Command and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E004",
+      "contract": "0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol",
+      "source_path": "smartbugs_subset/reentrancy/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol",
+      "category": "ExternalCall",
+      "function": "WithdrawToHolder",
+      "line_start": 86,
+      "line_end": 99,
+      "evidence": [
+        "asset-bearing external call does not visibly validate success"
+      ],
+      "source_snippet": "        }\n    }\n   \n    function WithdrawToHolder(address _addr, uint _wei) \n    public\n    onlyOwner\n    payable\n    {\n        if(Holders[_addr]>0)\n        {\n            // <yes> <report> REENTRANCY\n            if(_addr.call.value(_wei)())\n            {\n                Holders[_addr]-=_wei;\n            }\n        }\n    }\n}",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "ExternalCall is present in function WithdrawToHolder and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E005",
+      "contract": "arbitrary_location_write_simple.sol",
+      "source_path": "smartbugs_subset/access_control/arbitrary_location_write_simple.sol",
+      "category": "AccessControl",
+      "function": "PopBonusCode",
+      "line_start": 25,
+      "line_end": 29,
+      "evidence": [
+        "public function permits an unguarded indexed state write or array-length decrement"
+      ],
+      "source_snippet": "         bonusCodes.push(c);\n     }\n\n     function PopBonusCode() public {\n         // <yes> <report> ACCESS_CONTROL\n         require(0 <= bonusCodes.length); // this condition is always true since array lengths are unsigned\n         bonusCodes.length--; // an underflow can be caused here\n     }\n\n     function UpdateBonusCodeAt(uint idx, uint c) public {\n         require(idx < bonusCodes.length);",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "AccessControl is present in function PopBonusCode and the code evidence matches a security pattern. The patterns public function permits an unguarded indexed state write or array-length decrement indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E006",
+      "contract": "0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8.sol",
+      "source_path": "smartbugs_subset/reentrancy/0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8.sol",
+      "category": "Arithmetic",
+      "function": "Deposit",
+      "line_start": 39,
+      "line_end": 45,
+      "evidence": [
+        "mapping state arithmetic is not protected by a recognized safe pattern"
+      ],
+      "source_snippet": "        intitalized = true;\n    }\n    \n    function Deposit()\n    public\n    payable\n    {\n        balances[msg.sender]+= msg.value;\n        Log.AddMessage(msg.sender,msg.value,\"Put\");\n    }\n    \n    function Collect(uint _am)\n    public",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "Arithmetic is present in function Deposit and the code evidence matches a security pattern. The patterns mapping state arithmetic is not protected by a recognized safe pattern indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E007",
+      "contract": "reentrancy_cross_function.sol",
+      "source_path": "smartbugs_subset/reentrancy/reentrancy_cross_function.sol",
+      "category": "Reentrancy",
+      "function": "withdrawBalance",
+      "line_start": 21,
+      "line_end": 27,
+      "evidence": [
+        "low-level call with value transfer",
+        "state update occurs after external call"
+      ],
+      "source_snippet": "        }\n    }\n\n    function withdrawBalance() public {\n        uint amountToWithdraw = userBalances[msg.sender];\n        // <yes> <report> REENTRANCY\n        (bool success, ) = msg.sender.call.value(amountToWithdraw)(\"\"); // At this point, the caller's code is executed, and can call transfer()\n        require(success);\n        userBalances[msg.sender] = 0;\n    }\n}",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "Reentrancy is present in function withdrawBalance and the code evidence matches a security pattern. The patterns low-level call with value transfer, state update occurs after external call indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E008",
+      "contract": "overflow_single_tx.sol",
+      "source_path": "smartbugs_subset/arithmetic/overflow_single_tx.sol",
+      "category": "Arithmetic",
+      "function": "underflowlocalonly",
+      "line_start": 46,
+      "line_end": 49,
+      "evidence": [
+        "public state arithmetic is not protected by a recognized safe pattern"
+      ],
+      "source_snippet": "    }\n\n    // Underflow, no effect on state.\n    function underflowlocalonly(uint256 input) public {\n        // <yes> <report> ARITHMETIC\n       \tuint res = count - input;\n    }\n\n}",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "Arithmetic is present in function underflowlocalonly and the code evidence matches a security pattern. The patterns public state arithmetic is not protected by a recognized safe pattern indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E009",
+      "contract": "0x96edbe868531bd23a6c05e9d0c424ea64fb1b78b.sol",
+      "source_path": "smartbugs_subset/reentrancy/0x96edbe868531bd23a6c05e9d0c424ea64fb1b78b.sol",
+      "category": "ExternalCall",
+      "function": "Collect",
+      "line_start": 55,
+      "line_end": 69,
+      "evidence": [
+        "asset-bearing external call does not visibly validate success"
+      ],
+      "source_snippet": "        Log.AddMessage(msg.sender,msg.value,\"Put\");\n    }\n    \n    function Collect(uint _am)\n    public\n    payable\n    {\n        var acc = Acc[msg.sender];\n        if( acc.balance>=MinSum && acc.balance>=_am && now>acc.unlockTime)\n        {\n            // <yes> <report> REENTRANCY\n            if(msg.sender.call.value(_am)())\n            {\n                acc.balance-=_am;\n                Log.AddMessage(msg.sender,_am,\"Collect\");\n            }\n        }\n    }\n    \n    function() \n    public ",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "ExternalCall is present in function Collect and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E010",
+      "contract": "0x52d2e0f9b01101a59b38a3d05c80b7618aeed984.sol",
+      "source_path": "smartbugs_subset/unchecked_low_level_calls/0x52d2e0f9b01101a59b38a3d05c80b7618aeed984.sol",
+      "category": "ExternalCall",
+      "function": "getTokens",
+      "line_start": 24,
+      "line_end": 29,
+      "evidence": [
+        "asset-bearing external call does not visibly validate success"
+      ],
+      "source_snippet": "    function withdrawEther() public {\n        owner.transfer(this.balance);\n    }\n    function getTokens(uint num, address addr) public {\n        for(uint i = 0; i < num; i++){\n            // <yes> <report> UNCHECKED_LL_CALLS\n            addr.call.value(0 wei)();\n        }\n    }\n}",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "ExternalCall is present in function getTokens and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E011",
+      "contract": "0x9d06cbafa865037a01d322d3f4222fa3e04e5488.sol",
+      "source_path": "smartbugs_subset/unchecked_low_level_calls/0x9d06cbafa865037a01d322d3f4222fa3e04e5488.sol",
+      "category": "ExternalCall",
+      "function": "tokens_buy",
+      "line_start": 39,
+      "line_end": 57,
+      "evidence": [
+        "asset-bearing external call does not visibly validate success"
+      ],
+      "source_snippet": "\t/**\n\t* Buy tokens\n\t*/\n    function tokens_buy() payable returns (bool) {         \n        \n        require(active > 0);\n        require(msg.value >= token_price);        \n\n        uint tokens_buy = msg.value*10**18/token_price;\n\n        require(tokens_buy > 0);\n\n        if(!c.call(bytes4(sha3(\"transferFrom(address,address,uint256)\")),owner, msg.sender,tokens_buy)){\n        \treturn false;\n        }\n\n        uint sum2 = msg.value * 3 / 10;           \n        // <yes> <report> UNCHECKED_LL_CALLS\n        owner2.send(sum2);\n\n        return true;\n      }     \n\n      //Withdraw money from contract balance to owner\n      function withdraw(uint256 _amount) onlyOwner returns (bool result) {",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "ExternalCall is present in function tokens_buy and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E012",
+      "contract": "0x7b368c4e805c3870b6c49a3f1f49f69af8662cf3.sol",
+      "source_path": "smartbugs_subset/reentrancy/0x7b368c4e805c3870b6c49a3f1f49f69af8662cf3.sol",
+      "category": "ExternalCall",
+      "function": "Collect",
+      "line_start": 21,
+      "line_end": 35,
+      "evidence": [
+        "asset-bearing external call does not visibly validate success"
+      ],
+      "source_snippet": "        LogFile.AddMessage(msg.sender,msg.value,\"Put\");\n    }\n\n    function Collect(uint _am)\n    public\n    payable\n    {\n        var acc = Acc[msg.sender];\n        if( acc.balance>=MinSum && acc.balance>=_am && now>acc.unlockTime)\n        {\n            // <yes> <report> REENTRANCY\n            if(msg.sender.call.value(_am)())\n            {\n                acc.balance-=_am;\n                LogFile.AddMessage(msg.sender,_am,\"Collect\");\n            }\n        }\n    }\n\n    function() \n    public ",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "ExternalCall is present in function Collect and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E013",
+      "contract": "king_of_the_ether_throne.sol",
+      "source_path": "smartbugs_subset/unchecked_low_level_calls/king_of_the_ether_throne.sol",
+      "category": "ExternalCall",
+      "function": "claimThrone",
+      "line_start": 103,
+      "line_end": 169,
+      "evidence": [
+        "asset-bearing external call does not visibly validate success"
+      ],
+      "source_snippet": "    }\n\n    // Claim the throne for the given name by paying the currentClaimFee.\n    function claimThrone(string name) {\n\n        uint valuePaid = msg.value;\n\n        // If they paid too little, reject claim and refund their money.\n        if (valuePaid < currentClaimPrice) {\n            // <yes> <report> UNCHECKED_LL_CALLS\n            msg.sender.send(valuePaid);\n            return;\n        }\n\n        // If they paid too much, continue with claim but refund the excess.\n        if (valuePaid > currentClaimPrice) {\n            uint excessPaid = valuePaid - currentClaimPrice;\n            // <yes> <report> UNCHECKED_LL_CALLS\n            msg.sender.send(excessPaid);\n            valuePaid = valuePaid - excessPaid;\n        }\n\n        // The claim price payment goes to the current monarch as compensation\n        // (with a commission held back for the wizard). We let the wizard's\n        // payments accumulate to avoid wasting gas sending small fees.\n\n        uint wizardCommission = (valuePaid * wizardCommissionFractionNum) / wizardCommissionFractionDen;\n\n        uint compensation = valuePaid - wizardCommission;\n\n        if (currentMonarch.etherAddress != wizardAddress) {\n            // <yes> <report> UNCHECKED_LL_CALLS\n            currentMonarch.etherAddress.send(compensation);\n        } else {\n            // When the throne is vacant, the fee accumulates for the wizard.\n        }\n\n        // Usurp the current monarch, replacing them with the new one.\n        pastMonarchs.push(currentMonarch);\n        currentMonarch = Monarch(\n            msg.sender,\n            name,\n            valuePaid,\n            block.timestamp\n        );\n\n        // Increase the claim fee for next time.\n        // Stop number of trailing decimals getting silly - we round it a bit.\n        uint rawNewClaimPrice = currentClaimPrice * claimPriceAdjustNum / claimPriceAdjustDen;\n        if (rawNewClaimPrice < 10 finney) {\n            currentClaimPrice = rawNewClaimPrice;\n        } else if (rawNewClaimPrice < 100 finney) {\n            currentClaimPrice = 100 szabo * (rawNewClaimPrice / 100 szabo);\n        } else if (rawNewClaimPrice < 1 ether) {\n            currentClaimPrice = 1 finney * (rawNewClaimPrice / 1 finney);\n        } else if (rawNewClaimPrice < 10 ether) {\n            currentClaimPrice = 10 finney * (rawNewClaimPrice / 10 finney);\n        } else if (rawNewClaimPrice < 100 ether) {\n            currentClaimPrice = 100 finney * (rawNewClaimPrice / 100 finney);\n        } else if (rawNewClaimPrice < 1000 ether) {\n            currentClaimPrice = 1 ether * (rawNewClaimPrice / 1 ether);\n        } else if (rawNewClaimPrice < 10000 ether) {\n            currentClaimPrice = 10 ether * (rawNewClaimPrice / 10 ether);\n        } else {\n            currentClaimPrice = rawNewClaimPrice;\n        }\n\n        // Hail the new monarch!\n        ThroneClaimed(currentMonarch.etherAddress, currentMonarch.name, currentClaimPrice);\n    }\n\n    // Used only by the wizard to collect his commission.\n    function sweepCommission(uint amount) onlywizard {",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "ExternalCall is present in function claimThrone and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E014",
+      "contract": "etherbank.sol",
+      "source_path": "smartbugs_subset/reentrancy/etherbank.sol",
+      "category": "ExternalCall",
+      "function": "withdrawBalance",
+      "line_start": 18,
+      "line_end": 23,
+      "evidence": [
+        "asset-bearing external call does not visibly validate success"
+      ],
+      "source_snippet": "\t\tuserBalances[msg.sender] += msg.value;\n\t}\n\n\tfunction withdrawBalance() {  \n\t\tuint amountToWithdraw = userBalances[msg.sender];\n        // <yes> <report> REENTRANCY\n\t\tif (!(msg.sender.call.value(amountToWithdraw)())) { throw; }\n\t\tuserBalances[msg.sender] = 0;\n\t}    \n}",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "ExternalCall is present in function withdrawBalance and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E015",
+      "contract": "0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol",
+      "source_path": "smartbugs_subset/unchecked_low_level_calls/0x8fd1e427396ddb511533cf9abdbebd0a7e08da35.sol",
+      "category": "Reentrancy",
+      "function": "WithdrawToHolder",
+      "line_start": 87,
+      "line_end": 101,
+      "evidence": [
+        "low-level call with value transfer",
+        "state update occurs after external call"
+      ],
+      "source_snippet": "        }\n    }\n   \n    function WithdrawToHolder(address _addr, uint _wei) \n    public\n    onlyOwner\n    payable\n    {\n        if(Holders[msg.sender]>0)\n        {\n            if(Holders[_addr]>=_wei)\n            {\n                // <yes> <report> UNCHECKED_LL_CALLS\n                _addr.call.value(_wei);\n                Holders[_addr]-=_wei;\n            }\n        }\n    }\n    \n    function Bal() public constant returns(uint){return this.balance;}\n}",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "Reentrancy is present in function WithdrawToHolder and the code evidence matches a security pattern. The patterns low-level call with value transfer, state update occurs after external call indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E016",
+      "contract": "0xbe4041d55db380c5ae9d4a9b9703f1ed4e7e3888.sol",
+      "source_path": "smartbugs_subset/reentrancy/0xbe4041d55db380c5ae9d4a9b9703f1ed4e7e3888.sol",
+      "category": "Reentrancy",
+      "function": "Collect",
+      "line_start": 55,
+      "line_end": 69,
+      "evidence": [
+        "low-level call with value transfer",
+        "state update occurs after external call"
+      ],
+      "source_snippet": "        LogFile.AddMessage(msg.sender,msg.value,\"Put\");\n    }\n    \n    function Collect(uint _am)\n    public\n    payable\n    {\n        var acc = Acc[msg.sender];\n        if( acc.balance>=MinSum && acc.balance>=_am && now>acc.unlockTime)\n        {\n            // <yes> <report> REENTRANCY\n            if(msg.sender.call.value(_am)())\n            {\n                acc.balance-=_am;\n                LogFile.AddMessage(msg.sender,_am,\"Collect\");\n            }\n        }\n    }\n    \n    function() \n    public ",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "Reentrancy is present in function Collect and the code evidence matches a security pattern. The patterns low-level call with value transfer, state update occurs after external call indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E017",
+      "contract": "king_of_the_ether_throne.sol",
+      "source_path": "smartbugs_subset/unchecked_low_level_calls/king_of_the_ether_throne.sol",
+      "category": "ExternalCall",
+      "function": "sweepCommission",
+      "line_start": 172,
+      "line_end": 175,
+      "evidence": [
+        "asset-bearing external call does not visibly validate success"
+      ],
+      "source_snippet": "    }\n\n    // Used only by the wizard to collect his commission.\n    function sweepCommission(uint amount) onlywizard {\n        // <yes> <report> UNCHECKED_LL_CALLS\n        wizardAddress.send(amount);\n    }\n\n    // Used only by the wizard to collect his commission.\n    function transferOwnership(address newOwner) onlywizard {",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "ExternalCall is present in function sweepCommission and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E018",
+      "contract": "0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+      "source_path": "smartbugs_subset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+      "category": "ExternalCall",
+      "function": "FundsTransfer",
+      "line_start": 431,
+      "line_end": 434,
+      "evidence": [
+        "asset-bearing external call does not visibly validate success"
+      ],
+      "source_snippet": "\t}\n\t}\n\n    function FundsTransfer() external {\n\tif(funding==true) throw;\n\t\t \tif (!owner.send(this.balance)) throw;\n    }\n\t\n    function PartialFundsTransfer(uint SubX) external {\n\t      if (msg.sender != owner) throw;",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "ExternalCall is present in function FundsTransfer and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E019",
+      "contract": "0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol",
+      "source_path": "smartbugs_subset/reentrancy/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol",
+      "category": "AccessControl",
+      "function": "initTokenBank",
+      "line_start": 53,
+      "line_end": 58,
+      "evidence": [
+        "privileged role or owner assignment has no access restriction",
+        "public initializer may assign privileges without constructor semantics"
+      ],
+      "source_snippet": "    mapping (address => uint) public Holders;\n    \n     ///Constructor\n    function initTokenBank()\n    public\n    {\n        owner = msg.sender;\n        MinDeposit = 1 ether;\n    }\n    \n    function()\n    payable",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "AccessControl is present in function initTokenBank and the code evidence matches a security pattern. The patterns privileged role or owner assignment has no access restriction, public initializer may assign privileges without constructor semantics indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E020",
+      "contract": "0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol",
+      "source_path": "smartbugs_subset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol",
+      "category": "Reentrancy",
+      "function": "donateToWhale",
+      "line_start": 197,
+      "line_end": 204,
+      "evidence": [
+        "low-level call with value transfer",
+        "state update occurs after external call"
+      ],
+      "source_snippet": "    /**\n     * Payout ETH to whale\n     */\n    function donateToWhale(uint256 amount) \n    internal \n    {\n        // <yes> <report> UNCHECKED_LL_CALLS\n        whale.call.value(amount)(bytes4(keccak256(\"donate()\")));\n        totalDonated += amount;\n        emit Donate(amount, whale, msg.sender);\n    }\n\n    /**\n     * Payout ETH to whale when player loses",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "Reentrancy is present in function donateToWhale and the code evidence matches a security pattern. The patterns low-level call with value transfer, state update occurs after external call indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E021",
+      "contract": "0xb37f18af15bafb869a065b61fc83cfc44ed9cc27.sol",
+      "source_path": "smartbugs_subset/unchecked_low_level_calls/0xb37f18af15bafb869a065b61fc83cfc44ed9cc27.sol",
+      "category": "ExternalCall",
+      "function": "sendMoney",
+      "line_start": 31,
+      "line_end": 34,
+      "evidence": [
+        "asset-bearing external call does not visibly validate success"
+      ],
+      "source_snippet": "        msg.sender.transfer(_value);\n    }\n    \n    function sendMoney(address _target, uint _value) public onlyOwner {\n        // <yes> <report> UNCHECKED_LL_CALLS\n        _target.call.value(_value)();\n    }\n}",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "ExternalCall is present in function sendMoney and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E022",
+      "contract": "0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol",
+      "source_path": "smartbugs_subset/reentrancy/0x627fa62ccbb1c1b04ffaecd72a53e37fc0e17839.sol",
+      "category": "AccessControl",
+      "function": "confirmOwner",
+      "line_start": 21,
+      "line_end": 28,
+      "evidence": [
+        "public initializer may assign privileges without constructor semantics"
+      ],
+      "source_snippet": "        newOwner = addr;\n    }\n    \n    function confirmOwner() \n    public\n    {\n        if(msg.sender==newOwner)\n        {\n            owner=newOwner;\n        }\n    }\n    \n    modifier onlyOwner\n    {",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "AccessControl is present in function confirmOwner and the code evidence matches a security pattern. The patterns public initializer may assign privileges without constructor semantics indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E023",
+      "contract": "spank_chain_payment.sol",
+      "source_path": "smartbugs_subset/reentrancy/spank_chain_payment.sol",
+      "category": "Arithmetic",
+      "function": "initVCstate",
+      "line_start": 615,
+      "line_end": 657,
+      "evidence": [
+        "public state arithmetic is not protected by a recognized safe pattern"
+      ],
+      "source_snippet": "     }\n\n     // supply initial state of VC to \"prime\" the force push game\n     function initVCstate(\n         bytes32 _lcID,\n         bytes32 _vcID,\n         bytes _proof,\n         address _partyA,\n         address _partyB,\n         uint256[2] _bond,\n         uint256[4] _balances, // 0: ethBalanceA 1:ethBalanceI 2:tokenBalanceA 3:tokenBalanceI\n         string sigA\n     )\n         public\n     {\n         require(Channels[_lcID].isOpen, \"LC is closed.\");\n         // sub-channel must be open\n         require(!virtualChannels[_vcID].isClose, \"VC is closed.\");\n         // Check time has passed on updateLCtimeout and has not passed the time to store a vc state\n         require(Channels[_lcID].updateLCtimeout < now, \"LC timeout not over.\");\n         // prevent rentry of initializing vc state\n         require(virtualChannels[_vcID].updateVCtimeout == 0);\n         // partyB is now Ingrid\n         bytes32 _initState = keccak256(\n             abi.encodePacked(_vcID, uint256(0), _partyA, _partyB, _bond[0], _bond[1], _balances[0], _balances[1], _balances[2], _balances[3])\n         );\n\n         // Make sure Alice has signed initial vc state (A/B in oldState)\n         require(_partyA == ECTools.recoverSigner(_initState, sigA));\n\n         // Check the oldState is in the root hash\n         require(_isContained(_initState, _proof, Channels[_lcID].VCrootHash) == true);\n\n         virtualChannels[_vcID].partyA = _partyA; // VC participant A\n         virtualChannels[_vcID].partyB = _partyB; // VC participant B\n         virtualChannels[_vcID].sequence = uint256(0);\n         virtualChannels[_vcID].ethBalances[0] = _balances[0];\n         virtualChannels[_vcID].ethBalances[1] = _balances[1];\n         virtualChannels[_vcID].erc20Balances[0] = _balances[2];\n         virtualChannels[_vcID].erc20Balances[1] = _balances[3];\n         virtualChannels[_vcID].bond = _bond;\n         virtualChannels[_vcID].updateVCtimeout = now + Channels[_lcID].confirmTime;\n         virtualChannels[_vcID].isInSettlementState = true;\n\n         emit DidVCInit(_lcID, _vcID, _proof, uint256(0), _partyA, _partyB, _balances[0], _balances[1]);\n     }\n\n     //TODO: verify state transition since the hub did not agree to this state\n     // make sure the A/B balances are not beyond ingrids bonds",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "Arithmetic is present in function initVCstate and the code evidence matches a security pattern. The patterns public state arithmetic is not protected by a recognized safe pattern indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E024",
+      "contract": "0x4e73b32ed6c35f570686b89848e5f39f20ecc106.sol",
+      "source_path": "smartbugs_subset/reentrancy/0x4e73b32ed6c35f570686b89848e5f39f20ecc106.sol",
+      "category": "ExternalCall",
+      "function": "Collect",
+      "line_start": 47,
+      "line_end": 60,
+      "evidence": [
+        "asset-bearing external call does not visibly validate success"
+      ],
+      "source_snippet": "        Log.AddMessage(msg.sender,msg.value,\"Put\");\n    }\n    \n    function Collect(uint _am)\n    public\n    payable\n    {\n        if(balances[msg.sender]>=MinSum && balances[msg.sender]>=_am)\n        {\n            // <yes> <report> REENTRANCY\n            if(msg.sender.call.value(_am)())\n            {\n                balances[msg.sender]-=_am;\n                Log.AddMessage(msg.sender,_am,\"Collect\");\n            }\n        }\n    }\n    \n    function() \n    public ",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "ExternalCall is present in function Collect and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E025",
+      "contract": "spank_chain_payment.sol",
+      "source_path": "smartbugs_subset/reentrancy/spank_chain_payment.sol",
+      "category": "Arithmetic",
+      "function": "uintToString",
+      "line_start": 147,
+      "line_end": 162,
+      "evidence": [
+        "public state arithmetic is not protected by a recognized safe pattern"
+      ],
+      "source_snippet": "     }\n\n     // @dev Converts a uint in a string\n     function uintToString(uint _uint) public pure returns (string str) {\n         uint len = 0;\n         uint m = _uint + 0;\n         while (m != 0) {\n             len++;\n             m /= 10;\n         }\n         bytes memory b = new bytes(len);\n         uint i = len - 1;\n         while (_uint != 0) {\n             uint remainder = _uint % 10;\n             _uint = _uint / 10;\n             b[i--] = byte(48 + remainder);\n         }\n         str = string(b);\n     }\n\n\n     // @dev extract a substring",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "Arithmetic is present in function uintToString and the code evidence matches a security pattern. The patterns public state arithmetic is not protected by a recognized safe pattern indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E026",
+      "contract": "etherbank.sol",
+      "source_path": "smartbugs_subset/reentrancy/etherbank.sol",
+      "category": "Reentrancy",
+      "function": "withdrawBalance",
+      "line_start": 18,
+      "line_end": 23,
+      "evidence": [
+        "low-level call with value transfer",
+        "state update occurs after external call"
+      ],
+      "source_snippet": "\t\tuserBalances[msg.sender] += msg.value;\n\t}\n\n\tfunction withdrawBalance() {  \n\t\tuint amountToWithdraw = userBalances[msg.sender];\n        // <yes> <report> REENTRANCY\n\t\tif (!(msg.sender.call.value(amountToWithdraw)())) { throw; }\n\t\tuserBalances[msg.sender] = 0;\n\t}    \n}",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "Reentrancy is present in function withdrawBalance and the code evidence matches a security pattern. The patterns low-level call with value transfer, state update occurs after external call indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E027",
+      "contract": "0xbaf51e761510c1a11bf48dd87c0307ac8a8c8a4f.sol",
+      "source_path": "smartbugs_subset/reentrancy/0xbaf51e761510c1a11bf48dd87c0307ac8a8c8a4f.sol",
+      "category": "Reentrancy",
+      "function": "CashOut",
+      "line_start": 34,
+      "line_end": 47,
+      "evidence": [
+        "low-level call with value transfer",
+        "state update occurs after external call"
+      ],
+      "source_snippet": "        }\n    }\n    \n    function CashOut(uint _am)\n    public\n    payable\n    {\n        if(_am<=balances[msg.sender])\n        {\n            // <yes> <report> REENTRANCY\n            if(msg.sender.call.value(_am)())\n            {\n                balances[msg.sender]-=_am;\n                TransferLog.AddMessage(msg.sender,_am,\"CashOut\");\n            }\n        }\n    }\n    \n    function() public payable{}    \n    ",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "Reentrancy is present in function CashOut and the code evidence matches a security pattern. The patterns low-level call with value transfer, state update occurs after external call indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E028",
+      "contract": "0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol",
+      "source_path": "smartbugs_subset/unchecked_low_level_calls/0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol",
+      "category": "Arithmetic",
+      "function": "play",
+      "line_start": 162,
+      "line_end": 207,
+      "evidence": [
+        "public state arithmetic is not protected by a recognized safe pattern"
+      ],
+      "source_snippet": "    }\n\n    // method to determine winners and losers\n    function play(uint ticketReveal)\n    checkContractHealth()\n    external\n    {\n        uint ticketID = uint(keccak256(abi.encodePacked(ticketReveal)));\n        Bet storage bet = bets[ticketID];\n        require (bet.player != address(0), \"TicketID is not correct!\");\n        require (bet.amount != 0, \"Ticket is already used one!\");\n        uint256 blockNumber = bet.blockNumber;\n        if(blockNumber < block.number && blockNumber >= block.number - BET_EXPIRATION_BLOCKS)\n        {\n            uint256 random = uint256(keccak256(abi.encodePacked(blockhash(blockNumber),  ticketReveal)));\n            bool maskRes = (random % 2) !=0;\n            uint jackpotRes = random % JACKPOT_MODULO;\n    \n            uint tossWinAmount = bet.amount * WIN_X / 1000;\n\n            uint tossWin = 0;\n            uint jackpotWin = 0;\n            \n            if(bet.betMask == maskRes) {\n                tossWin = tossWinAmount;\n            }\n            if(jackpotRes == 0) {\n                jackpotWin = jackpotSize;\n                jackpotSize = 0;\n            }\n            if (jackpotWin > 0) {\n                emit JackpotPayment(bet.player, ticketID, jackpotWin);\n            }\n            if(tossWin + jackpotWin > 0)\n            {\n                payout(bet.player, tossWin + jackpotWin, ticketID, maskRes, jackpotRes);\n            }\n            else \n            {\n                loseWager(bet.player, bet.amount, ticketID, maskRes, jackpotRes);\n            }\n            lockedInBets -= tossWinAmount;\n            bet.amount = 0;\n        }\n        else\n        {\n            revert();\n        }\n    }\n\n    function donateForContractHealth()\n    external ",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "Arithmetic is present in function play and the code evidence matches a security pattern. The patterns public state arithmetic is not protected by a recognized safe pattern indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E029",
+      "contract": "0x561eac93c92360949ab1f1403323e6db345cbf31.sol",
+      "source_path": "smartbugs_subset/reentrancy/0x561eac93c92360949ab1f1403323e6db345cbf31.sol",
+      "category": "ExternalCall",
+      "function": "Collect",
+      "line_start": 47,
+      "line_end": 60,
+      "evidence": [
+        "asset-bearing external call does not visibly validate success"
+      ],
+      "source_snippet": "        Log.AddMessage(msg.sender,msg.value,\"Put\");\n    }\n    \n    function Collect(uint _am)\n    public\n    payable\n    {\n        if(balances[msg.sender]>=MinSum && balances[msg.sender]>=_am)\n        {\n            // <yes> <report> REENTRANCY\n            if(msg.sender.call.value(_am)())\n            {\n                balances[msg.sender]-=_am;\n                Log.AddMessage(msg.sender,_am,\"Collect\");\n            }\n        }\n    }\n    \n    function() \n    public ",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "ExternalCall is present in function Collect and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E030",
+      "contract": "reentrancy_insecure.sol",
+      "source_path": "smartbugs_subset/reentrancy/reentrancy_insecure.sol",
+      "category": "Reentrancy",
+      "function": "withdrawBalance",
+      "line_start": 14,
+      "line_end": 20,
+      "evidence": [
+        "low-level call with value transfer",
+        "state update occurs after external call"
+      ],
+      "source_snippet": "    // INSECURE\n    mapping (address => uint) private userBalances;\n\n    function withdrawBalance() public {\n        uint amountToWithdraw = userBalances[msg.sender];\n        // <yes> <report> REENTRANCY\n        (bool success, ) = msg.sender.call.value(amountToWithdraw)(\"\"); // At this point, the caller's code is executed, and can call withdrawBalance again\n        require(success);\n        userBalances[msg.sender] = 0;\n    }\n}",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "Reentrancy is present in function withdrawBalance and the code evidence matches a security pattern. The patterns low-level call with value transfer, state update occurs after external call indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E031",
+      "contract": "0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol",
+      "source_path": "smartbugs_subset/unchecked_low_level_calls/0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol",
+      "category": "ExternalCall",
+      "function": "callFirstTarget",
+      "line_start": 97,
+      "line_end": 101,
+      "evidence": [
+        "asset-bearing external call does not visibly validate success"
+      ],
+      "source_snippet": "        }\n    }\n\nfunction callFirstTarget () public payable onlyPlayers {\n\trequire (msg.value >= 0.005 ether);\n\t// <yes> <report> UNCHECKED_LL_CALLS\n\tfirstTarget.call.value(msg.value)();\n}\n\nfunction callSecondTarget () public payable onlyPlayers {\n\trequire (msg.value >= 0.005 ether);",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "ExternalCall is present in function callFirstTarget and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E032",
+      "contract": "timelock.sol",
+      "source_path": "smartbugs_subset/arithmetic/timelock.sol",
+      "category": "Arithmetic",
+      "function": "deposit",
+      "line_start": 15,
+      "line_end": 18,
+      "evidence": [
+        "mapping state arithmetic is not protected by a recognized safe pattern"
+      ],
+      "source_snippet": "     mapping(address => uint) public balances;\n     mapping(address => uint) public lockTime;\n\n     function deposit() public payable {\n         balances[msg.sender] += msg.value;\n         lockTime[msg.sender] = now + 1 weeks;\n     }\n\n     function increaseLockTime(uint _secondsToIncrease) public {\n         // <yes> <report> ARITHMETIC",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "Arithmetic is present in function deposit and the code evidence matches a security pattern. The patterns mapping state arithmetic is not protected by a recognized safe pattern indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E033",
+      "contract": "0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol",
+      "source_path": "smartbugs_subset/unchecked_low_level_calls/0x07f7ecb66d788ab01dc93b9b71a88401de7d0f2e.sol",
+      "category": "Reentrancy",
+      "function": "loseWager",
+      "line_start": 209,
+      "line_end": 216,
+      "evidence": [
+        "low-level call with value transfer",
+        "state update occurs after external call"
+      ],
+      "source_snippet": "    /**\n     * Payout ETH to whale when player loses\n     */\n    function loseWager(uint256 amount) \n    internal \n    {\n        // <yes> <report> UNCHECKED_LL_CALLS\n        whale.call.value(amount)(bytes4(keccak256(\"donate()\")));\n        totalDonated += amount;\n        emit Lose(amount, msg.sender);\n    }\n    \n\n    /**",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "Reentrancy is present in function loseWager and the code evidence matches a security pattern. The patterns low-level call with value transfer, state update occurs after external call indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E034",
+      "contract": "0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol",
+      "source_path": "smartbugs_subset/unchecked_low_level_calls/0xb620cee6b52f96f3c6b253e6eea556aa2d214a99.sol",
+      "category": "AccessControl",
+      "function": "guessSeed",
+      "line_start": 117,
+      "line_end": 122,
+      "evidence": [
+        "public initializer may assign privileges without constructor semantics"
+      ],
+      "source_snippet": "\tseed.length = _add;\n}\n\nfunction guessSeed (uint256 _seed) public payable onlyPlayers returns(uint256) {\n\treturn (_seed / (seed[0]*seed[1]));\n\tif((_seed / (seed[0]*seed[1])) == secret) {\n\t\towner = winner;\n\t}\n}\n\nfunction checkSecret () public payable onlyPlayers returns(bool) {\n    require(msg.value >= 0.01 ether);",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "AccessControl is present in function guessSeed and the code evidence matches a security pattern. The patterns public initializer may assign privileges without constructor semantics indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E035",
+      "contract": "integer_overflow_benign_1.sol",
+      "source_path": "smartbugs_subset/arithmetic/integer_overflow_benign_1.sol",
+      "category": "Arithmetic",
+      "function": "run",
+      "line_start": 15,
+      "line_end": 18,
+      "evidence": [
+        "public state arithmetic is not protected by a recognized safe pattern"
+      ],
+      "source_snippet": "contract IntegerOverflowBenign1 {\n    uint public count = 1;\n\n    function run(uint256 input) public {\n        // <yes> <report> ARITHMETIC\n        uint res = count - input;\n    }\n}",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "Arithmetic is present in function run and the code evidence matches a security pattern. The patterns public state arithmetic is not protected by a recognized safe pattern indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E036",
+      "contract": "0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8.sol",
+      "source_path": "smartbugs_subset/reentrancy/0xaae1f51cf3339f18b6d3f3bdc75a5facd744b0b8.sol",
+      "category": "Reentrancy",
+      "function": "Collect",
+      "line_start": 47,
+      "line_end": 60,
+      "evidence": [
+        "low-level call with value transfer",
+        "state update occurs after external call"
+      ],
+      "source_snippet": "        Log.AddMessage(msg.sender,msg.value,\"Put\");\n    }\n    \n    function Collect(uint _am)\n    public\n    payable\n    {\n        if(balances[msg.sender]>=MinSum && balances[msg.sender]>=_am)\n        {\n            // <yes> <report> REENTRANCY\n            if(msg.sender.call.value(_am)())\n            {\n                balances[msg.sender]-=_am;\n                Log.AddMessage(msg.sender,_am,\"Collect\");\n            }\n        }\n    }\n    \n    function() \n    public ",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "Reentrancy is present in function Collect and the code evidence matches a security pattern. The patterns low-level call with value transfer, state update occurs after external call indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E037",
+      "contract": "tokensalechallenge.sol",
+      "source_path": "smartbugs_subset/arithmetic/tokensalechallenge.sol",
+      "category": "Arithmetic",
+      "function": "buy",
+      "line_start": 21,
+      "line_end": 26,
+      "evidence": [
+        "public state arithmetic is not protected by a recognized safe pattern"
+      ],
+      "source_snippet": "        return address(this).balance < 1 ether;\n    }\n\n    function buy(uint256 numTokens) public payable {\n        // <yes> <report> ARITHMETIC\n        require(msg.value == numTokens * PRICE_PER_TOKEN);\n        // <yes> <report> ARITHMETIC\n        balanceOf[msg.sender] += numTokens;\n    }\n\n    function sell(uint256 numTokens) public {\n        require(balanceOf[msg.sender] >= numTokens);",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "Arithmetic is present in function buy and the code evidence matches a security pattern. The patterns public state arithmetic is not protected by a recognized safe pattern indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E038",
+      "contract": "0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol",
+      "source_path": "smartbugs_subset/unchecked_low_level_calls/0xe09b1ab8111c2729a76f16de96bc86a7af837928.sol",
+      "category": "AccessControl",
+      "function": "withdrawDonation",
+      "line_start": 217,
+      "line_end": 225,
+      "evidence": [
+        "privileged operation lacks an owner or role guard"
+      ],
+      "source_snippet": "        emit Donate(msg.value, msg.sender);\n    }\n\n    function withdrawDonation(uint amount)\n    external \n    {\n        require(donateAmount[msg.sender] >= amount, \"You are going to withdraw more than you donated!\");\n        \n        if (sendFunds(msg.sender, amount)){\n            donateAmount[msg.sender] -= amount;\n        }\n    }\n\n    // method to refund\n    function refund(uint ticketID)",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "AccessControl is present in function withdrawDonation and the code evidence matches a security pattern. The patterns privileged operation lacks an owner or role guard indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E039",
+      "contract": "parity_wallet_bug_1.sol",
+      "source_path": "smartbugs_subset/access_control/parity_wallet_bug_1.sol",
+      "category": "ExternalCall",
+      "function": "confirm",
+      "line_start": 273,
+      "line_end": 287,
+      "evidence": [
+        "asset-bearing external call does not visibly validate success"
+      ],
+      "source_snippet": "\n  // confirm a transaction through just the hash. we use the previous transactions map, m_txs, in order\n  // to determine the body of the transaction from the hash provided.\n  function confirm(bytes32 _h) onlymanyowners(_h) returns (bool o_success) {\n    if (m_txs[_h].to != 0 || m_txs[_h].value != 0 || m_txs[_h].data.length != 0) {\n      address created;\n      if (m_txs[_h].to == 0) {\n        created = create(m_txs[_h].value, m_txs[_h].data);\n      } else {\n        if (!m_txs[_h].to.call.value(m_txs[_h].value)(m_txs[_h].data))\n          throw;\n      }\n\n      MultiTransact(msg.sender, _h, m_txs[_h].value, m_txs[_h].to, m_txs[_h].data, created);\n      delete m_txs[_h];\n      return true;\n    }\n  }\n\n  // INTERNAL METHODS\n",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "ExternalCall is present in function confirm and the code evidence matches a security pattern. The patterns asset-bearing external call does not visibly validate success indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    },
+    {
+      "case_id": "E040",
+      "contract": "0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+      "source_path": "smartbugs_subset/unchecked_low_level_calls/0x19cf8481ea15427a98ba3cdd6d9e14690011ab10.sol",
+      "category": "Arithmetic",
+      "function": "createDaoPOLSKAtokens",
+      "line_start": 387,
+      "line_end": 423,
+      "evidence": [
+        "mapping state arithmetic is not protected by a recognized safe pattern"
+      ],
+      "source_snippet": "bool public funding = true;\nbool public refundstate = false;\nbool public migratestate= false;\n        function createDaoPOLSKAtokens(address holder) payable {\n\n        if (!funding) throw;\n\n        // Do not allow creating 0 or more than the cap tokens.\n        if (msg.value == 0) throw;\n\t\t// check the maximum token creation cap\n        if (msg.value > (supplylimit - totalSupply) / CreationRate)\n          throw;\n\t\t\n\t\t//bonus structure\n// in early stage there is about 100% more details in ico regulations on website\n// price and converstion rate in tabled to PLN not ether, and is updated daily\n\n\n\n\t var numTokensRAW = msg.value;\n\n        var numTokens = msg.value * CreationRate;\n        totalSupply += numTokens;\n\n        // Assign new tokens to the sender\n        balances[holder] += numTokens;\n        balancesRAW[holder] += numTokensRAW;\n        // Log token creation event\n        Transfer(0, holder, numTokens);\n\t\t\n\t\t// Create additional Dao Tokens for the community and developers around 12%\n        uint256 percentOfTotal = 12;\n        uint256 additionalTokens = \tnumTokens * percentOfTotal / (100);\n\n        totalSupply += additionalTokens;\n\n        balances[migrationMaster] += additionalTokens;\n        Transfer(0, migrationMaster, additionalTokens);\n\t\n\t}\n\tfunction setBonusCreationRate(uint newRate){\n\tif(msg.sender == owner) {\n\tbonusCreationRate=newRate;",
+      "llm_explanation": null,
+      "fallback_explanation": {
+        "summary": "Arithmetic is present in function createDaoPOLSKAtokens and the code evidence matches a security pattern. The patterns mapping state arithmetic is not protected by a recognized safe pattern indicate a plausible exploit path.",
+        "exploit_scenario": "An attacker can trigger the risky path and cause the contract to execute unsafe logic before expected state checks complete.",
+        "recommendation": "Apply strict validation, isolate external calls, and update state before or after the critical call in a way that prevents re-entrancy or unauthorized control."
+      },
+      "rater_1": {
+        "llm": null,
+        "fallback": null
+      },
+      "rater_2": {
+        "llm": null,
+        "fallback": null
+      }
+    }
+  ]
+}
